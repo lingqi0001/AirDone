@@ -2,7 +2,7 @@
   <img src="../images/chrono/reminders.png" width="128" height="128" alt="">
 </p>
 
-<h1 align="center">Reminders on Android</h1>
+<h1 align="center">AirDone</h1>
 
 <p align="center">
   <strong>Apple 리마인더와 같은 UI로 Android에서 편집하고, Apple 기기에서 모든 내용을 즉시 확인하세요.</strong>
@@ -12,14 +12,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/built%20with-Kotlin%20%C2%B7%20Rust-2e9ef7?style=flat-square&logo=rust&logoColor=white&labelColor=1d1f21" alt="built with Kotlin · Rust">
-  <a href="https://github.com/lingqi0001/Reminders-on-Android/releases/latest"><img src="https://img.shields.io/github/v/release/lingqi0001/Reminders-on-Android?style=flat-square&color=2e9ef7&labelColor=1d1f21&label=release" alt="release"></a>
+  <a href="https://github.com/lingqi0001/AirDone/releases/latest"><img src="https://img.shields.io/github/v/release/lingqi0001/AirDone?style=flat-square&color=2e9ef7&labelColor=1d1f21&label=release" alt="release"></a>
   <img src="https://img.shields.io/badge/platforms-Android%20%C2%B7%20Wear%20OS-2e9ef7?style=flat-square&labelColor=1d1f21" alt="platforms Android · Wear OS">
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-2e9ef7?style=flat-square&labelColor=1d1f21" alt="license GPL-3.0"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/lingqi0001/Reminders-on-Android/releases/download/v0.1.0/chrono-reminders-0.1.0-10009.apk"><img src="../images/chrono/download-android.svg" width="40%" alt="Android용 다운로드 (APK)"></a>
-  <a href="https://github.com/lingqi0001/Reminders-on-Android/releases/latest/download/Reminders-Wear-OS.apk"><img src="../images/chrono/download-wear-os.svg" width="40%" alt="Wear OS용 다운로드 (APK)"></a>
+  <a href="https://github.com/lingqi0001/AirDone/releases/download/v0.1.1/chrono-reminders-0.1.1-10010.apk"><img src="../images/chrono/download-android.svg" width="40%" alt="Android용 다운로드 (APK)"></a>
+  <a href="https://github.com/lingqi0001/AirDone/releases/latest/download/Reminders-Wear-OS.apk"><img src="../images/chrono/download-wear-os.svg" width="40%" alt="Wear OS용 다운로드 (APK)"></a>
   <br>
   <sub>APK · Android 10+ &nbsp; · &nbsp; Wear OS 3+</sub>
 </p>

@@ -8,7 +8,7 @@
 #   NOTES_EN="..." NOTES_ZH_HANS="..." NOTES_ZH_HANT="..." ./scripts/publish_android_preview.sh
 set -euo pipefail
 
-REPO="${UPDATE_REPO:-lingqi0001/Reminders-on-Android}"
+REPO="${UPDATE_REPO:-lingqi0001/AirDone}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 GRADLE_FILE="$ROOT/todo/build.gradle.kts"
 UNSIGNED_APK="$ROOT/todo/build/outputs/apk/release/todo-release-unsigned.apk"

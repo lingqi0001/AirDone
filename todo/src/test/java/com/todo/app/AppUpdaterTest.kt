@@ -14,10 +14,10 @@ class AppUpdaterTest {
 
     @Test
     fun allowedUpdateUrlsRequireHttpsAndTrustedGitHubHosts() {
-        assertTrue(AppUpdater.isAllowedUpdateUrl("https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.6/app.apk"))
+        assertTrue(AppUpdater.isAllowedUpdateUrl("https://github.com/lingqi0001/AirDone/releases/download/v1.0.6/app.apk"))
         assertTrue(AppUpdater.isAllowedUpdateUrl("https://release-assets.githubusercontent.com/github-production-release-asset/123/456"))
         assertTrue(AppUpdater.isAllowedUpdateUrl("https://objects.githubusercontent.com/github-production-release-asset/123/456"))
-        assertTrue(AppUpdater.isAllowedUpdateUrl("https://raw.githubusercontent.com/lingqi0001/Reminders-on-Android/main/update.json"))
+        assertTrue(AppUpdater.isAllowedUpdateUrl("https://raw.githubusercontent.com/lingqi0001/AirDone/main/update.json"))
 
         assertFalse(AppUpdater.isAllowedUpdateUrl("http://github.com/lingqi0001/repo/releases/download/v1/app.apk"))
         assertFalse(AppUpdater.isAllowedUpdateUrl("https://evil.example.com/app.apk"))
@@ -33,7 +33,7 @@ class AppUpdaterTest {
               "versionCode": 10005,
               "versionName": "1.0.7",
               "tag": "v1.0.7",
-              "apkUrl": "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.7/chrono-reminders-1.0.7-10005.apk",
+              "apkUrl": "https://github.com/lingqi0001/AirDone/releases/download/v1.0.7/chrono-reminders-1.0.7-10005.apk",
               "sha256": "${validSha.uppercase()}",
               "sizeBytes": 38900000,
               "notes": "Bug fixes"
@@ -61,12 +61,12 @@ class AppUpdaterTest {
               "assets": [
                 {
                   "name": "README.txt",
-                  "browser_download_url": "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.8/README.txt",
+                  "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/v1.0.8/README.txt",
                   "size": 100
                 },
                 {
                   "name": "chrono-reminders-1.0.8-10006.apk",
-                  "browser_download_url": "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.8/chrono-reminders-1.0.8-10006.apk",
+                  "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/v1.0.8/chrono-reminders-1.0.8-10006.apk",
                   "size": 39123456,
                   "digest": "sha256:$validSha"
                 }
@@ -87,7 +87,7 @@ class AppUpdaterTest {
             versionCode = 10005,
             versionName = "1.0.7",
             tag = "v1.0.7",
-            apkUrl = "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.7/a.apk",
+            apkUrl = "https://github.com/lingqi0001/AirDone/releases/download/v1.0.7/a.apk",
             sha256 = validSha,
             sizeBytes = 1000L,
             notes = "",
@@ -118,7 +118,7 @@ class AppUpdaterTest {
               "versionCode": 10005,
               "versionName": "1.0.7",
               "tag": "v1.0.7",
-              "apkUrl": "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.7/chrono-reminders-1.0.7-10005.apk",
+              "apkUrl": "https://github.com/lingqi0001/AirDone/releases/download/v1.0.7/chrono-reminders-1.0.7-10005.apk",
               "sha256": "$validSha",
               "sizeBytes": 38900000,
               "notes": "Fallback notes",

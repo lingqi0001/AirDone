@@ -13,11 +13,11 @@ android {
         applicationId = "com.chronotask.reminders"
         minSdk = 29
         targetSdk = 37
-        val phoneVersionCode = 10009
+        val phoneVersionCode = 10010
         require(phoneVersionCode in 10001..19999) { "Phone versionCode must be in 10001..19999" }
         versionCode = phoneVersionCode
-        versionName = "0.1.0"
-        buildConfigField("String", "UPDATE_REPO", "\"lingqi0001/Reminders-on-Android\"")
+        versionName = "0.1.1"
+        buildConfigField("String", "UPDATE_REPO", "\"lingqi0001/AirDone\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures {
