@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_matrix_title">Funciones y sincronización</string>
+    <string name="support_matrix_tab_android">Android</string>
+    <string name="support_matrix_tab_icloud">iCloud</string>
+    <string name="support_matrix_load_error">No se pudo cargar la tabla de compatibilidad.</string>
+</resources>

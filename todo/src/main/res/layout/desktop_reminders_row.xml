@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/reminders_row_root"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+    <ImageView
+        android:id="@+id/reminders_row_ring"
+        android:layout_width="30dp"
+        android:layout_height="match_parent"
+        android:padding="5dp"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="yes"
+        android:src="@drawable/desktop_reminder_ring" />
+    <TextView
+        android:id="@+id/reminders_row_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingStart="2dp"
+        android:textColor="#FF1F2933"
+        android:textSize="16sp" />
+    <TextView
+        android:id="@+id/reminders_row_due"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:maxLines="1"
+        android:paddingStart="3dp"
+        android:maxWidth="54dp"
+        android:ellipsize="end"
+        android:textColor="#991F2933"
+        android:textSize="11.5sp"
+        android:visibility="gone" />
+</LinearLayout>

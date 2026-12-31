@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glasmio_ui_search">搜索</string>
+    <string name="glasmio_ui_show_sidebar">显示边栏</string>
+    <string name="glasmio_ui_popover">弹出窗口</string>
+    <string name="glasmio_ui_sheet">面板</string>
+    <string name="glasmio_ui_decrease">减少</string>
+    <string name="glasmio_ui_increase">增加</string>
+    <string name="glasmio_ui_more_reactions">更多回应</string>
+</resources>

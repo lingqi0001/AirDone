@@ -1,0 +1,20 @@
+<resources>
+    <string name="wear_sync_connected">Connesso</string>
+    <string name="wear_sync_awaiting_confirmation">Ultima sincronizzazione: in attesa di conferma</string>
+    <string name="wear_sync_checking">Verifica connessione…</string>
+    <string name="wear_sync_connectivity">Connessione Watch</string>
+    <string name="wear_sync_footer_missing_app">Installa Reminders sul tuo orologio Wear OS</string>
+    <string name="wear_sync_footer_unpaired">Abbina un orologio Wear OS nella relativa app complementare</string>
+    <string name="wear_sync_just_now">Proprio ora</string>
+    <string name="wear_sync_last_sync">Ultima sincronizzazione: %1$s</string>
+    <string name="wear_sync_missing_app">Reminders non installato</string>
+    <string name="wear_sync_not_paired">Non abbinato</string>
+    <string name="wear_sync_section_footer">Le modifiche si sincronizzano automaticamente tramite Wear OS Data Layer quando Reminders è installato sull’orologio abbinato.</string>
+    <string name="wear_sync_subtitle_connected">L’orologio Wear OS è disponibile per la comunicazione in tempo reale</string>
+    <string name="wear_sync_subtitle_paired">Orologio Wear OS abbinato</string>
+    <string name="wear_sync_subtitle_unpaired">Nessun orologio Wear OS abbinato rilevato</string>
+    <string name="wear_sync_title">Sincronizza con Watch</string>
+    <string name="wear_sync_unavailable">Connessione con Watch non disponibile</string>
+    <string name="wear_sync_unreachable">Temporaneamente non raggiungibile</string>
+    <string name="sync_watch_detail">Visualizza, aggiungi e completa promemoria su Wear OS.</string>
+</resources>

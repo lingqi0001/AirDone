@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_date_month_day">M月d日</string>
+    <string name="reminder_date_full">yyyy年M月d日</string>
+    <string name="reminder_date_compact">yy/M/d</string>
+    <string name="reminder_date_picker_month_year">yyyy年M月</string>
+    <string name="reminder_date_picker_month">M月</string>
+    <string name="reminder_time_am">上午</string>
+    <string name="reminder_time_pm">下午</string>
+    <string name="reminder_completed_timestamp">"%1$s%2$s %3$s"</string>
+    <string name="reminder_scheduled_month_heading">"%1$s年%2$s"</string>
+    <string name="reminder_scheduled_month_january">一月</string>
+    <string name="reminder_scheduled_month_february">二月</string>
+    <string name="reminder_scheduled_month_march">三月</string>
+    <string name="reminder_scheduled_month_april">四月</string>
+    <string name="reminder_scheduled_month_may">五月</string>
+    <string name="reminder_scheduled_month_june">六月</string>
+    <string name="reminder_scheduled_month_july">七月</string>
+    <string name="reminder_scheduled_month_august">八月</string>
+    <string name="reminder_scheduled_month_september">九月</string>
+    <string name="reminder_scheduled_month_october">十月</string>
+    <string name="reminder_scheduled_month_november">十一月</string>
+    <string name="reminder_scheduled_month_december">十二月</string>
+    <string name="reminder_repeat_event_unqualified">"%1$s发生一次。"</string>
+    <string name="reminder_repeat_event_prefix_once">"事件将每%1$s"</string>
+    <string name="reminder_repeat_event_prefix_many">"事件将每 %1$d %2$s"</string>
+    <string name="reminder_repeat_event_on_weekdays">"%1$s的%2$s发生。"</string>
+    <string name="reminder_repeat_event_on_ordinal">"%1$s的%2$s%3$s发生。"</string>
+    <string name="reminder_repeat_event_on_days">"%1$s的 %2$s 发生。"</string>
+    <string name="reminder_repeat_event_in_months">"%1$s"</string>
+    <string name="reminder_repeat_event_year_ordinal">"%1$s%2$s"</string>
+    <string name="reminder_repeat_event_year_days">"%1$s"</string>
+    <string name="reminder_repeat_event_year_detail">"%1$s的 %2$s 发生。"</string>
+    <string name="reminder_repeat_compact_prefix">"每 %1$d %2$s"</string>
+    <string name="reminder_repeat_compact_on_weekdays">"%1$s（%2$s）"</string>
+    <string name="reminder_repeat_compact_on_ordinal">"%1$s（%2$s%3$s）"</string>
+    <string name="reminder_repeat_compact_on_days">%1$s，%2$s</string>
+    <string name="reminder_repeat_compact_year_detail">%1$s %2$s</string>
+    <string name="reminder_repeat_list_separator">"、"</string>
+    <string name="reminder_repeat_list_pair">"%1$s、%2$s"</string>
+    <string name="reminder_repeat_list_last">"%1$s、%2$s"</string>
+    <string name="reminder_repeat_year_detail_separator">"的 "</string>
+    <string name="reminder_repeat_numeric_month">"%1$d月"</string>
+    <string name="reminder_repeat_day_first">"%1$d日"</string>
+    <string name="reminder_repeat_day_second">"%1$d日"</string>
+    <string name="reminder_repeat_day_third">"%1$d日"</string>
+    <string name="reminder_repeat_day_other">"%1$d日"</string>
+    <plurals name="reminder_subtask_count_chip">
+        <item quantity="other">%1$d 项子任务</item>
+    </plurals>
+</resources>

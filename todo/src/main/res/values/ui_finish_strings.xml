@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_search_show">Show</string>
+    <string name="copy_repeat_selector_month_pattern">MMM</string>
+</resources>

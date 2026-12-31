@@ -1,0 +1,20 @@
+<resources>
+    <string name="wear_sync_connected">接続済み</string>
+    <string name="wear_sync_awaiting_confirmation">前回の同期：確認待ち</string>
+    <string name="wear_sync_checking">接続を確認中…</string>
+    <string name="wear_sync_connectivity">Watch の接続</string>
+    <string name="wear_sync_footer_missing_app">Wear OS ウォッチに Reminders をインストールしてください</string>
+    <string name="wear_sync_footer_unpaired">ウォッチのコンパニオンアプリでペアリングしてください</string>
+    <string name="wear_sync_just_now">たった今</string>
+    <string name="wear_sync_last_sync">前回の同期：%1$s</string>
+    <string name="wear_sync_missing_app">Reminders 未インストール</string>
+    <string name="wear_sync_not_paired">未ペアリング</string>
+    <string name="wear_sync_section_footer">ペアリング済みのウォッチに Reminders がインストールされている場合、変更は Wear OS データレイヤー経由で自動的に同期されます。</string>
+    <string name="wear_sync_subtitle_connected">Wear OS ウォッチとリアルタイム通信できます</string>
+    <string name="wear_sync_subtitle_paired">Wear OS ウォッチはペアリング済みです</string>
+    <string name="wear_sync_subtitle_unpaired">ペアリングされた Wear OS ウォッチが見つかりません</string>
+    <string name="wear_sync_title">Watch と同期</string>
+    <string name="wear_sync_unavailable">Watch との接続を利用できません</string>
+    <string name="wear_sync_unreachable">一時的に接続できません</string>
+    <string name="sync_watch_detail">Wear OS でリマインダーを表示、追加、完了します。</string>
+</resources>

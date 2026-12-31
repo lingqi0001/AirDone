@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_content_title">Contenu synchronisé</string>
+    <string name="sync_content_all">Tout</string>
+    <string name="sync_content_count">%1$d éléments</string>
+    <string name="sync_content_group_data">Données</string>
+    <string name="sync_content_group_device">Cet appareil</string>
+    <string name="sync_content_group_media">Médias</string>
+    <string name="sync_content_reminders">Rappels et listes</string>
+    <string name="sync_content_reminders_sub">Inclut étiquettes, modèles et suppressions récentes</string>
+    <string name="sync_content_settings">Réglages et apparence</string>
+    <string name="sync_content_settings_sub">Thème, affichage et préférences</string>
+    <string name="sync_content_media">Photos et pièces jointes</string>
+    <string name="sync_content_media_lan_sub">Fichiers image ; la première synchronisation peut être plus longue</string>
+    <string name="sync_content_lan_footer">Seuls les éléments activés sur les deux appareils sont synchronisés. Les désactiver conserve les données existantes sur chaque appareil. Ces choix ne s’appliquent qu’à cet appareil.</string>
+    <string name="lan_auto_footer_short">Après modification, les changements sont synchronisés vers les appareils choisis sur le même Wi-Fi. Les appareils absents les recevront à leur retour.</string>
+</resources>

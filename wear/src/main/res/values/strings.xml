@@ -1,0 +1,19 @@
+<resources>
+    <string-array name="android_wear_capabilities" translatable="false"><item>chrono_wear</item></string-array>
+    <string name="app_name">Reminders</string>
+    <string name="sync">Refresh</string>
+    <string name="syncing">Syncing…</string>
+    <string name="offline">Check phone connection</string>
+    <string name="rejected">List changed. Refresh and try again.</string>
+    <string name="new_item">New reminder</string>
+    <string name="dictate">Dictate</string>
+    <string name="add">Add</string>
+    <string name="retry">Retry</string>
+    <string name="empty">No reminders</string>
+    <string name="completed">Show completed</string>
+    <string name="hide_completed">Hide completed</string>
+    <string name="back">My lists</string>
+    <string name="no_voice">Use the keyboard to enter a reminder.</string>
+    <string name="discard">Discard pending edit</string>
+    <string name="storage_failed">Unable to save. Check watch storage.</string>
+</resources>

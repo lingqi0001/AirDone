@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ported verbatim from ITD/TodoReminders/*.lproj/Localizable.strings -->
+    <string name="dp_templates">範本</string>
+    <string name="dp_settings_and_appearance">設定與外觀</string>
+    <string name="dp_reminders">提醒事項</string>
+    <string name="dp_display">顯示</string>
+    <string name="dp_settings">設定</string>
+    <string name="dp_appearance">外觀</string>
+    <string name="dp_layout">佈局</string>
+    <string name="dp_navigation">導覽列</string>
+    <string name="dp_cloud_sync">雲端同步</string>
+    <string name="dp_download_other_versions">下載其他版本</string>
+    <string name="dp_download_available_for">%1$s、%2$s、手錶和網頁版都有。</string>
+    <string name="dp_download_pick_up">換台裝置，接著用</string>
+    <string name="dp_download_once_synced">同步後，每台裝置上都是同一份清單。</string>
+    <string name="dp_download_apple_devices">Apple 裝置</string>
+    <string name="dp_download_other_devices">其他裝置</string>
+    <string name="dp_download_get">取得</string>
+    <string name="dp_download_installed">已安裝</string>
+    <string name="dp_download_address">網址</string>
+    <string name="dp_download_view">檢視</string>
+    <string name="dp_download_or_later">%1$s 或以上版本</string>
+    <string name="dp_download_mac_req">M1 或更新晶片，macOS 14 以上</string>
+    <string name="dp_download_web_version">網頁版</string>
+    <string name="dp_download_web_detail">免安裝，用瀏覽器打開</string>
+    <string name="dp_download_more_devices">更多裝置</string>
+    <string name="dp_download_more_detail">卓卓窗窗蒙蒙</string>
+    <string name="dp_download_after_installing">安裝好之後</string>
+    <string name="dp_download_icloud_footer">Apple 裝置之間可以用 iCloud。</string>
+    <string name="dp_download_use_computer">在電腦上使用</string>
+    <string name="dp_download_install_on">在 %1$s 上安裝</string>
+    <string name="dp_download_scan_store">用 %1$s 的相機掃一掃，打開 App Store。</string>
+    <string name="dp_download_mac_step1">打開 Mac 上的 App Store。</string>
+    <string name="dp_download_mac_step2">搜尋「晨序清單」。</string>
+    <string name="dp_download_mac_step3">選「iPhone 與 iPad App」，再按「取得」。</string>
+    <string name="dp_download_watch_step1">打開 iPhone 上的 Watch App。</string>
+    <string name="dp_download_watch_step2">滑到「可用的 App」。</string>
+    <string name="dp_download_watch_step3">點「晨序清單」旁邊的「安裝」。</string>
+    <string name="dp_download_web_note">在電腦的瀏覽器裡輸入這個網址。</string>
+    <string name="dp_download_more_note">用另一台裝置掃一掃，或在瀏覽器裡輸入這個網址。</string>
+    <string name="dp_download_send_link">分享連結</string>
+    <string name="dp_download_copied">已複製</string>
+    <string name="dp_download_copy_link">複製連結</string>
+    <string name="dp_download_qr_code">QR 碼</string>
+    <string name="dp_download_lineup_a11y">晨序清單在 Mac、iPad、iPhone 和 Apple Watch 上</string>
+    <string name="dp_download_sync_devices">跨裝置同步</string>
+    <string name="dp_download_close">關閉</string>
+</resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sync conflicts (ported from iOS) -->
+    <string name="sync_conflicts_this">本機 · %1$s</string>
+    <string name="sync_conflicts_auto">已自動處理</string>
+    <string name="sync_conflicts_auto_footer">若兩部裝置都修改了同一個項目，系統會自動保留一個版本。你也可以改用另一個版本。</string>
+    <string name="sync_conflicts_cant_apply">無法套用</string>
+    <string name="sync_conflicts_auto_empty">最近 30 天沒有自動處理過的內容。</string>
+    <string name="sync_conflicts_auto_records">記錄保留 30 天。改用另一個版本後，會在下次同步時傳給其他裝置。</string>
+    <string name="sync_conflicts_kept_here">保留了本機的版本</string>
+    <string name="sync_conflicts_kept_on">保留了 %1$s 的版本</string>
+    <string name="sync_conflicts_switched_here">已改用本機的版本</string>
+    <string name="sync_conflicts_switched_on">已改用 %1$s 的版本</string>
+    <string name="sync_conflicts_hint_deleted">一部裝置刪除了它，另一部修改了它，所以保留了修改後的版本。</string>
+    <string name="sync_conflicts_hint">點另一邊可以改用那個版本。</string>
+    <string name="sync_conflicts_show_records">顯示同步記錄</string>
+    <string name="sync_c_title">標題</string>
+    <string name="sync_c_name">名稱</string>
+    <string name="sync_c_notes">備註</string>
+    <string name="sync_c_due">截止日期</string>
+    <string name="sync_c_completed">已完成</string>
+    <string name="sync_c_not_completed">未完成</string>
+    <string name="sync_c_priority">優先順序</string>
+    <string name="sync_c_flag">旗標</string>
+    <string name="sync_c_tags">標籤</string>
+    <string name="sync_c_subtasks">子任務</string>
+    <string name="sync_c_links">連結</string>
+    <string name="sync_c_repeat">重複</string>
+    <string name="sync_c_alert">提醒</string>
+    <string name="sync_c_location">位置</string>
+    <string name="sync_c_section">分區</string>
+    <string name="sync_c_images">圖片</string>
+    <string name="sync_c_pinned">置頂</string>
+    <string name="sync_c_appearance">外觀</string>
+    <string name="sync_c_deleted_or_edited">刪除與修改</string>
+    <string name="sync_c_other">其他資訊</string>
+    <string name="sync_c_deleted">已刪除</string>
+    <string name="sync_c_edited">已修改</string>
+    <string name="sync_c_changed">已更改</string>
+    <string name="sync_c_items">%1$d 項</string>
+    <string name="sync_c_none">無</string>
+    <string name="sync_c_on">開</string>
+    <string name="sync_c_off">關閉</string>
+    <string name="sync_c_reminders">提醒事項</string>
+    <string name="sync_c_lists">列表</string>
+    <string name="sync_c_untitled">未命名</string>
+    <string name="sync_c_ok">好</string>
+    <string name="sync_c_noun_phone">手機</string>
+    <string name="sync_c_noun_tablet">平板</string>
+</resources>

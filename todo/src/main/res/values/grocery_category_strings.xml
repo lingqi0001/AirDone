@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_grocery_category_baby_care">"Baby Care"</string>
+    <string name="copy_grocery_category_bakery">"Bakery"</string>
+    <string name="copy_grocery_category_baking_items">"Baking Items"</string>
+    <string name="copy_grocery_category_beverages">"Beverages"</string>
+    <string name="copy_grocery_category_breads_cereals">"Breads &amp; Cereals"</string>
+    <string name="copy_grocery_category_canned_foods_soups">"Canned Foods &amp; Soups"</string>
+    <string name="copy_grocery_category_coffee_tea">"Coffee &amp; Tea"</string>
+    <string name="copy_grocery_category_dairy_eggs_cheese">"Dairy, Eggs &amp; Cheese"</string>
+    <string name="copy_grocery_category_deli">"Deli"</string>
+    <string name="copy_grocery_category_frozen_foods">"Frozen Foods"</string>
+    <string name="copy_grocery_category_household_items">"Household Items"</string>
+    <string name="copy_grocery_category_meat">"Meat"</string>
+    <string name="copy_grocery_category_oils_dressings">"Oils &amp; Dressings"</string>
+    <string name="copy_grocery_category_pasta_rice_beans">"Pasta, Rice &amp; Beans"</string>
+    <string name="copy_grocery_category_personal_care_health">"Personal Care &amp; Health"</string>
+    <string name="copy_grocery_category_pet_care">"Pet Care"</string>
+    <string name="copy_grocery_category_produce">"Produce"</string>
+    <string name="copy_grocery_category_sauces_condiments">"Sauces &amp; Condiments"</string>
+    <string name="copy_grocery_category_seafood">"Seafood"</string>
+    <string name="copy_grocery_category_snacks_candy">"Snacks &amp; Candy"</string>
+    <string name="copy_grocery_category_spices_seasonings">"Spices &amp; Seasonings"</string>
+    <string name="copy_grocery_category_wine_beer_spirits">"Wine, Beer &amp; Spirits"</string>
+    <string name="copy_grocery_category_other">"Other"</string>
+</resources>

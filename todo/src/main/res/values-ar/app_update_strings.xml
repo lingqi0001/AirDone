@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_check_title">التحقق من التحديثات</string>
+    <string name="app_update_auto_check">التحقق التلقائي</string>
+    <string name="app_update_status_checking">جارٍ التحقق…</string>
+    <string name="app_update_status_up_to_date">محدّث</string>
+    <string name="app_update_status_available">يتوفر v%1$s</string>
+    <string name="app_update_status_downloading">جارٍ التنزيل %1$d%%</string>
+    <string name="app_update_status_ready">جاهز للتثبيت</string>
+    <string name="app_update_status_failed">فشل التحقق</string>
+    <string name="app_update_dialog_title">يتوفر تحديث</string>
+    <string name="app_update_dialog_version">الإصدار %1$s (%2$d) · %3$s</string>
+    <string name="app_update_dialog_default_notes">يتوفر إصدار معاينة جديد على GitHub Releases.</string>
+    <string name="app_update_notes_title">ما الجديد</string>
+    <string name="app_update_dialog_downloading">جارٍ تنزيل التحديث… %1$s / %2$s (%3$d%%)</string>
+    <string name="app_update_dialog_verifying">جارٍ التحقق من الحزمة…</string>
+    <string name="app_update_dialog_permission">اسمح بتثبيت التطبيقات غير المعروفة لتطبيق Chrono Reminders ثم عد لإكمال التثبيت.</string>
+    <string name="app_update_dialog_ready">تم التحقق من الملف. اضغط على تثبيت للتحديث دون فقدان بياناتك.</string>
+    <string name="app_update_action_update">التحديث الآن</string>
+    <string name="app_update_action_install">تثبيت</string>
+    <string name="app_update_action_open_settings">فتح الإعدادات</string>
+    <string name="app_update_action_retry">إعادة المحاولة</string>
+    <string name="app_update_action_browser">فتح صفحة التنزيل</string>
+    <string name="app_update_action_skip">تخطي هذا الإصدار</string>
+    <string name="app_update_action_later">لاحقًا</string>
+    <string name="app_update_action_cancel">إلغاء</string>
+    <string name="app_update_error_network">تعذر الوصول إلى GitHub Releases. تحقق من الاتصال وحاول مرة أخرى.</string>
+    <string name="app_update_error_checksum">فشل التحقق من سلامة الملف الذي تم تنزيله.</string>
+    <string name="app_update_error_signature">توقيع ملف APK لا يطابق التطبيق المثبت.</string>
+    <string name="app_update_error_package">ملف APK لا يطابق هذا التطبيق أو الإصدار.</string>
+    <string name="app_update_error_url">تم حظر رابط تنزيل غير موثوق.</string>
+    <string name="app_update_error_size">تجاوز ملف APK الحد الأقصى المسموح به للحجم.</string>
+    <string name="app_update_toast_up_to_date">أنت تستخدم أحدث إصدار بالفعل (%1$s).</string>
+</resources>

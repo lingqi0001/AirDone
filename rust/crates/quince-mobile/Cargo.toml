@@ -1,0 +1,23 @@
+[package]
+name = "quince-mobile"
+version = "0.4.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Skykeep's engine for Android: the Kotlin app's one door into it, through UniFFI."
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+quince-auth = { path = "../quince-auth" }
+quince-icloud = { path = "../quince-icloud" }
+quince-core = { path = "../quince-core" }
+quince-sync = { path = "../quince-sync" }
+serde_json.workspace = true
+uniffi = "0.32"
+jiff = "0.2.37"
+reqwest.workspace = true
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread"] }

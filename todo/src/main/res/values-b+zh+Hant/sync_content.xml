@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_content_title">同步內容</string>
+    <string name="sync_content_all">全部</string>
+    <string name="sync_content_count">%1$d 項</string>
+    <string name="sync_content_group_data">資料</string>
+    <string name="sync_content_group_device">這台裝置</string>
+    <string name="sync_content_group_media">圖片</string>
+    <string name="sync_content_reminders">提醒事項與列表</string>
+    <string name="sync_content_reminders_sub">包含標籤、範本與最近刪除</string>
+    <string name="sync_content_settings">設定與外觀</string>
+    <string name="sync_content_settings_sub">主題、顯示方式與各項偏好</string>
+    <string name="sync_content_media">照片與附件</string>
+    <string name="sync_content_media_lan_sub">圖片檔案，首次同步會比較久</string>
+    <string name="sync_content_lan_footer">兩台裝置都開啟的內容才會同步。關閉後，既有的資料會留在各自的裝置上。這裡的選擇只對這台裝置生效。</string>
+    <string name="lan_auto_footer_short">修改後會自動同步到所選裝置（需在同一 Wi-Fi），不在附近的裝置回來後補上。</string>
+</resources>

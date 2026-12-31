@@ -1,0 +1,20 @@
+<resources>
+    <string name="wear_sync_connected">Verbonden</string>
+    <string name="wear_sync_awaiting_confirmation">Laatst gesynchroniseerd: wacht op bevestiging</string>
+    <string name="wear_sync_checking">Verbinding controleren…</string>
+    <string name="wear_sync_connectivity">Watch-verbinding</string>
+    <string name="wear_sync_footer_missing_app">Installeer Reminders op je Wear OS-horloge</string>
+    <string name="wear_sync_footer_unpaired">Koppel een Wear OS-horloge in de bijbehorende app</string>
+    <string name="wear_sync_just_now">Zojuist</string>
+    <string name="wear_sync_last_sync">Laatst gesynchroniseerd: %1$s</string>
+    <string name="wear_sync_missing_app">Reminders niet geïnstalleerd</string>
+    <string name="wear_sync_not_paired">Niet gekoppeld</string>
+    <string name="wear_sync_section_footer">Wijzigingen worden automatisch gesynchroniseerd via de Wear OS Data Layer zodra Reminders op je gekoppelde horloge is geïnstalleerd.</string>
+    <string name="wear_sync_subtitle_connected">Wear OS-horloge is beschikbaar voor live communicatie</string>
+    <string name="wear_sync_subtitle_paired">Wear OS-horloge is gekoppeld</string>
+    <string name="wear_sync_subtitle_unpaired">Geen gekoppeld Wear OS-horloge gevonden</string>
+    <string name="wear_sync_title">Synchroniseren met Watch</string>
+    <string name="wear_sync_unavailable">Watch-verbinding niet beschikbaar</string>
+    <string name="wear_sync_unreachable">Tijdelijk onbereikbaar</string>
+    <string name="sync_watch_detail">Bekijk, maak en voltooi herinneringen op Wear OS.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In-app widget library (DesktopWidgetsScreen). -->
+<resources>
+    <string name="wl_search">ウィジェットを検索</string>
+    <string name="wl_see_all">すべて表示</string>
+    <string name="wl_cat_reminders">リマインダー</string>
+    <string name="wl_no_results">結果なし</string>
+</resources>

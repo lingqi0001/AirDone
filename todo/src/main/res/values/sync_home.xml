@@ -1,0 +1,7 @@
+<resources>
+    <string name="sync_devices_detail">Sync over Wi-Fi or with an account.</string>
+    <string name="sync_lan_detail">Devices on the same Wi-Fi sync directly, without the cloud.</string>
+    <string name="sync_cloud_detail">Sign in to sync Android and Apple devices.</string>
+    <string name="sync_web_detail">Sync with a browser over Wi-Fi or Bluetooth.</string>
+    <string name="sync_backup_detail">Export a backup file or restore from one.</string>
+</resources>

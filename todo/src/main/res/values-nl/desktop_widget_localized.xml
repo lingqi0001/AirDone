@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from localization/strings.json. -->
+<resources>
+    <string name="desktop_reminders_empty">Geen herinneringen</string>
+    <string name="desktop_widgets_miui_shortcut_blocked">De snelkoppelingstoestemming is uitgeschakeld op Xiaomi. Schakel deze in bij instellingen.</string>
+    <string name="desktop_widgets_open_perm_settings">Toestemming inschakelen</string>
+    <string name="desktop_widgets_pin_unsupported">Direct toevoegen kan niet. Houd het beginscherm ingedrukt en zoek bij Android-widgets.</string>
+    <string name="desktop_widgets_pinned_hint">Verzoek verzonden. Bevestig op het beginscherm.</string>
+    <string name="desktop_widgets_title">Beginschermwidgets</string>
+</resources>

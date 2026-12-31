@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from localization/strings.json. -->
+<resources>
+    <string name="desktop_reminders_empty">リマインダーなし</string>
+    <string name="desktop_widgets_miui_shortcut_blocked">Xiaomiでホーム画面ショートカットの権限が無効です。設定で有効にしてください。</string>
+    <string name="desktop_widgets_open_perm_settings">権限を有効化</string>
+    <string name="desktop_widgets_pin_unsupported">直接追加できません。ホーム画面を長押しし、Androidウィジェットを探してください。</string>
+    <string name="desktop_widgets_pinned_hint">追加リクエストを送信しました。ホーム画面で確認してください。</string>
+    <string name="desktop_widgets_title">ホーム画面ウィジェット</string>
+</resources>

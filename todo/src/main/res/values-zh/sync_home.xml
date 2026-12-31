@@ -1,0 +1,7 @@
+<resources>
+    <string name="sync_devices_detail">通过无线局域网或账户同步。</string>
+    <string name="sync_lan_detail">同一无线局域网内的设备直接同步，无需云端。</string>
+    <string name="sync_cloud_detail">登录账户，在安卓和 Apple 设备之间同步。</string>
+    <string name="sync_web_detail">通过无线局域网或蓝牙与浏览器同步。</string>
+    <string name="sync_backup_detail">导出备份文件，或从备份恢复。</string>
+</resources>

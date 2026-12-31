@@ -1,0 +1,590 @@
+{
+  "groceryChineseSuffixes": [
+    {
+      "category": "beverages",
+      "suffixes": [
+        "果汁",
+        "橙汁",
+        "汽水",
+        "可乐",
+        "苏打水",
+        "可樂",
+        "蘇打水",
+        "氣泡水",
+        "ジュース",
+        "サイダー",
+        "コーラ"
+      ]
+    },
+    {
+      "category": "coffee_tea",
+      "suffixes": [
+        "咖啡",
+        "拿铁",
+        "茶",
+        "拿鐵",
+        "烏龍茶",
+        "綠茶",
+        "紅茶",
+        "コーヒー",
+        "ラテ",
+        "緑茶"
+      ]
+    },
+    {
+      "category": "wine_beer_spirits",
+      "suffixes": [
+        "啤酒",
+        "红酒",
+        "白酒",
+        "葡萄酒",
+        "洋酒",
+        "紅酒",
+        "高粱酒",
+        "清酒",
+        "ビール",
+        "ワイン",
+        "焼酎",
+        "日本酒"
+      ]
+    },
+    {
+      "category": "dairy_eggs_cheese",
+      "suffixes": [
+        "牛奶",
+        "酸奶",
+        "奶酪",
+        "芝士",
+        "鸡蛋",
+        "鮮奶",
+        "優格",
+        "優酪乳",
+        "乳酪",
+        "起司",
+        "雞蛋",
+        "チーズ",
+        "ヨーグルト",
+        "牛乳",
+        "卵"
+      ]
+    },
+    {
+      "category": "meat",
+      "suffixes": [
+        "猪肉",
+        "牛肉",
+        "羊肉",
+        "鸡肉",
+        "五花肉",
+        "排骨",
+        "豬肉",
+        "雞肉",
+        "牛排",
+        "雞胸肉",
+        "豚肉",
+        "鶏肉"
+      ]
+    },
+    {
+      "category": "breads_cereals",
+      "suffixes": [
+        "面包",
+        "吐司",
+        "麦片",
+        "麵包",
+        "麥片",
+        "燕麥",
+        "食パン",
+        "パン",
+        "シリアル"
+      ]
+    },
+    {
+      "category": "bakery",
+      "suffixes": [
+        "蛋糕",
+        "蛋挞",
+        "可颂",
+        "蛋撻",
+        "可頌",
+        "司康",
+        "ケーキ",
+        "クロワッサン"
+      ]
+    },
+    {
+      "category": "oils_dressings",
+      "suffixes": [
+        "食用油",
+        "橄榄油",
+        "沙拉酱",
+        "橄欖油",
+        "沙拉醬",
+        "麻油",
+        "オリーブオイル",
+        "ドレッシング",
+        "マヨネーズ"
+      ]
+    },
+    {
+      "category": "sauces_condiments",
+      "suffixes": [
+        "酱油",
+        "辣酱",
+        "番茄酱",
+        "牛肉酱",
+        "醬油",
+        "辣醬",
+        "番茄醬",
+        "蠔油",
+        "醤油",
+        "ケチャップ",
+        "ソース",
+        "味噌"
+      ]
+    },
+    {
+      "category": "snacks_candy",
+      "suffixes": [
+        "薯片",
+        "饼干",
+        "糖果",
+        "巧克力",
+        "洋芋片",
+        "餅乾",
+        "ポテトチップス",
+        "クッキー",
+        "チョコレート"
+      ]
+    },
+    {
+      "category": "personal_care_health",
+      "suffixes": [
+        "洗发水",
+        "沐浴露",
+        "牙膏",
+        "洗面奶",
+        "洗髮精",
+        "沐浴乳",
+        "洗面乳",
+        "シャンプー",
+        "ボディソープ",
+        "歯磨き粉"
+      ]
+    },
+    {
+      "category": "household_items",
+      "suffixes": [
+        "洗衣液",
+        "洗洁精",
+        "垃圾袋",
+        "纸巾",
+        "洗衣精",
+        "洗碗精",
+        "衛生紙",
+        "紙巾",
+        "洗剤",
+        "ゴミ袋",
+        "トイレットペーパー",
+        "ティッシュ"
+      ]
+    },
+    {
+      "category": "pet_care",
+      "suffixes": [
+        "猫粮",
+        "狗粮",
+        "猫砂",
+        "貓糧",
+        "狗糧",
+        "貓砂",
+        "キャットフード",
+        "ドッグフード"
+      ]
+    }
+  ],
+  "groceryFrozenCJK": [
+    "冷冻",
+    "冷凍",
+    "速冻",
+    "冰冻",
+    "速凍",
+    "冰凍",
+    "冷凍食品",
+    "凍結"
+  ],
+  "groceryCannedCJK": [
+    "罐装",
+    "罐头",
+    "罐頭",
+    "罐裝",
+    "缶詰"
+  ],
+  "groceryStripCJK": [
+    "新鲜",
+    "有机",
+    "新鮮",
+    "有機",
+    "オーガニック"
+  ],
+  "groceryQuantityNumerals": "一二两三四五六七八九十百千万",
+  "groceryQuantityWords": [
+    "千克",
+    "毫升"
+  ],
+  "groceryQuantityChars": "瓶盒袋包斤克升听罐条个颗只块片箱打",
+  "groceryCategoryLegacyTitles": {
+    "baby_care": [
+      "Baby Care",
+      "婴儿护理",
+      "嬰兒護理",
+      "ベビーケア",
+      "Bebés",
+      "유아용품",
+      "Prima infanzia",
+      "Bébé",
+      "مستلزمات الأطفال",
+      "Babyverzorging",
+      "Babypflege"
+    ],
+    "bakery": [
+      "Bakery",
+      "烘焙食品",
+      "ベーカリー",
+      "Panadería",
+      "베이커리",
+      "Panetteria",
+      "Boulangerie",
+      "مخبوزات",
+      "Bakkerij",
+      "Bäckerei"
+    ],
+    "baking_items": [
+      "Baking Items",
+      "烘焙原料",
+      "製菓材料",
+      "Repostería",
+      "베이킹 재료",
+      "Ingredienti per dolci",
+      "Pâtisserie",
+      "مستلزمات الخبز",
+      "Bakbenodigdheden",
+      "Backzutaten"
+    ],
+    "beverages": [
+      "Beverages",
+      "饮料",
+      "飲料",
+      "飲料・ドリンク",
+      "Bebidas",
+      "음료",
+      "Bevande",
+      "Boissons",
+      "مشروبات",
+      "Dranken",
+      "Getränke"
+    ],
+    "breads_cereals": [
+      "Breads & Cereals",
+      "面包与谷物",
+      "麵包與穀物",
+      "パン・シリアル",
+      "Pan y cereales",
+      "빵 및 시리얼",
+      "Pane e cereali",
+      "Pains et céréales",
+      "خبز وحبوب",
+      "Brood en ontbijtgranen",
+      "Brot & Müsli"
+    ],
+    "canned_foods_soups": [
+      "Canned Foods & Soups",
+      "罐头与汤品",
+      "罐頭與湯品",
+      "缶詰・スープ",
+      "Conservas y sopas",
+      "통조림 및 수프",
+      "Conserve e zuppe",
+      "Conserves et soupes",
+      "معلبات وشوربات",
+      "Conserven en soepen",
+      "Konserven & Suppen"
+    ],
+    "coffee_tea": [
+      "Coffee & Tea",
+      "咖啡与茶",
+      "咖啡與茶",
+      "コーヒー・お茶",
+      "Café y té",
+      "커피 및 차",
+      "Caffè e tè",
+      "Café et thé",
+      "قهوة وشاي",
+      "Koffie en thee",
+      "Kaffee & Tee"
+    ],
+    "dairy_eggs_cheese": [
+      "Dairy, Eggs & Cheese",
+      "乳制品、蛋类与奶酪",
+      "乳製品、蛋類與起司",
+      "乳製品・卵・チーズ",
+      "Lácteos, huevos y quesos",
+      "유제품, 달걀 및 치즈",
+      "Latticini, uova e formaggi",
+      "Produits laitiers, œufs et fromages",
+      "ألبان وبيض وأجبان",
+      "Zuivel, eieren en kaas",
+      "Milchprodukte, Eier & Käse"
+    ],
+    "deli": [
+      "Deli",
+      "熟食",
+      "惣菜・デリ",
+      "Charcutería",
+      "델리 · 즉석식품",
+      "Gastronomia",
+      "Traiteur",
+      "أطعمة جاهزة",
+      "Delicatessen",
+      "Feinkost"
+    ],
+    "frozen_foods": [
+      "Frozen Foods",
+      "冷冻食品",
+      "冷凍食品",
+      "Fríos y congelados",
+      "Congelados",
+      "냉동식품",
+      "Surgelati",
+      "Surgelés",
+      "أطعمة مجمدة",
+      "Diepvries",
+      "Tiefkühlkost"
+    ],
+    "household_items": [
+      "Household Items",
+      "家居用品",
+      "日用品・雑貨",
+      "Hogar",
+      "생활용품",
+      "Casa e pulizia",
+      "Entretien et maison",
+      "مستلزمات منزلية",
+      "Huishouden",
+      "Haushaltswaren"
+    ],
+    "meat": [
+      "Meat",
+      "肉类",
+      "肉類",
+      "Carnes",
+      "육류",
+      "Carne",
+      "Viandes",
+      "لحوم",
+      "Vlees",
+      "Fleisch"
+    ],
+    "oils_dressings": [
+      "Oils & Dressings",
+      "食用油与沙拉酱",
+      "食用油與沙拉醬",
+      "油・ドレッシング",
+      "Aceites y aderezos",
+      "오일 및 드레싱",
+      "Oli e condimenti",
+      "Huiles et vinaigrettes",
+      "زيوت وتتبيلات",
+      "Olie en dressings",
+      "Öle & Dressings"
+    ],
+    "pasta_rice_beans": [
+      "Pasta, Rice & Beans",
+      "意面、米与豆类",
+      "義大利麵、米與豆類",
+      "麺類・米・豆類",
+      "Pasta, arroz y legumbres",
+      "면, 쌀 및 곡류",
+      "Pasta, riso e legumi",
+      "Pâtes, riz et légumineuses",
+      "معكرونة وأرز وبقوليات",
+      "Pasta, rijst en peulvruchten",
+      "Nudeln, Reis & Hülsenfrüchte"
+    ],
+    "personal_care_health": [
+      "Personal Care & Health",
+      "个人护理与健康",
+      "個人護理與健康",
+      "パーソナルケア・健康",
+      "Cuidado personal y salud",
+      "개인위생 및 건강",
+      "Cura personale e salute",
+      "Hygiène et santé",
+      "العناية الشخصية والصحة",
+      "Persoonlijke verzorging en gezondheid",
+      "Körperpflege & Gesundheit"
+    ],
+    "pet_care": [
+      "Pet Care",
+      "宠物护理",
+      "寵物護理",
+      "ペット用品",
+      "Mascotas",
+      "반려동물",
+      "Animali",
+      "Animalerie",
+      "رعاية الحيوانات الأليفة",
+      "Huisdieren",
+      "Tierbedarf"
+    ],
+    "produce": [
+      "Produce",
+      "生鲜果蔬",
+      "生鮮蔬果",
+      "生鮮食品・青果",
+      "Frutas y verduras",
+      "신선 채소 · 과일",
+      "Frutta e verdura",
+      "Fruits et légumes",
+      "فواكه وخضروات",
+      "Groente en fruit",
+      "Obst & Gemüse"
+    ],
+    "sauces_condiments": [
+      "Sauces & Condiments",
+      "酱料与调味品",
+      "醬料與調味料",
+      "調味料・ソース",
+      "Salsas y condimentos",
+      "소스 및 조미료",
+      "Salse e condimenti",
+      "Sauces et condiments",
+      "صلصات وتوابل",
+      "Sauzen en specerijen",
+      "Saucen & Würzmittel"
+    ],
+    "seafood": [
+      "Seafood",
+      "海鲜",
+      "海鮮",
+      "魚介類",
+      "Pescados y mariscos",
+      "해산물",
+      "Pesce e frutti di mare",
+      "Poissons et fruits de mer",
+      "مأكولات بحرية",
+      "Vis en zeevruchten",
+      "Fisch & Meeresfrüchte"
+    ],
+    "snacks_candy": [
+      "Snacks & Candy",
+      "零食与糖果",
+      "零食與糖果",
+      "お菓子・スナック",
+      "Aperitivos y dulces",
+      "간식 및 사탕",
+      "Snack e dolci",
+      "Snacks et confiseries",
+      "وجبات خفيفة وحلويات",
+      "Snacks en snoep",
+      "Snacks & Süßigkeiten"
+    ],
+    "spices_seasonings": [
+      "Spices & Seasonings",
+      "香料与调料",
+      "香料與調料",
+      "スパイス・香辛料",
+      "Especias y condimentos",
+      "향신료 및 양념",
+      "Spezie e aromi",
+      "Épices et aromates",
+      "بهارات وتوابل",
+      "Kruiden en specerijen",
+      "Gewürze & Kräuter"
+    ],
+    "wine_beer_spirits": [
+      "Wine, Beer & Spirits",
+      "酒类",
+      "酒類",
+      "お酒",
+      "Vinos, cervezas y licores",
+      "주류",
+      "Vini, birre e liquori",
+      "Vins, bières et spiritueux",
+      "مشروبات كحولية",
+      "Wijn, bier en sterke drank",
+      "Wein, Bier & Spirituosen"
+    ],
+    "other": [
+      "Other",
+      "其他",
+      "その他",
+      "Otros",
+      "기타",
+      "Altro",
+      "Autres",
+      "أخرى",
+      "Overig",
+      "Sonstiges"
+    ]
+  },
+  "legacyDefaultNames": {
+    "list.reminders": [
+      "提醒",
+      "Reminders",
+      "提醒事項",
+      "リマインダー",
+      "Recordatorios",
+      "리마인더",
+      "미리 알림",
+      "Promemoria",
+      "Rappels",
+      "التذكيرات",
+      "Herinneringen",
+      "Erinnerungen"
+    ]
+  },
+  "locationPresetAliases": {
+    "getting_in": [
+      "getting in car",
+      "getting in the car",
+      "上车时",
+      "上車時",
+      "乗車時",
+      "al subir al coche",
+      "차에 탈 때",
+      "salendo in auto",
+      "en montant en voiture",
+      "عند ركوب السيارة",
+      "bij instappen",
+      "beim Einsteigen"
+    ],
+    "getting_out": [
+      "getting out of car",
+      "getting out of the car",
+      "下车时",
+      "下車時",
+      "降車時",
+      "al bajar del coche",
+      "차에서 내릴 때",
+      "scendendo dall'auto",
+      "en descendant de voiture",
+      "عند النزول من السيارة",
+      "bij uitstappen",
+      "beim Aussteigen"
+    ],
+    "home": [
+      "arriving home",
+      "到家时",
+      "到家時",
+      "帰宅時",
+      "al llegar a casa",
+      "집에 도착할 때",
+      "arrivando a casa",
+      "en arrivant à la maison",
+      "عند الوصول إلى المنزل",
+      "bij thuiskomst",
+      "bei Ankunft zu Hause"
+    ]
+  }
+}

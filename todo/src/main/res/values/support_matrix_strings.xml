@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_matrix_title">Features &amp; Sync Support</string>
+    <string name="support_matrix_tab_android">Android Features</string>
+    <string name="support_matrix_tab_icloud">iCloud Sync</string>
+    <string name="support_matrix_load_error">Could not load the support table.</string>
+</resources>

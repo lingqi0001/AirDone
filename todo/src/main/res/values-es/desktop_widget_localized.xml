@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from localization/strings.json. -->
+<resources>
+    <string name="desktop_reminders_empty">Sin recordatorios</string>
+    <string name="desktop_widgets_miui_shortcut_blocked">El permiso de accesos directos está desactivado en Xiaomi. Actívalo en ajustes.</string>
+    <string name="desktop_widgets_open_perm_settings">Activar permiso</string>
+    <string name="desktop_widgets_pin_unsupported">No se puede añadir directamente. Mantén pulsada la pantalla de inicio y busca en Widgets de Android.</string>
+    <string name="desktop_widgets_pinned_hint">Solicitud enviada. Confirma en la pantalla de inicio.</string>
+    <string name="desktop_widgets_title">Widgets de pantalla de inicio</string>
+</resources>

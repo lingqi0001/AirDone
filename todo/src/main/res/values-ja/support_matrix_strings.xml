@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_matrix_title">機能と同期の対応状況</string>
+    <string name="support_matrix_tab_android">Android 機能</string>
+    <string name="support_matrix_tab_icloud">iCloud 同期</string>
+    <string name="support_matrix_load_error">対応表を読み込めませんでした。</string>
+</resources>

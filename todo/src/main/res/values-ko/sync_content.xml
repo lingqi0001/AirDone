@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_content_title">동기화 내용</string>
+    <string name="sync_content_all">전체</string>
+    <string name="sync_content_count">%1$d개 항목</string>
+    <string name="sync_content_group_data">데이터</string>
+    <string name="sync_content_group_device">이 기기</string>
+    <string name="sync_content_group_media">이미지</string>
+    <string name="sync_content_reminders">미리 알림 및 목록</string>
+    <string name="sync_content_reminders_sub">태그, 템플릿 및 최근 삭제된 항목 포함</string>
+    <string name="sync_content_settings">설정 및 모양</string>
+    <string name="sync_content_settings_sub">테마, 표시 방식 및 환경설정</string>
+    <string name="sync_content_media">사진 및 첨부 파일</string>
+    <string name="sync_content_media_lan_sub">이미지 파일, 첫 동기화는 오래 걸릴 수 있음</string>
+    <string name="sync_content_lan_footer">두 기기 모두에서 켠 항목만 동기화됩니다. 끄더라도 기존 데이터는 각 기기에 남습니다. 이 선택은 이 기기에만 적용됩니다.</string>
+    <string name="lan_auto_footer_short">편집하면 같은 Wi-Fi에 있는 선택한 기기로 자동 동기화됩니다. 떨어져 있는 기기는 돌아오면 반영됩니다.</string>
+</resources>

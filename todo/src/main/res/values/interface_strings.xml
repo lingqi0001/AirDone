@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- about_screens -->
+    <string name="copy_about_screens_application">"Application"</string>
+    <string name="copy_about_screens_default_list">"Default List"</string>
+    <string name="copy_about_screens_legal">"Legal"</string>
+    <string name="copy_about_screens_support">"Support"</string>
+
+    <!-- reminder links -->
+    <string name="reminder_open_url">"Open URL"</string>
+
+    <!-- group_detail_content -->
+    <string name="copy_group_detail_content_all_completed">"All Completed"</string>
+    <string name="copy_group_detail_content_clear_completed_reminders">"Clear Completed Reminders"</string>
+    <string name="copy_group_detail_content_delete_group">"Delete Group"</string>
+    <string name="copy_group_detail_content_delete_reminder">"Delete Reminder"</string>
+    <string name="copy_group_detail_content_group_options">"Group Options"</string>
+    <string name="copy_group_detail_content_no_reminders">"No Reminders"</string>
+    <string name="copy_group_detail_content_one_completed_reminder_will_be_deleted_from_t">"One completed reminder will be deleted from this group."</string>
+    <string name="copy_group_detail_content_others">"Others"</string>
+    <string name="copy_group_detail_content_print">"Print"</string>
+    <string name="copy_group_detail_content_select_reminders">"Select Reminders"</string>
+    <string name="copy_group_detail_content_show_group_info">"Show Group Info"</string>
+
+    <!-- home_adjust -->
+    <string name="copy_home_adjust_discard">"Discard"</string>
+    <string name="copy_home_adjust_discard_changes">"Discard changes?"</string>
+    <string name="copy_home_adjust_hidden">"Hidden"</string>
+    <string name="copy_home_adjust_hide">"Hide"</string>
+    <string name="copy_home_adjust_keep_editing">"Keep Editing"</string>
+    <string name="copy_home_adjust_resize">"Resize"</string>
+    <string name="copy_home_adjust_your_changes_to_the_home_cards_will_be_lost">"Your changes to the home cards will be lost."</string>
+
+    <!-- inline_subtask_rows -->
+    <string name="copy_inline_subtask_rows_add_note">"Add Note"</string>
+    <string name="copy_inline_subtask_rows_delete_subtask">"Delete Subtask?"</string>
+
+    <!-- main_activity -->
+    <string name="copy_main_activity_deselect_all">"Deselect All"</string>
+    <string name="copy_main_activity_hide">"Hide"</string>
+    <string name="copy_main_activity_pin_to_cards">"Pin to Cards"</string>
+    <string name="copy_main_activity_recently_deleted">"Recently Deleted"</string>
+    <string name="copy_main_activity_redo">"Redo"</string>
+    <string name="copy_main_activity_select_all">"Select All"</string>
+    <string name="copy_main_activity_select_reminders">"Select Reminders"</string>
+    <string name="copy_main_activity_show_sidebar">"Show Sidebar"</string>
+    <string name="copy_main_activity_undo">"Undo"</string>
+
+    <!-- new_list_sheet -->
+    <string name="copy_new_list_sheet_edit">"Edit"</string>
+
+    <!-- new_reminder_sheet -->
+    <string name="copy_new_reminder_sheet_edit">"Edit"</string>
+
+    <!-- recently_deleted_content -->
+    <string name="copy_recently_deleted_content_delete_all">"Delete All"</string>
+    <string name="copy_recently_deleted_content_delete_all_383d1b53b1">"Delete All?"</string>
+    <string name="copy_recently_deleted_content_move">"Move"</string>
+    <string name="copy_recently_deleted_content_move_to_list">"Move to List"</string>
+    <string name="copy_recently_deleted_content_no_recently_deleted_reminders">"No Recently Deleted Reminders"</string>
+    <string name="copy_recently_deleted_content_recently_deleted">"Recently Deleted"</string>
+    <string name="copy_recently_deleted_content_recently_deleted_reminder">"Recently Deleted Reminder"</string>
+    <string name="copy_recently_deleted_content_recover">"Recover"</string>
+    <string name="copy_recently_deleted_content_recover_all">"Recover All"</string>
+    <string name="copy_recently_deleted_content_reminders_are_available_here_for_30_days_afte">"Reminders are available here for 30 days. After that time, reminders will be permanently deleted."</string>
+    <string name="copy_recently_deleted_content_select_reminders">"Select Reminders"</string>
+    <string name="copy_recently_deleted_content_these_items_and_their_time_records_will_be_pe">"These items will be permanently deleted."</string>
+    <string name="copy_recently_deleted_content_this_reminder_will_be_deleted_this_action_can">"This reminder will be deleted. This action can\'t be undone."</string>
+    <string name="copy_recently_deleted_content_to_edit_a_recently_deleted_reminder_you_ll_ne">"To edit a recently deleted reminder, you\'ll need to recover it. Recovering this reminder will move it to the default list."</string>
+    <string name="copy_recently_deleted_content_untitled">"Untitled"</string>
+
+    <!-- reminder_row_interactions -->
+    <string name="copy_reminder_row_interactions_clear_date">"Clear Date"</string>
+    <string name="copy_reminder_row_interactions_copy_title">"Copy Title"</string>
+    <string name="copy_reminder_row_interactions_cut">"Cut"</string>
+    <string name="copy_reminder_row_interactions_due_date">"Due Date"</string>
+    <string name="copy_reminder_row_interactions_high">"High"</string>
+    <string name="copy_reminder_row_interactions_indent">"Indent"</string>
+    <string name="copy_reminder_row_interactions_indent_reminder">"Indent Reminder"</string>
+    <string name="copy_reminder_row_interactions_low">"Low"</string>
+    <string name="copy_reminder_row_interactions_medium">"Medium"</string>
+    <string name="copy_reminder_row_interactions_move_to_list">"Move To List"</string>
+    <string name="copy_reminder_row_interactions_move_to_section">"Move to Section"</string>
+    <string name="copy_reminder_row_interactions_next_week">"Next Week"</string>
+    <string name="copy_reminder_row_interactions_none">"None"</string>
+    <string name="copy_reminder_row_interactions_others">"Others"</string>
+    <string name="copy_reminder_row_interactions_outdent">"Outdent"</string>
+    <string name="copy_reminder_row_interactions_outdent_reminder">"Outdent Reminder"</string>
+    <string name="copy_reminder_row_interactions_priority">"Priority"</string>
+    <string name="copy_reminder_row_interactions_tags">"Tags"</string>
+    <string name="copy_reminder_row_interactions_today">"Today"</string>
+    <string name="copy_reminder_row_interactions_tomorrow">"Tomorrow"</string>
+
+    <!-- reminder_sort_menu -->
+    <string name="copy_reminder_sort_menu_creation_date">"Creation Date"</string>
+    <string name="copy_reminder_sort_menu_due_date">"Due Date"</string>
+    <string name="copy_reminder_sort_menu_manual">"Manual"</string>
+    <string name="copy_reminder_sort_menu_priority">"Priority"</string>
+    <string name="copy_reminder_sort_menu_reverse_order">"Reverse Order"</string>
+    <string name="copy_reminder_sort_menu_title">"Title"</string>
+
+    <!-- reminder_subpages -->
+    <string name="copy_reminder_subpages_title">"Title"</string>
+
+    <!-- selection_toolbar_overlay -->
+    <string name="copy_selection_toolbar_overlay_1_hour_before">"1 hour before"</string>
+    <string name="copy_selection_toolbar_overlay_15_minutes_before">"15 minutes before"</string>
+    <string name="copy_selection_toolbar_overlay_30_minutes_before">"30 minutes before"</string>
+    <string name="copy_selection_toolbar_overlay_5_minutes_before">"5 minutes before"</string>
+    <string name="copy_selection_toolbar_overlay_add_tag">"Add Tag"</string>
+    <string name="copy_selection_toolbar_overlay_are_you_sure_you_want_to_delete_this_reminder">"Are you sure you want to delete this reminder?"</string>
+    <string name="copy_selection_toolbar_overlay_biweekly">"Biweekly"</string>
+    <string name="copy_selection_toolbar_overlay_custom">"Custom"</string>
+    <string name="copy_selection_toolbar_overlay_daily">"Daily"</string>
+    <string name="copy_selection_toolbar_overlay_date">"Date"</string>
+    <string name="copy_selection_toolbar_overlay_date_time">"Date &amp; Time"</string>
+    <string name="copy_selection_toolbar_overlay_delete_reminder">"Delete Reminder"</string>
+    <string name="copy_selection_toolbar_overlay_early_reminder">"Early Reminder"</string>
+    <string name="copy_selection_toolbar_overlay_every_3_months">"Every 3 Months"</string>
+    <string name="copy_selection_toolbar_overlay_every_6_months">"Every 6 Months"</string>
+    <string name="copy_selection_toolbar_overlay_high">"High"</string>
+    <string name="copy_selection_toolbar_overlay_hourly">"Hourly"</string>
+    <string name="copy_selection_toolbar_overlay_low">"Low"</string>
+    <string name="copy_selection_toolbar_overlay_mark_as_urgent">"Mark as Urgent"</string>
+    <string name="copy_selection_toolbar_overlay_mark_this_reminder_as_urgent_to_set_an_alarm">"Mark this reminder as urgent to set an alarm."</string>
+    <string name="copy_selection_toolbar_overlay_medium">"Medium"</string>
+    <string name="copy_selection_toolbar_overlay_monthly">"Monthly"</string>
+    <string name="copy_selection_toolbar_overlay_move_to_list">"Move to List"</string>
+    <string name="copy_selection_toolbar_overlay_move_to_section">"Move to Section"</string>
+    <string name="copy_selection_toolbar_overlay_new_section">"New Section"</string>
+    <string name="copy_selection_toolbar_overlay_new_section_with_selection">"New Section with Selection"</string>
+    <string name="copy_selection_toolbar_overlay_none">"None"</string>
+    <string name="copy_selection_toolbar_overlay_priority">"Priority"</string>
+    <string name="copy_selection_toolbar_overlay_repeat">"Repeat"</string>
+    <string name="copy_selection_toolbar_overlay_section_title">"Section Title"</string>
+    <string name="copy_selection_toolbar_overlay_time">"Time"</string>
+    <string name="copy_selection_toolbar_overlay_urgent">"Urgent"</string>
+    <string name="copy_selection_toolbar_overlay_weekdays">"Weekdays"</string>
+    <string name="copy_selection_toolbar_overlay_weekends">"Weekends"</string>
+    <string name="copy_selection_toolbar_overlay_weekly">"Weekly"</string>
+    <string name="copy_selection_toolbar_overlay_yearly">"Yearly"</string>
+
+    <!-- smart_list_card -->
+    <string name="copy_smart_list_card_banner">"Banner"</string>
+    <string name="copy_smart_list_card_card_size">"Card Size"</string>
+    <string name="copy_smart_list_card_extra_large">"Extra Large"</string>
+    <string name="copy_smart_list_card_hide">"Hide"</string>
+    <string name="copy_smart_list_card_large">"Large"</string>
+    <string name="copy_smart_list_card_medium">"Medium"</string>
+    <string name="copy_smart_list_card_move_to_my_lists">"Move to My Lists"</string>
+    <string name="copy_smart_list_card_small">"Small"</string>
+    <string name="copy_smart_list_card_tall">"Tall"</string>
+    <string name="copy_smart_list_card_wide">"Wide"</string>
+    <string name="copy_smart_list_card_wide_large">"Wide Large"</string>
+
+    <!-- smart_list_detail_content -->
+    <string name="copy_smart_list_detail_content_all_completed">"All Completed"</string>
+    <string name="copy_smart_list_detail_content_all_completed_reminders_will_be_deleted">"All completed reminders will be deleted."</string>
+    <string name="copy_smart_list_detail_content_clear_completed_reminders">"Clear Completed Reminders"</string>
+    <string name="copy_smart_list_detail_content_creation_date">"Creation Date"</string>
+    <string name="copy_smart_list_detail_content_delete_list">"Delete List"</string>
+    <string name="copy_smart_list_detail_content_delete_reminder">"Delete Reminder?"</string>
+    <string name="copy_smart_list_detail_content_delete_reminder_5713bdb51a">"Delete Reminder"</string>
+    <string name="copy_smart_list_detail_content_due_date">"Due Date"</string>
+    <string name="copy_smart_list_detail_content_earliest_first">"Earliest First"</string>
+    <string name="copy_smart_list_detail_content_edit_sections">"Edit Sections"</string>
+    <string name="copy_smart_list_detail_content_group_by_time">"Group by Time"</string>
+    <string name="copy_smart_list_detail_content_latest_first">"Latest First"</string>
+    <string name="copy_smart_list_detail_content_list_options">"List Options"</string>
+    <string name="copy_smart_list_detail_content_manual">"Manual"</string>
+    <string name="copy_smart_list_detail_content_move_down">"Move Down"</string>
+    <string name="copy_smart_list_detail_content_move_up">"Move Up"</string>
+    <string name="copy_smart_list_detail_content_no_reminders">"No Reminders"</string>
+    <string name="copy_smart_list_detail_content_one_completed_reminder_will_be_deleted">"One completed reminder will be deleted."</string>
+    <string name="copy_smart_list_detail_content_print">"Print"</string>
+    <string name="copy_smart_list_detail_content_priority">"Priority"</string>
+    <string name="copy_smart_list_detail_content_show_list_info">"Show List Info"</string>
+    <string name="copy_smart_list_detail_content_sort_by">"Sort By"</string>
+    <string name="copy_smart_list_detail_content_title">"Title"</string>
+    <string name="copy_smart_list_detail_content_tomorrow">"Tomorrow"</string>
+
+    <!-- template_library_content -->
+    <string name="copy_template_library_content_add_reminder">"Add Reminder"</string>
+    <string name="copy_template_library_content_create">"Create"</string>
+    <string name="copy_template_library_content_create_list_from_template">"Create List from Template"</string>
+    <string name="copy_template_library_content_creation_date">"Creation Date"</string>
+    <string name="copy_template_library_content_delete_template">"Delete Template"</string>
+    <string name="copy_template_library_content_due_date">"Due Date"</string>
+    <string name="copy_template_library_content_edit_template">"Edit Template"</string>
+    <string name="copy_template_library_content_list_name">"List Name"</string>
+    <string name="copy_template_library_content_manual">"Manual"</string>
+    <string name="copy_template_library_content_move_down">"Move Down"</string>
+    <string name="copy_template_library_content_move_up">"Move Up"</string>
+    <string name="copy_template_library_content_name_list">"Name List"</string>
+    <string name="copy_template_library_content_new_section">"New Section"</string>
+    <string name="copy_template_library_content_options">"Options"</string>
+    <string name="copy_template_library_content_priority">"Priority"</string>
+    <string name="copy_template_library_content_reverse_order">"Reverse Order"</string>
+    <string name="copy_template_library_content_select_a_template_to_create_a_list">"Select a template to create a list."</string>
+    <string name="copy_template_library_content_select_reminders">"Select Reminders"</string>
+    <string name="copy_template_library_content_show_template_info">"Show Template Info"</string>
+    <string name="copy_template_library_content_sort_by">"Sort By"</string>
+    <string name="copy_template_library_content_template">"Template"</string>
+    <string name="copy_template_library_content_template_info">"Template Info"</string>
+    <string name="copy_template_library_content_template_options">"Template Options"</string>
+    <string name="copy_template_library_content_title">"Title"</string>
+
+    <!-- user_list_content -->
+    <string name="copy_user_list_content_add_reminder">"Add Reminder"</string>
+    <string name="copy_user_list_content_all_completed">"All Completed"</string>
+    <string name="copy_user_list_content_all_completed_reminders_in_this_list">"All completed reminders in this list"</string>
+    <string name="copy_user_list_content_clear_completed_reminders">"Clear Completed Reminders"</string>
+    <string name="copy_user_list_content_creation_date">"Creation Date"</string>
+    <string name="copy_user_list_content_delete_list">"Delete List"</string>
+    <string name="copy_user_list_content_delete_reminder">"Delete Reminder?"</string>
+    <string name="copy_user_list_content_delete_reminder_c666e4e0c4">"Delete Reminder"</string>
+    <string name="copy_user_list_content_delete_reminders">"Delete Reminders"</string>
+    <string name="copy_user_list_content_delete_section">"Delete Section"</string>
+    <string name="copy_user_list_content_delete_template">"Delete Template"</string>
+    <string name="copy_user_list_content_due_date">"Due Date"</string>
+    <string name="copy_user_list_content_edit_sections">"Edit Sections"</string>
+    <string name="copy_user_list_content_edit_template">"Edit Template"</string>
+    <string name="copy_user_list_content_high">"High"</string>
+    <string name="copy_user_list_content_include_completed_reminders">"Include Completed Reminders"</string>
+    <string name="copy_user_list_content_list_options">"List Options"</string>
+    <string name="copy_user_list_content_low">"Low"</string>
+    <string name="copy_user_list_content_manage_link">"Manage Link"</string>
+    <string name="copy_user_list_content_manage_sections">"Manage Sections"</string>
+    <string name="copy_user_list_content_manual">"Manual"</string>
+    <string name="copy_user_list_content_medium">"Medium"</string>
+    <string name="copy_user_list_content_move_down">"Move Down"</string>
+    <string name="copy_user_list_content_move_reminders">"Move Reminders"</string>
+    <string name="copy_user_list_content_move_up">"Move Up"</string>
+    <string name="copy_user_list_content_new_list_from_template">"New List from Template"</string>
+    <string name="copy_user_list_content_new_section">"New Section"</string>
+    <string name="copy_user_list_content_no_reminders">"No Reminders"</string>
+    <string name="copy_user_list_content_no_sections_reminders_stay_in_others">"No sections. Reminders stay in Others."</string>
+    <string name="copy_user_list_content_none">"None"</string>
+    <string name="copy_user_list_content_notes">"Notes"</string>
+    <string name="copy_user_list_content_one_completed_reminder_will_be_deleted_from_t">"One completed reminder will be deleted from this list."</string>
+    <string name="copy_user_list_content_options">"Options"</string>
+    <string name="copy_user_list_content_others">"Others"</string>
+    <string name="copy_user_list_content_print">"Print"</string>
+    <string name="copy_user_list_content_priority">"Priority"</string>
+    <string name="copy_user_list_content_remove_date">"Remove Date"</string>
+    <string name="copy_user_list_content_rename_section">"Rename Section"</string>
+    <string name="copy_user_list_content_save_as_template">"Save as Template"</string>
+    <string name="copy_user_list_content_section">"Section"</string>
+    <string name="copy_user_list_content_section_title">"Section Title"</string>
+    <string name="copy_user_list_content_select_reminders">"Select Reminders"</string>
+    <string name="copy_user_list_content_send_link">"Send Link"</string>
+    <string name="copy_user_list_content_share_template">"Share Template"</string>
+    <string name="copy_user_list_content_show_list_info">"Show List Info"</string>
+    <string name="copy_user_list_content_sort_by">"Sort By"</string>
+    <string name="copy_user_list_content_stop_sharing">"Stop Sharing"</string>
+    <string name="copy_user_list_content_template">"Template"</string>
+    <string name="copy_user_list_content_templates_use_copies_of_the_list_s_current_re">"Templates use copies of the list’s current reminders. You can view, edit, or use templates when adding or managing lists."</string>
+    <string name="copy_user_list_content_title">"Title"</string>
+    <string name="copy_user_list_content_to_list">"To List"</string>
+    <string name="copy_user_list_content_to_section">"To Section"</string>
+    <string name="copy_user_list_content_update_link">"Update Link"</string>
+
+    <!-- group_detail_content -->
+    <string name="copy_group_detail_content_completed_reminders_will_be_deleted_from_this">"%1$s completed reminders will be deleted from this group."</string>
+
+    <!-- inline_subtask_rows -->
+    <string name="copy_inline_subtask_rows_are_you_sure_you_want_to_delete">"Are you sure you want to delete “%1$s”?"</string>
+
+    <!-- logged_out_home -->
+    <string name="copy_logged_out_home_1_send_this_device_id_to_the_owner">"1. Send this Device ID to the owner"</string>
+    <string name="copy_logged_out_home_2_paste_the_license_you_get_back_valid_for_24">"2. Paste the license you get back (valid for 24 h)"</string>
+    <string name="copy_logged_out_home_activate">"Activate"</string>
+    <string name="copy_logged_out_home_activate_chrono">"Activate Reminders"</string>
+    <string name="copy_logged_out_home_copied">"Copied"</string>
+    <string name="copy_logged_out_home_copy">"Copy"</string>
+    <string name="copy_logged_out_home_enter">"Enter"</string>
+    <string name="copy_logged_out_home_invalid_license">"Invalid license"</string>
+    <string name="copy_logged_out_home_license_has_expired">"License has expired"</string>
+    <string name="copy_logged_out_home_phone_clock_looks_wrong_fix_it_and_retry">"Phone clock looks wrong; fix it and retry"</string>
+    <string name="copy_logged_out_home_redeem_window_24_h_has_closed_request_a_new_o">"Redeem window (24 h) has closed; request a new one"</string>
+    <string name="copy_logged_out_home_this_license_is_for_another_device">"This license is for another device"</string>
+    <string name="copy_logged_out_home_too_many_tries_wait_s">"Too many tries, wait %1$s s"</string>
+
+    <!-- main_activity -->
+    <string name="copy_main_activity_selected">"%1$s Selected"</string>
+
+    <!-- recently_deleted_content -->
+    <string name="copy_recently_deleted_content_these_reminders_will_be_deleted_this_action_c">"These %1$s reminders will be deleted. This action can\'t be undone."</string>
+
+    <!-- reminder_inline_menus -->
+    <string name="copy_reminder_inline_menus_12_00_pm_noon">"12:00 PM · Noon"</string>
+    <string name="copy_reminder_inline_menus_3_00_pm_afternoon">"3:00 PM · Afternoon"</string>
+    <string name="copy_reminder_inline_menus_6_00_pm_evening">"6:00 PM · Evening"</string>
+    <string name="copy_reminder_inline_menus_9_00_am_morning">"9:00 AM · Morning"</string>
+    <string name="copy_reminder_inline_menus_9_00_pm_night">"9:00 PM · Night"</string>
+    <string name="copy_reminder_inline_menus_arriving_home">"Arriving Home"</string>
+    <string name="copy_reminder_inline_menus_choose_photo">"Choose Photo"</string>
+    <string name="copy_reminder_inline_menus_clear_tags">"Clear Tags"</string>
+    <string name="copy_reminder_inline_menus_current_location">"Current location"</string>
+    <string name="copy_reminder_inline_menus_custom">"Custom"</string>
+    <string name="copy_reminder_inline_menus_daily">"Daily"</string>
+    <string name="copy_reminder_inline_menus_edit_tags">"Edit Tags..."</string>
+    <string name="copy_reminder_inline_menus_edit_tags_2e18ad1d9e">"Edit Tags"</string>
+    <string name="copy_reminder_inline_menus_getting_in_car">"Getting in Car"</string>
+    <string name="copy_reminder_inline_menus_getting_out_of_car">"Getting out of Car"</string>
+    <string name="copy_reminder_inline_menus_mark_as_urgent">"Mark as Urgent"</string>
+    <string name="copy_reminder_inline_menus_monthly">"Monthly"</string>
+    <string name="copy_reminder_inline_menus_next_week">"Next Week"</string>
+    <string name="copy_reminder_inline_menus_none">"None"</string>
+    <string name="copy_reminder_inline_menus_take_photo">"Take Photo"</string>
+    <string name="copy_reminder_inline_menus_this_weekend">"This Weekend"</string>
+    <string name="copy_reminder_inline_menus_today">"Today"</string>
+    <string name="copy_reminder_inline_menus_tomorrow">"Tomorrow"</string>
+    <string name="copy_reminder_inline_menus_weekdays">"Weekdays"</string>
+    <string name="copy_reminder_inline_menus_weekends">"Weekends"</string>
+    <string name="copy_reminder_inline_menus_weekly">"Weekly"</string>
+    <string name="copy_reminder_inline_menus_yearly">"Yearly"</string>
+
+    <!-- selection_toolbar_overlay -->
+    <string name="copy_selection_toolbar_overlay_are_you_sure_you_want_to_delete_these_reminde">"Are you sure you want to delete these %1$s reminders?"</string>
+    <string name="copy_selection_toolbar_overlay_delete_reminders">"Delete %1$s Reminders"</string>
+    <string name="copy_selection_toolbar_overlay_min_before">"%1$s min before"</string>
+
+    <!-- smart_list_detail_content -->
+    <string name="copy_smart_list_detail_content_are_you_sure_you_want_to_delete">"Are you sure you want to delete “%1$s”?"</string>
+    <string name="copy_smart_list_detail_content_completed">"Completed %1$s"</string>
+    <string name="copy_smart_list_detail_content_completed_reminders_will_be_deleted">"%1$s completed reminders will be deleted."</string>
+    <string name="copy_smart_list_detail_content_date_time">"Date &amp;\nTime"</string>
+    <string name="copy_smart_list_detail_content_this_weekend">"This\nWeekend"</string>
+
+    <!-- template_library_content -->
+    <string name="copy_template_library_content_delete_the_template">"Delete the template \"%1$s\"?"</string>
+    <string name="copy_template_library_content_selected">"%1$s Selected"</string>
+
+    <!-- user_list_content -->
+    <string name="copy_user_list_content_are_you_sure_you_want_to_delete">"Are you sure you want to delete “%1$s”?"</string>
+    <string name="copy_user_list_content_completed_reminders_will_be_deleted_from_this">"%1$s completed reminders will be deleted from this list."</string>
+    <string name="copy_user_list_content_ignore">"Ignore"</string>
+    <string name="copy_user_list_content_move">"Move"</string>
+    <string name="copy_user_list_content_others_0c019c0e88">"Others"</string>
+    <string name="copy_user_list_content_selected">"%1$s Selected"</string>
+
+    <!-- group_detail_content -->
+    <string name="copy_group_detail_content_hide">"Hide"</string>
+    <string name="copy_group_detail_content_hide_completed">"Hide Completed"</string>
+    <string name="copy_group_detail_content_show">"Show"</string>
+    <string name="copy_group_detail_content_show_completed">"Show Completed"</string>
+
+    <!-- new_reminder_draft -->
+    <string name="copy_new_reminder_draft_1_day_before">"1 day before"</string>
+    <string name="copy_new_reminder_draft_1_hour_before">"1 hour before"</string>
+    <string name="copy_new_reminder_draft_1_month_before">"1 month before"</string>
+    <string name="copy_new_reminder_draft_1_week_before">"1 week before"</string>
+    <string name="copy_new_reminder_draft_15_minutes_before">"15 minutes before"</string>
+    <string name="copy_new_reminder_draft_2_days_before">"2 days before"</string>
+    <string name="copy_new_reminder_draft_2_hours_before">"2 hours before"</string>
+    <string name="copy_new_reminder_draft_30_minutes_before">"30 minutes before"</string>
+    <string name="copy_new_reminder_draft_5_minutes_before">"5 minutes before"</string>
+    <string name="copy_new_reminder_draft_arriving">"Arriving"</string>
+    <string name="copy_new_reminder_draft_biweekly">"Biweekly"</string>
+    <string name="copy_new_reminder_draft_current_location">"Current Location"</string>
+    <string name="copy_new_reminder_draft_custom">"Custom"</string>
+    <string name="copy_new_reminder_draft_custom_location">"Custom Location"</string>
+    <string name="copy_new_reminder_draft_daily">"Daily"</string>
+    <string name="copy_new_reminder_draft_every_3_months">"Every 3 Months"</string>
+    <string name="copy_new_reminder_draft_every_6_months">"Every 6 Months"</string>
+    <string name="copy_new_reminder_draft_getting_in_the_car">"Getting in the Car"</string>
+    <string name="copy_new_reminder_draft_getting_out_of_the_car">"Getting out of the Car"</string>
+    <string name="copy_new_reminder_draft_hourly">"Hourly"</string>
+    <string name="copy_new_reminder_draft_leaving">"Leaving"</string>
+    <string name="copy_new_reminder_draft_min_before">"%1$s min before"</string>
+    <string name="copy_new_reminder_draft_monthly">"Monthly"</string>
+    <string name="copy_new_reminder_draft_none">"None"</string>
+    <string name="copy_new_reminder_draft_on_time">"On Time"</string>
+    <string name="copy_new_reminder_draft_today">"Today"</string>
+    <string name="copy_new_reminder_draft_tomorrow">"Tomorrow"</string>
+    <string name="copy_new_reminder_draft_weekdays">"Weekdays"</string>
+    <string name="copy_new_reminder_draft_weekends">"Weekends"</string>
+    <string name="copy_new_reminder_draft_weekly">"Weekly"</string>
+    <string name="copy_new_reminder_draft_yearly">"Yearly"</string>
+    <string name="copy_new_reminder_draft_yesterday">"Yesterday"</string>
+
+    <!-- reminder_details_content -->
+    <string name="copy_reminder_details_content_arriving_home">"Arriving Home"</string>
+    <string name="copy_reminder_details_content_leaving_home">"Leaving Home"</string>
+    <string name="copy_reminder_details_content_messaging">"Messaging: "</string>
+
+    <!-- reminder_row_interactions -->
+    <string name="copy_reminder_row_interactions_mark_as_completed">"Mark as Completed"</string>
+    <string name="copy_reminder_row_interactions_mark_as_incomplete">"Mark as Incomplete"</string>
+    <string name="copy_reminder_row_interactions_mark_as_urgent">"Mark as Urgent"</string>
+    <string name="copy_reminder_row_interactions_remove_urgent">"Remove Urgent"</string>
+    <string name="copy_reminder_row_interactions_star">"Flag"</string>
+    <string name="copy_reminder_row_interactions_unstar">"Unflag"</string>
+
+    <!-- selection_toolbar_overlay -->
+    <string name="copy_selection_toolbar_overlay_mark_as_completed">"Mark as Completed"</string>
+    <string name="copy_selection_toolbar_overlay_mark_as_incomplete">"Mark as Incomplete"</string>
+    <string name="copy_selection_toolbar_overlay_star">"Flag"</string>
+    <string name="copy_selection_toolbar_overlay_unstar">"Unflag"</string>
+
+    <!-- smart_list_detail_content -->
+    <string name="copy_smart_list_detail_content_done_selecting">"Done Selecting"</string>
+    <string name="copy_smart_list_detail_content_hide">"Hide"</string>
+    <string name="copy_smart_list_detail_content_hide_completed">"Hide Completed"</string>
+    <string name="copy_smart_list_detail_content_select_reminders">"Select Reminders"</string>
+    <string name="copy_smart_list_detail_content_show">"Show"</string>
+    <string name="copy_smart_list_detail_content_show_completed">"Show Completed"</string>
+
+    <!-- todo_print_helper -->
+    <string name="copy_todo_print_helper_0_reminders">"0 Reminders"</string>
+    <string name="copy_todo_print_helper_active_completed">"%1$s Active · %2$s Completed"</string>
+    <string name="copy_todo_print_helper_arriving_home">"Arriving Home"</string>
+    <string name="copy_todo_print_helper_completed">"%1$s Completed"</string>
+    <string name="copy_todo_print_helper_failed_to_open_print_preview">"Failed to open print preview (%1$s)"</string>
+    <string name="copy_todo_print_helper_leaving_home">"Leaving Home"</string>
+    <string name="copy_todo_print_helper_messaging">"Messaging: "</string>
+    <string name="copy_todo_print_helper_no_reminders">"No Reminders"</string>
+    <string name="copy_todo_print_helper_print_service_is_unavailable">"Print service is unavailable"</string>
+    <string name="copy_todo_print_helper_unable_to_start_printing">"Unable to start printing"</string>
+
+    <!-- user_list_content -->
+    <string name="copy_user_list_content_collapse">"Collapse"</string>
+    <string name="copy_user_list_content_expand">"Expand"</string>
+    <string name="copy_user_list_content_hide">"Hide"</string>
+    <string name="copy_user_list_content_hide_completed">"Hide Completed"</string>
+    <string name="copy_user_list_content_show">"Show"</string>
+    <string name="copy_user_list_content_show_completed">"Show Completed"</string>
+    <string name="copy_user_list_content_view_as_columns">"View as Columns"</string>
+    <string name="copy_user_list_content_view_as_list">"View as List"</string>
+    <string name="copy_user_list_delete_count">"%1$d reminders will be deleted from this list."</string>
+    <plurals name="reminder_day_unit">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <plurals name="copy_reminder_delete_with_subtasks">
+        <item quantity="one">“%1$s” and its %2$d subtask will be deleted.</item>
+        <item quantity="other">“%1$s” and its %2$d subtasks will be deleted.</item>
+    </plurals>
+    <plurals name="copy_template_include_completed">
+        <item quantity="one">When included, %1$d completed reminder will be marked as incomplete and added to this template.</item>
+        <item quantity="other">When included, %1$d completed reminders will be marked as incomplete and added to this template.</item>
+    </plurals>
+
+    <!-- Display names -->
+    <string name="copy_app_skin_liquid">"Liquid Glass"</string>
+    <string name="copy_app_skin_frosted">"Frosted Glass"</string>
+    <string name="copy_app_skin_pixel">"Pixel"</string>
+
+    <!-- user_list_content -->
+    <string name="copy_user_list_content_move_to">"Move \"%1$s\" to %2$s?"</string>
+    <string name="copy_completed_count_summary">"%1$d Completed"</string>
+    <string name="copy_completed_count_summary_with_separator">"%1$d Completed •"</string>
+
+    <!-- new_reminder_draft -->
+    <string name="copy_new_reminder_draft_my_home">"My Home"</string>
+
+    <!-- Recurrence, interval and print quantities -->
+    <string name="copy_repeat_ordinal_first">"first"</string>
+    <string name="copy_repeat_ordinal_second">"second"</string>
+    <string name="copy_repeat_ordinal_third">"third"</string>
+    <string name="copy_repeat_ordinal_fourth">"fourth"</string>
+    <string name="copy_repeat_ordinal_fifth">"fifth"</string>
+    <string name="copy_repeat_ordinal_last">"last"</string>
+    <string name="copy_repeat_option_sunday">"Sunday"</string>
+    <string name="copy_repeat_option_monday">"Monday"</string>
+    <string name="copy_repeat_option_tuesday">"Tuesday"</string>
+    <string name="copy_repeat_option_wednesday">"Wednesday"</string>
+    <string name="copy_repeat_option_thursday">"Thursday"</string>
+    <string name="copy_repeat_option_friday">"Friday"</string>
+    <string name="copy_repeat_option_saturday">"Saturday"</string>
+    <string name="copy_repeat_option_day">"day"</string>
+    <string name="copy_repeat_option_weekday">"weekday"</string>
+    <string name="copy_repeat_option_weekend">"weekend day"</string>
+    <string name="copy_print_page_footer">"%1$d / %2$d"</string>
+    <plurals name="copy_repeat_unit_hour">
+        <item quantity="one">hour</item>
+        <item quantity="other">hours</item>
+    </plurals>
+    <plurals name="copy_repeat_unit_week">
+        <item quantity="one">week</item>
+        <item quantity="other">weeks</item>
+    </plurals>
+    <plurals name="copy_repeat_unit_month">
+        <item quantity="one">month</item>
+        <item quantity="other">months</item>
+    </plurals>
+    <plurals name="copy_repeat_unit_year">
+        <item quantity="one">year</item>
+        <item quantity="other">years</item>
+    </plurals>
+    <plurals name="copy_print_reminder_count">
+        <item quantity="one">%1$d Reminder</item>
+        <item quantity="other">%1$d Reminders</item>
+    </plurals>
+</resources>

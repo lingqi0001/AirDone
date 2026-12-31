@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from localization/strings.json. -->
+<resources>
+    <string name="desktop_reminders_empty">沒有提醒事項</string>
+    <string name="desktop_widgets_miui_shortcut_blocked">小米系統未允許建立主畫面捷徑。請先在權限設定中開啟。</string>
+    <string name="desktop_widgets_open_perm_settings">開啟權限</string>
+    <string name="desktop_widgets_pin_unsupported">目前桌面不支援直接加入。請長按主畫面並在 Android 小工具中尋找。</string>
+    <string name="desktop_widgets_pinned_hint">已傳送加入請求，請在主畫面確認。</string>
+    <string name="desktop_widgets_title">桌面小工具</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In-app widget library (DesktopWidgetsScreen). -->
+<resources>
+    <string name="wl_search">위젯 검색</string>
+    <string name="wl_see_all">모두 보기</string>
+    <string name="wl_cat_reminders">미리 알림</string>
+    <string name="wl_no_results">결과 없음</string>
+</resources>

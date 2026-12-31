@@ -1,0 +1,20 @@
+<resources>
+    <string name="wear_sync_connected">Connecté</string>
+    <string name="wear_sync_awaiting_confirmation">Dernière synchro : en attente de confirmation</string>
+    <string name="wear_sync_checking">Vérification de la connexion…</string>
+    <string name="wear_sync_connectivity">Connexion Watch</string>
+    <string name="wear_sync_footer_missing_app">Installez Reminders sur votre montre Wear OS</string>
+    <string name="wear_sync_footer_unpaired">Jumelez une montre Wear OS dans son app compagnon</string>
+    <string name="wear_sync_just_now">À l’instant</string>
+    <string name="wear_sync_last_sync">Dernière synchro : %1$s</string>
+    <string name="wear_sync_missing_app">Reminders non installé</string>
+    <string name="wear_sync_not_paired">Non jumelé</string>
+    <string name="wear_sync_section_footer">Les modifications se synchronisent automatiquement via la couche de données Wear OS lorsque Reminders est installé sur votre montre jumelée.</string>
+    <string name="wear_sync_subtitle_connected">La montre Wear OS est disponible en communication directe</string>
+    <string name="wear_sync_subtitle_paired">La montre Wear OS est jumelée</string>
+    <string name="wear_sync_subtitle_unpaired">Aucune montre Wear OS jumelée détectée</string>
+    <string name="wear_sync_title">Synchroniser avec la montre</string>
+    <string name="wear_sync_unavailable">Connexion à la montre indisponible</string>
+    <string name="wear_sync_unreachable">Temporairement injoignable</string>
+    <string name="sync_watch_detail">Consultez, ajoutez et terminez des rappels sur Wear OS.</string>
+</resources>

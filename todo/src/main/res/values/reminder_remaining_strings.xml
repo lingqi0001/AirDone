@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_date_month_day">MMM d</string>
+    <string name="reminder_date_full">MMM d, yyyy</string>
+    <string name="reminder_date_compact">M/d/yy</string>
+    <string name="reminder_date_picker_month_year">MMMM yyyy</string>
+    <string name="reminder_date_picker_month">MMMM</string>
+    <string name="reminder_time_am">AM</string>
+    <string name="reminder_time_pm">PM</string>
+    <string name="reminder_completed_timestamp">"%1$s %2$s, %3$s"</string>
+    <string name="reminder_scheduled_month_heading">"%2$s, %1$s"</string>
+    <string name="reminder_scheduled_month_january">January</string>
+    <string name="reminder_scheduled_month_february">February</string>
+    <string name="reminder_scheduled_month_march">March</string>
+    <string name="reminder_scheduled_month_april">April</string>
+    <string name="reminder_scheduled_month_may">May</string>
+    <string name="reminder_scheduled_month_june">June</string>
+    <string name="reminder_scheduled_month_july">July</string>
+    <string name="reminder_scheduled_month_august">August</string>
+    <string name="reminder_scheduled_month_september">September</string>
+    <string name="reminder_scheduled_month_october">October</string>
+    <string name="reminder_scheduled_month_november">November</string>
+    <string name="reminder_scheduled_month_december">December</string>
+    <string name="reminder_repeat_event_unqualified">"%1$s."</string>
+    <string name="reminder_repeat_event_prefix_once">"Event will occur every %1$s"</string>
+    <string name="reminder_repeat_event_prefix_many">"Event will occur every %1$d %2$s"</string>
+    <string name="reminder_repeat_event_on_weekdays">"%1$s on %2$s."</string>
+    <string name="reminder_repeat_event_on_ordinal">"%1$s on the %2$s %3$s."</string>
+    <string name="reminder_repeat_event_on_days">"%1$s on the %2$s."</string>
+    <string name="reminder_repeat_event_in_months">"in %1$s"</string>
+    <string name="reminder_repeat_event_year_ordinal">"on the %1$s %2$s"</string>
+    <string name="reminder_repeat_event_year_days">"on the %1$s"</string>
+    <string name="reminder_repeat_event_year_detail">"%1$s %2$s."</string>
+    <string name="reminder_repeat_compact_prefix">"Every %1$d %2$s"</string>
+    <string name="reminder_repeat_compact_on_weekdays">"%1$s on %2$s"</string>
+    <string name="reminder_repeat_compact_on_ordinal">"%1$s on the %2$s %3$s"</string>
+    <string name="reminder_repeat_compact_on_days">"%1$s on the %2$s"</string>
+    <string name="reminder_repeat_compact_year_detail">"%1$s %2$s"</string>
+    <string name="reminder_repeat_list_separator">", "</string>
+    <string name="reminder_repeat_list_pair">"%1$s and %2$s"</string>
+    <string name="reminder_repeat_list_last">"%1$s, and %2$s"</string>
+    <string name="reminder_repeat_year_detail_separator">" "</string>
+    <string name="reminder_repeat_numeric_month">"%1$d"</string>
+    <string name="reminder_repeat_day_first">"%1$dst"</string>
+    <string name="reminder_repeat_day_second">"%1$dnd"</string>
+    <string name="reminder_repeat_day_third">"%1$drd"</string>
+    <string name="reminder_repeat_day_other">"%1$dth"</string>
+    <plurals name="reminder_subtask_count_chip">
+        <item quantity="one">%1$d Subtask</item>
+        <item quantity="other">%1$d Subtasks</item>
+    </plurals>
+</resources>

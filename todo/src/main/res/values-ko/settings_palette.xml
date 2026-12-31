@@ -1,0 +1,40 @@
+<resources>
+    <string name="settings_ui_sync_devices">기기 간 동기화</string>
+    <string name="settings_ui_on_open">Reminders를 열 때</string>
+    <string name="settings_ui_display">표시</string>
+    <string-array name="palette_families">
+        <item>클래식</item>
+        <item>밀크</item>
+        <item>네즈미</item>
+        <item>송자</item>
+        <item>가을 흙</item>
+        <item>네온 캔디</item>
+        <item>리소그래프</item>
+        <item>진채</item>
+        <item>미드센추리</item>
+        <item>칠보</item>
+        <item>트로피컬</item>
+        <item>형광펜</item>
+        <item>노을</item>
+    </string-array>
+    <string name="lan_timeout_peer">%1$s에서 응답이 없습니다. 해당 기기에서 Reminders를 연 후 다시 시도하세요.</string>
+    <string name="backup_none_yet">아직 백업 없음</string>
+    <string name="lan_paired_count">페어링됨: %1$d대</string>
+    <string name="lan_no_pairs">페어링된 기기 없음</string>
+    <string name="cloud_logged_out">로그인 안 됨</string>
+    <string name="cloud_auto_on">로그인됨 · 자동 동기화 켬</string>
+    <string name="cloud_auto_off">로그인됨 · 동기화 끔</string>
+    <string name="reminder_alarm_permissions">알림 및 알람 권한</string>
+    <string name="palette_sea_glass">바다 유리</string>
+    <string name="palette_indigo_cloth">쪽빛 천</string>
+    <string name="palette_greenhouse">온실 초록</string>
+    <string-array name="additional_palette_families">
+        <item>더스티 로즈</item>
+        <item>캐러멜 크림</item>
+        <item>미스티 블루</item>
+        <item>타로 캔디</item>
+        <item>체리 버터</item>
+        <item>실버 미스트</item>
+        <item>더스크 로즈</item>
+    </string-array>
+</resources>

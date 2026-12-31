@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ported verbatim from ITD/TodoReminders/*.lproj/Localizable.strings -->
+    <string name="dp_templates">Sjablonen</string>
+    <string name="dp_settings_and_appearance">Instellingen &amp; weergave</string>
+    <string name="dp_reminders">Herinneringen</string>
+    <string name="dp_display">Weergave</string>
+    <string name="dp_settings">Instellingen</string>
+    <string name="dp_appearance">Weergave</string>
+    <string name="dp_layout">Indeling</string>
+    <string name="dp_navigation">Navigatie</string>
+    <string name="dp_cloud_sync">Cloudsynchronisatie</string>
+    <string name="dp_download_other_versions">Download andere versies</string>
+    <string name="dp_download_available_for">Voor %1$s, %2$s, Apple Watch en het web.</string>
+    <string name="dp_download_pick_up">Ga verder op elk apparaat</string>
+    <string name="dp_download_once_synced">Na het synchroniseren staan op elk apparaat dezelfde lijsten.</string>
+    <string name="dp_download_apple_devices">Apple-apparaten</string>
+    <string name="dp_download_other_devices">Andere apparaten</string>
+    <string name="dp_download_get">Download</string>
+    <string name="dp_download_installed">Geïnstalleerd</string>
+    <string name="dp_download_address">Adres</string>
+    <string name="dp_download_view">Bekijk</string>
+    <string name="dp_download_or_later">%1$s of nieuwer</string>
+    <string name="dp_download_mac_req">M1-chip of nieuwer, macOS 14 of nieuwer</string>
+    <string name="dp_download_web_version">Webversie</string>
+    <string name="dp_download_web_detail">Zonder installatie, in de browser.</string>
+    <string name="dp_download_more_devices">Meer apparaten</string>
+    <string name="dp_download_more_detail">Telefoons, tablets en computers</string>
+    <string name="dp_download_after_installing">Na de installatie</string>
+    <string name="dp_download_icloud_footer">Apple-apparaten kunnen via iCloud synchroniseren.</string>
+    <string name="dp_download_use_computer">Gebruik op een computer</string>
+    <string name="dp_download_install_on">Installeer op %1$s</string>
+    <string name="dp_download_scan_store">Scan met de camera van je %1$s om de App Store te openen.</string>
+    <string name="dp_download_mac_step1">Open de App Store op je Mac.</string>
+    <string name="dp_download_mac_step2">Zoek naar ‘Chrono’.</string>
+    <string name="dp_download_mac_step3">Kies de iPhone- en iPad-apps en klik op Download.</string>
+    <string name="dp_download_watch_step1">Open de Watch-app op je iPhone.</string>
+    <string name="dp_download_watch_step2">Scrol naar Beschikbare apps.</string>
+    <string name="dp_download_watch_step3">Tik op Installeer naast Chrono.</string>
+    <string name="dp_download_web_note">Voer dit adres in de browser op je computer in.</string>
+    <string name="dp_download_more_note">Scan met het andere apparaat of voer dit adres in de browser ervan in.</string>
+    <string name="dp_download_send_link">Link delen</string>
+    <string name="dp_download_copied">Gekopieerd</string>
+    <string name="dp_download_copy_link">Link kopiëren</string>
+    <string name="dp_download_qr_code">QR-code</string>
+    <string name="dp_download_lineup_a11y">Chrono op Mac, iPad, iPhone en Apple Watch</string>
+    <string name="dp_download_sync_devices">Synchroniseren tussen apparaten</string>
+    <string name="dp_download_close">Sluiten</string>
+</resources>

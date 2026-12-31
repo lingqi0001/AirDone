@@ -1,0 +1,40 @@
+<resources>
+    <string name="settings_ui_sync_devices">Sincronizar entre dispositivos</string>
+    <string name="settings_ui_on_open">Al abrir Reminders</string>
+    <string name="settings_ui_display">Visualización</string>
+    <string-array name="palette_families">
+        <item>Clásico</item>
+        <item>Leche</item>
+        <item>Nezumi</item>
+        <item>Esmalte Song</item>
+        <item>Tierra otoñal</item>
+        <item>Caramelo neón</item>
+        <item>Risografía</item>
+        <item>Pigmento intenso</item>
+        <item>Mid-Century</item>
+        <item>Cloisonné</item>
+        <item>Tropical</item>
+        <item>Subrayador</item>
+        <item>Atardecer</item>
+    </string-array>
+    <string name="lan_timeout_peer">%1$s no responde. Abre Reminders en ese dispositivo e inténtalo de nuevo.</string>
+    <string name="backup_none_yet">Aún no hay copia de seguridad</string>
+    <string name="lan_paired_count">Emparejados: %1$d</string>
+    <string name="lan_no_pairs">Ningún dispositivo emparejado</string>
+    <string name="cloud_logged_out">Sin iniciar sesión</string>
+    <string name="cloud_auto_on">Sesión iniciada · Sincronización automática activada</string>
+    <string name="cloud_auto_off">Sesión iniciada · Sincronización desactivada</string>
+    <string name="reminder_alarm_permissions">Notificaciones y alarmas</string>
+    <string name="palette_sea_glass">Cristal de mar</string>
+    <string name="palette_indigo_cloth">Tela índigo</string>
+    <string name="palette_greenhouse">Invernadero</string>
+    <string-array name="additional_palette_families">
+        <item>Rosa empolvado</item>
+        <item>Crema de caramelo</item>
+        <item>Azul bruma</item>
+        <item>Caramelo de taro</item>
+        <item>Mantequilla de cereza</item>
+        <item>Bruma plateada</item>
+        <item>Rosa crepúsculo</item>
+    </string-array>
+</resources>

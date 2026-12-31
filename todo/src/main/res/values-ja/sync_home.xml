@@ -1,0 +1,7 @@
+<resources>
+    <string name="sync_devices_detail">Wi-Fi または アカウントで同期します。</string>
+    <string name="sync_lan_detail">同じ Wi-Fi 上のデバイス間で直接同期します。</string>
+    <string name="sync_cloud_detail">サインインして Android と Apple のデバイスを同期します。</string>
+    <string name="sync_web_detail">Wi-Fi または Bluetooth でブラウザと同期します。</string>
+    <string name="sync_backup_detail">バックアップを書き出すか、復元します。</string>
+</resources>

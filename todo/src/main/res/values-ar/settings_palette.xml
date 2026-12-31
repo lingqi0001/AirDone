@@ -1,0 +1,40 @@
+<resources>
+    <string name="settings_ui_sync_devices">المزامنة بين الأجهزة</string>
+    <string name="settings_ui_on_open">عند فتح Reminders</string>
+    <string name="settings_ui_display">العرض</string>
+    <string-array name="palette_families">
+        <item>كلاسيكي</item>
+        <item>حليبي</item>
+        <item>نيزومي</item>
+        <item>طلاء سونغ</item>
+        <item>تراب الخريف</item>
+        <item>حلوى نيون</item>
+        <item>ريسوغراف</item>
+        <item>أصباغ كثيفة</item>
+        <item>منتصف القرن</item>
+        <item>مينا</item>
+        <item>استوائي</item>
+        <item>قلم تحديد</item>
+        <item>غروب</item>
+    </string-array>
+    <string name="lan_timeout_peer">لا يستجيب %1$s. افتح Reminders على ذلك الجهاز وحاول مرة أخرى.</string>
+    <string name="backup_none_yet">لا توجد نسخة احتياطية بعد</string>
+    <string name="lan_paired_count">مقترنة: %1$d</string>
+    <string name="lan_no_pairs">لا توجد أجهزة مقترنة</string>
+    <string name="cloud_logged_out">لم يتم تسجيل الدخول</string>
+    <string name="cloud_auto_on">تم تسجيل الدخول · المزامنة التلقائية مفعّلة</string>
+    <string name="cloud_auto_off">تم تسجيل الدخول · المزامنة متوقفة</string>
+    <string name="reminder_alarm_permissions">أذونات الإشعارات والمنبهات</string>
+    <string name="palette_sea_glass">زجاج البحر</string>
+    <string name="palette_indigo_cloth">قماش نيلي</string>
+    <string name="palette_greenhouse">البيت الزجاجي</string>
+    <string-array name="additional_palette_families">
+        <item>وردي مغبر</item>
+        <item>كريمة الكراميل</item>
+        <item>أزرق ضبابي</item>
+        <item>حلوى التارو</item>
+        <item>زبدة الكرز</item>
+        <item>ضباب فضي</item>
+        <item>وردي الغسق</item>
+    </string-array>
+</resources>

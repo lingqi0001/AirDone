@@ -1,0 +1,618 @@
+import SwiftUI
+import UIKit
+
+// Port of Android CourseScreens.kt (CourseScheduleHost / CourseMainScreen / CourseHomePage /
+// TimetableGrid). The course pages share one NavigationStack: shown as the Courses tab, or as a
+// sheet opened from the calendar, an event's menu or a timer link.
+
+/// Course pages in their own NavigationStack. `inSheet` adds a close button on the root page.
+struct CourseNavigator: View {
+    @EnvironmentObject private var courseStore: CourseStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var path: [CourseRoute]
+    private let inSheet: Bool
+
+    init(initial: CourseRoute = .home, inSheet: Bool = false) {
+        _path = State(initialValue: initial == .home ? [] : [initial])
+        self.inSheet = inSheet
+    }
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            CourseHomeView(path: $path)
+                .appUtilityNavigation()
+                .sidebarToggleButton(enabled: !inSheet)
+                .toolbar {
+                    if inSheet {
+                        AppToolbarItemGroup(placement: .topBarLeading) {
+                            Button { dismiss() } label: { Image(systemName: "xmark") }
+                                .accessibilityLabel(Text("Close"))
+                        }
+                    }
+                    AppToolbarItemGroup(placement: .topBarTrailing) {
+                        Button { path.append(.settings) } label: { Image(systemName: "gearshape") }
+                            .tint(.primary)
+                            .accessibilityLabel(Text("Settings"))
+                        Button { path.append(.edit(courseId: nil)) } label: { Image(systemName: "plus") }
+                            .tint(.accentColor)
+                            .accessibilityLabel(Text("New Course"))
+                    }
+                }
+                .navigationDestination(for: CourseRoute.self) { route in
+                    CourseDestination(route: route, path: $path)
+                }
+        }
+        .onAppear { courseStore.ensureTerm() }
+    }
+}
+
+/// Courses tab (Android CourseMainScreen).
+struct CourseRootView: View {
+    var body: some View {
+        CourseNavigator()
+            .chromeDepth(.courses, 0)
+    }
+}
+
+struct CourseDestination: View {
+    let route: CourseRoute
+    @Binding var path: [CourseRoute]
+
+    var body: some View {
+        switch route {
+        case .home:
+            CourseHomeView(path: $path)
+        case .settings:
+            CourseSettingsView()
+        case .detail(let id):
+            CourseDetailView(courseId: id, path: $path)
+        case .edit(let id, let weekday, let ps, let pe):
+            CourseEditView(courseId: id, weekday: weekday, periodStart: ps, periodEnd: pe) { deletedId in
+                // Leave the deleted course's pages too.
+                if let i = path.firstIndex(of: .detail(deletedId)) {
+                    path.removeSubrange(i...)
+                } else if !path.isEmpty {
+                    path.removeLast()
+                }
+            }
+        case .reschedule(let eventId, let day, let mode):
+            CourseRescheduleView(eventId: eventId, epochDay: day, initialMode: mode)
+        case .addHoliday(let termId):
+            CourseAddHolidayView(termId: termId)
+        case .link(let courseId, let kind):
+            CourseLinkPickerView(courseId: courseId, kind: kind)
+        case .icsImport:
+            CourseIcsImportView()
+        }
+    }
+}
+
+// MARK: - Home: weekly timetable + course list
+
+struct CourseHomeView: View {
+    @EnvironmentObject private var courseStore: CourseStore
+    @EnvironmentObject private var calendarStore: CalendarStore
+    @Binding var path: [CourseRoute]
+    @Environment(\.isPixel) private var isPixel
+    @PixelTheme private var px
+    @State private var week = 1
+    @State private var pendingDelete: Course?
+    @State private var shownTermId: String?
+    @StateObject private var courseReorder = ListRowReorder()
+
+    var body: some View {
+        let book = courseStore.book
+        let term = book.currentTerm
+        let today = CourseDay.today
+        let todayWeek = term.map { min(max($0.weekOf(today), 1), $0.weekCount) } ?? 1
+        let weekCount = term?.weekCount ?? 1
+        let currentCourses = book.coursesForDisplay
+        let courses = courseReorder.landing.flatMap { currentCourses.applyingCourseDrop($0) } ?? currentCourses
+        let dragActions = ListRowDragActions { drop in
+            courseStore.reorderCourses(drop, termID: term?.id)
+        }
+        List {
+            Section {
+                header(term: term, todayWeek: todayWeek, weekCount: weekCount)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 4, bottom: 6, trailing: 4))
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                if let term {
+                    TabView(selection: $week) {
+                        ForEach(1...max(weekCount, 1), id: \.self) { w in
+                            TimetableGrid(book: book, term: term, week: w, path: $path)
+                                .tag(w)
+                        }
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
+                    .frame(height: TimetableGrid.height(periods: book.bell.periods.count))
+                    // Keep the grid above the inset-grouped section's bottom corner mask.
+                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: isPixel ? 0 : 16, trailing: 0))
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden, edges: .top)
+                }
+            }
+            .listSectionSeparator(.hidden, edges: .top)
+            if !courses.isEmpty {
+                Section("Courses") {
+                    ForEach(courses) { course in
+                        courseRow(course, book: book)
+                            .listRowDrag(courseReorder, id: course.id, actions: dragActions)
+                            .opacity(courseReorder.source == course.id ? 0 : 1)
+                    }
+                    .onRowMove(courses.map(\.id)) { _ in dragActions }
+                }
+            }
+        }
+        .appGroupedListStyle()
+        .scrollContentBackground(isPixel ? .hidden : .automatic)
+        .background { if isPixel { px.track.ignoresSafeArea() } }
+        .navigationTitle("Timetable")
+        .menusPixelPage(title: "Timetable")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear { syncWeek(term: term, todayWeek: todayWeek) }
+        .onChange(of: term?.id) { _, _ in syncWeek(term: term, todayWeek: todayWeek) }
+        .alert("Delete this course?", isPresented: Binding(get: { pendingDelete != nil },
+                                                           set: { if !$0 { pendingDelete = nil } })) {
+            Button("Cancel", role: .cancel) { pendingDelete = nil }
+            Button("Delete", role: .destructive) {
+                if let course = pendingDelete { courseStore.deleteCourse(course.id, calendars: calendarStore) }
+                pendingDelete = nil
+            }
+        } message: {
+            Text("Its class times and changes are removed from the calendar.")
+        }
+    }
+
+    private func syncWeek(term: CourseTerm?, todayWeek: Int) {
+        if shownTermId != term?.id {
+            shownTermId = term?.id
+            week = todayWeek
+        }
+    }
+
+    private func header(term: CourseTerm?, todayWeek: Int, weekCount: Int) -> some View {
+        let isThisWeek = term.map { week == $0.weekOf(CourseDay.today) } ?? false
+        let weekStart = term?.dateOf(week: week, isoWeekday: term?.weekStartDay ?? 1)
+        var detail: [String] = []
+        if let weekStart {
+            let end = weekStart + 6
+            detail.append("\(CourseDay.date(weekStart).formatted(.dateTime.month(.defaultDigits).day())) – \(CourseDay.date(end).formatted(.dateTime.month(.defaultDigits).day()))")
+        }
+        if isThisWeek { detail.append(String(localized: "This week")) }
+        return HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                CourseWeekTitle(week: week)
+                Text(detail.joined(separator: " · "))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 4)
+            if !isThisWeek {
+                Button("This Week") { withAnimation(.snappy) { week = todayWeek } }
+                    .font(.subheadline)
+                    .buttonStyle(CourseWeekReturnButtonStyle())
+            }
+            weekArrow("chevron.left", enabled: week > 1) { week -= 1 }
+            weekArrow("chevron.right", enabled: week < weekCount) { week += 1 }
+        }
+        .animation(.snappy, value: week)
+    }
+
+    private func weekArrow(_ icon: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button { withAnimation(.snappy) { action() } } label: {
+            Image(systemName: icon)
+                .font(.system(size: 14, weight: .semibold))
+                .frame(width: isPixel ? 44 : 34, height: isPixel ? 44 : 34)
+                .background { if !isPixel { Circle().fill(Color.secondary.opacity(0.12)) } }
+        }
+        .buttonStyle(CourseControlButtonStyle())
+        .foregroundStyle(enabled ? Color.primary : Color.secondary.opacity(0.5))
+        .disabled(!enabled)
+    }
+
+    private func courseRow(_ course: Course, book: CourseBook) -> some View {
+        let next = nextCourseOccurrence(course.id, events: calendarStore.events, book: book)
+        let nextText: String? = next.map { n in
+            let days = n.day - CourseDay.today
+            let dayText = (0...6).contains(days)
+                ? courseWeekdayShort(CourseDay.isoWeekday(n.day))
+                : CourseDay.date(n.day).formatted(.dateTime.month(.defaultDigits).day())
+            return "\(dayText) \(minuteText(CourseDay.minuteOfDay(n.start)))"
+        }
+        return Button {
+            path.append(.detail(course.id))
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "book.fill")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(course.color.pixelOn)
+                    .frame(width: 32, height: 32)
+                    .background(Circle().fill(course.color))
+                Text(course.displayName)
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                Spacer(minLength: 6)
+                if course.pinned {
+                    Image(systemName: "pin.fill").font(.caption).foregroundStyle(.orange)
+                }
+                if let nextText {
+                    Text(nextText).foregroundStyle(.secondary).lineLimit(1)
+                }
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+        }
+        .swipeActions(edge: .leading) {
+            Button {
+                courseStore.updateCourse(course.id) { $0.pinned.toggle() }
+            } label: {
+                course.pinned ? Label("Unpin", systemImage: "pin.slash") : Label("Pin", systemImage: "pin")
+            }
+            .tint(.orange)
+        }
+        .swipeActions(edge: .trailing) {
+            Button(role: .destructive) { pendingDelete = course } label: { Label("Delete", systemImage: "trash") }
+            Button { path.append(.detail(course.id)) } label: { Label("Info", systemImage: "info.circle") }
+                .tint(.gray)
+        }
+        .appContextMenu {
+            Button { courseStore.updateCourse(course.id) { $0.pinned.toggle() } } label: {
+                course.pinned ? Label("Unpin", systemImage: "pin.slash") : Label("Pin", systemImage: "pin")
+            }
+            Button { path.append(.edit(courseId: course.id)) } label: { Label("Edit", systemImage: "pencil") }
+            ContextMenuDeleteButton { pendingDelete = course }
+        }.coursePixelListRow()
+    }
+}
+
+// MARK: - Timetable grid
+
+private struct GridBlock: Identifiable {
+    let id: String
+    let column: Int
+    let first: Int
+    let last: Int
+    let title: String
+    let subtitle: String
+    let color: Color
+    let occurrence: CourseOccurrence?
+    var tag: String = ""
+}
+
+/// One teaching week: weekday/date header, numbered periods down the side and the classes as
+/// blocks. Long-press an empty cell and drag down to add a course for those periods; tap a class
+/// for its details; long-press a class to cancel, move or make it up.
+struct TimetableGrid: View {
+    @EnvironmentObject private var calendarStore: CalendarStore
+    let book: CourseBook
+    let term: CourseTerm
+    let week: Int
+    @Binding var path: [CourseRoute]
+    @Environment(\.isPixel) private var isPixel
+
+    static let rowHeight: CGFloat = 54
+    static let labelWidth: CGFloat = 34
+    static let headerHeight: CGFloat = 40
+
+    static func height(periods: Int) -> CGFloat { headerHeight + rowHeight * CGFloat(max(periods, 1)) }
+
+    @State private var selection: (column: Int, from: Int, to: Int)?
+
+    var body: some View {
+        let periods = book.bell.periods
+        let weekdays = (0..<7).map { (term.weekStartDay - 1 + $0) % 7 + 1 }
+        let days = weekdays.map { term.dateOf(week: week, isoWeekday: $0) }
+        let today = CourseDay.today
+        let blocks = buildBlocks(days: days)
+        VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                Color.clear.frame(width: Self.labelWidth)
+                ForEach(Array(days.enumerated()), id: \.offset) { index, day in
+                    let isToday = day == today
+                    VStack(spacing: 1) {
+                        Text(courseWeekdayShort(weekdays[index]))
+                            .font(.system(size: 12, weight: isToday ? .bold : .regular))
+                        Text(CourseDay.date(day).formatted(.dateTime.month(.defaultDigits).day()))
+                            .font(.system(size: 11))
+                    }
+                    .foregroundStyle(isToday ? CalendarColors.todayRed : Color.secondary)
+                    .frame(maxWidth: .infinity)
+                        .courseTodayHeader(isToday)
+                }
+            }
+            .frame(height: Self.headerHeight)
+            HStack(spacing: 0) {
+                VStack(spacing: 0) {
+                    ForEach(Array(periods.enumerated()), id: \.offset) { index, period in
+                        CoursePeriodLabel(number: index + 1, time: minuteText(period.start))
+                        .frame(width: Self.labelWidth, height: Self.rowHeight)
+                    }
+                }
+                GeometryReader { geo in
+                    let colWidth = geo.size.width / 7
+                    ZStack(alignment: .topLeading) {
+                        // Empty grid: long-press + drag selects periods for a new course while quick drags scroll freely.
+                        TimetableLongPressOverlay(
+                            onBeganOrChanged: { start, current in
+                                handleNewCourseDrag(start: start, current: current, colWidth: colWidth, periods: periods.count)
+                            },
+                            onEnded: { cancelled in
+                                if !cancelled, let s = selection {
+                                    path.append(.edit(courseId: nil, weekday: weekdays[s.column], periodStart: s.from, periodEnd: s.to))
+                                }
+                                selection = nil
+                            }
+                        )
+                        if let selection {
+                            CourseTimetableSelection()
+                                .frame(width: colWidth - 2, height: Self.rowHeight * CGFloat(selection.to - selection.from + 1) - 2)
+                                .offset(x: colWidth * CGFloat(selection.column) + 1,
+                                        y: Self.rowHeight * CGFloat(selection.from - 1) + 1)
+                                .allowsHitTesting(false)
+                        }
+                        ForEach(laidOut(blocks)) { placed in
+                            blockView(placed.block)
+                                .frame(width: max(colWidth / CGFloat(placed.lanes) - 3, 1),
+                                       height: Self.rowHeight * CGFloat(placed.block.last - placed.block.first + 1) - 3)
+                                .offset(x: colWidth * CGFloat(placed.block.column) + colWidth / CGFloat(placed.lanes) * CGFloat(placed.lane) + 1.5,
+                                        y: Self.rowHeight * CGFloat(placed.block.first - 1) + 1.5)
+                        }
+                    }
+                }
+                .frame(height: Self.rowHeight * CGFloat(periods.count))
+            }
+        }
+        .background(CourseTimetablePanel(cornerRadius: 12))
+        .pixelAwareClip(RoundedRectangle(cornerRadius: isPixel ? 0 : 12, style: .continuous))
+    }
+
+    private func buildBlocks(days: [Int64]) -> [GridBlock] {
+        let periods = book.bell.periods
+        var out: [GridBlock] = []
+        for (column, day) in days.enumerated() {
+            for occ in courseOccurrences(on: day, events: calendarStore.events, book: book) {
+                guard let course = book.course(occ.slot.courseId) else { continue }
+                if let termId = course.termId, termId != term.id { continue }
+                let range: ClosedRange<Int>
+                if occ.slot.usesPeriods {
+                    range = occ.slot.periodStart...max(occ.slot.periodStart, occ.slot.periodEnd)
+                } else if let r = periodsOverlapping(book.bell, start: CourseDay.minuteOfDay(occ.start), end: CourseDay.minuteOfDay(occ.end)) {
+                    range = r
+                } else { continue }
+                guard range.lowerBound <= periods.count else { continue }
+                let tag: String
+                switch occ.slot.kind {
+                case .regular: tag = ""
+                case .rescheduled: tag = String(localized: "Moved")
+                case .makeup: tag = String(localized: "Make-up")
+                }
+                out.append(GridBlock(id: occ.id, column: column, first: range.lowerBound,
+                                     last: min(range.upperBound, periods.count), title: course.name,
+                                     subtitle: occ.room, color: course.color, occurrence: occ, tag: tag))
+            }
+            if book.overlayEvents {
+                let from = CourseDay.date(day)
+                let to = CourseDay.date(day + 1)
+                for event in calendarStore.events where event.course == nil && !event.allDay {
+                    for occ in EventRecurrence.occurrences(of: event, from: from, to: to) {
+                        guard let r = periodsOverlapping(book.bell, start: CourseDay.minuteOfDay(occ.start),
+                                                         end: CourseDay.minuteOfDay(occ.end)) else { continue }
+                        out.append(GridBlock(id: occ.id, column: column, first: r.lowerBound, last: r.upperBound,
+                                             title: event.title, subtitle: "", color: .secondary, occurrence: nil))
+                    }
+                }
+            }
+        }
+        return out
+    }
+
+    private struct Placed: Identifiable {
+        let block: GridBlock
+        let lane: Int
+        let lanes: Int
+        var id: String { block.id }
+    }
+
+    /// Blocks that overlap in the same column sit side by side.
+    private func laidOut(_ blocks: [GridBlock]) -> [Placed] {
+        var out: [Placed] = []
+        for column in Set(blocks.map(\.column)) {
+            var laneEnds: [Int] = []
+            var placed: [(GridBlock, Int)] = []
+            for b in blocks.filter({ $0.column == column }).sorted(by: { $0.first < $1.first }) {
+                if let lane = laneEnds.firstIndex(where: { $0 < b.first }) {
+                    laneEnds[lane] = b.last
+                    placed.append((b, lane))
+                } else {
+                    laneEnds.append(b.last)
+                    placed.append((b, laneEnds.count - 1))
+                }
+            }
+            let lanes = max(laneEnds.count, 1)
+            out += placed.map { Placed(block: $0.0, lane: $0.1, lanes: lanes) }
+        }
+        return out
+    }
+
+    @ViewBuilder
+    private func blockView(_ b: GridBlock) -> some View {
+        let ink: Color = isPixel ? (b.occurrence == nil ? px.inkDim : b.color.pixelOn) : (b.occurrence == nil ? .secondary : .white)
+        let content = VStack(alignment: .leading, spacing: 1) {
+            if !b.tag.isEmpty {
+                Text(b.tag)
+                    .font(.system(size: 9, weight: .bold))
+                    .padding(.horizontal, 3)
+                    .background(RoundedRectangle(cornerRadius: 3).pixelFill(Color.white.opacity(0.25)))
+            }
+            Text(b.title)
+                .font(.system(size: 11, weight: .semibold))
+                .lineLimit(3)
+            if !b.subtitle.isEmpty {
+                Text(b.subtitle)
+                    .font(.system(size: 10))
+                    .opacity(0.85)
+                    .lineLimit(2)
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(ink)
+        .padding(3)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background { CourseTimetableBlockBackground(color: b.color, isEvent: b.occurrence == nil) }
+        .contentShape(Rectangle())
+
+        if let occ = b.occurrence {
+            content
+                .onTapGesture { path.append(.detail(occ.slot.courseId)) }
+                .appContextMenu {
+                    Button { path.append(.detail(occ.slot.courseId)) } label: {
+                        Label("Course Info", systemImage: "info.circle")
+                    }
+                    Button { path.append(.reschedule(eventId: occ.event.id, epochDay: occ.day, mode: .cancel)) } label: {
+                        Label("Cancel Class", systemImage: "calendar.badge.minus")
+                    }
+                    Button { path.append(.reschedule(eventId: occ.event.id, epochDay: occ.day, mode: .move)) } label: {
+                        Label("Move Class", systemImage: "arrow.triangle.swap")
+                    }
+                    Button { path.append(.reschedule(eventId: occ.event.id, epochDay: occ.day, mode: .makeup)) } label: {
+                        Label("Make-up Class", systemImage: "calendar.badge.plus")
+                    }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isButton)
+        } else {
+            content.allowsHitTesting(false)
+        }
+    }
+
+    private func handleNewCourseDrag(start: CGPoint, current: CGPoint, colWidth: CGFloat, periods: Int) {
+        guard periods > 0 else { return }
+        let column = min(max(Int(start.x / max(colWidth, 1)), 0), 6)
+        let a = min(max(Int(start.y / Self.rowHeight), 0), periods - 1) + 1
+        let b = min(max(Int(current.y / Self.rowHeight), 0), periods - 1) + 1
+        if selection == nil { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+        selection = (column, min(a, b), max(a, b))
+    }
+}
+
+/// UIKit long-press recognizer that stays passive during quick vertical/horizontal drags so the
+/// enclosing `List` and `TabView(.page)` scroll freely, then locks scroll views once a 0.4s
+/// long press begins to select a period range.
+private struct TimetableLongPressOverlay: UIViewRepresentable {
+    var onBeganOrChanged: (_ start: CGPoint, _ current: CGPoint) -> Void
+    var onEnded: (_ cancelled: Bool) -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(onBeganOrChanged: onBeganOrChanged, onEnded: onEnded)
+    }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.backgroundColor = .clear
+        let press = UILongPressGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handle(_:)))
+        press.minimumPressDuration = 0.4
+        press.allowableMovement = 10
+        press.delaysTouchesBegan = false
+        press.delaysTouchesEnded = false
+        press.cancelsTouchesInView = true
+        press.delegate = context.coordinator
+        view.addGestureRecognizer(press)
+        return view
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {
+        context.coordinator.onBeganOrChanged = onBeganOrChanged
+        context.coordinator.onEnded = onEnded
+    }
+
+    static func dismantleUIView(_ uiView: UIView, coordinator: Coordinator) {
+        coordinator.restoreScrollViews()
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        private struct LockedScroll {
+            weak var scrollView: UIScrollView?
+            let wasEnabled: Bool
+        }
+
+        var onBeganOrChanged: (_ start: CGPoint, _ current: CGPoint) -> Void
+        var onEnded: (_ cancelled: Bool) -> Void
+        private var startPoint: CGPoint?
+        private var lockedScrolls: [LockedScroll] = []
+
+        init(onBeganOrChanged: @escaping (_ start: CGPoint, _ current: CGPoint) -> Void,
+             onEnded: @escaping (_ cancelled: Bool) -> Void) {
+            self.onBeganOrChanged = onBeganOrChanged
+            self.onEnded = onEnded
+        }
+
+        @objc func handle(_ recognizer: UILongPressGestureRecognizer) {
+            guard let view = recognizer.view else { return }
+            let location = recognizer.location(in: view)
+            switch recognizer.state {
+            case .began:
+                lockAncestorScrollViews(from: view)
+                startPoint = location
+                onBeganOrChanged(location, location)
+            case .changed:
+                let start = startPoint ?? location
+                onBeganOrChanged(start, location)
+            case .ended:
+                restoreScrollViews()
+                startPoint = nil
+                onEnded(false)
+            case .cancelled, .failed:
+                restoreScrollViews()
+                startPoint = nil
+                onEnded(true)
+            default:
+                break
+            }
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let view = gestureRecognizer.view else { return false }
+            return !hasDraggingAncestorScrollView(from: view)
+        }
+
+        private func hasDraggingAncestorScrollView(from view: UIView) -> Bool {
+            var node = view.superview
+            while let current = node {
+                if let scrollView = current as? UIScrollView, scrollView.isDragging || scrollView.isDecelerating {
+                    return true
+                }
+                node = current.superview
+            }
+            return false
+        }
+
+        private func lockAncestorScrollViews(from view: UIView) {
+            restoreScrollViews()
+            var node = view.superview
+            while let current = node {
+                if let scrollView = current as? UIScrollView {
+                    lockedScrolls.append(LockedScroll(scrollView: scrollView, wasEnabled: scrollView.isScrollEnabled))
+                    scrollView.isScrollEnabled = false
+                }
+                node = current.superview
+            }
+        }
+
+        func restoreScrollViews() {
+            for entry in lockedScrolls {
+                entry.scrollView?.isScrollEnabled = entry.wasEnabled
+            }
+            lockedScrolls.removeAll()
+        }
+
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                               shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+            // Allow scroll and page pan gestures to win immediately unless the long press has engaged.
+            gestureRecognizer.state == .possible
+        }
+    }
+}

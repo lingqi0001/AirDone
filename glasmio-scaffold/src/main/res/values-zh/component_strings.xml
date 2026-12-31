@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glasmio_scaffold_back">返回</string>
+    <string name="glasmio_scaffold_more_actions">更多操作</string>
+    <string name="glasmio_scaffold_expanded">已展开</string>
+    <string name="glasmio_scaffold_collapsed">已折叠</string>
+</resources>

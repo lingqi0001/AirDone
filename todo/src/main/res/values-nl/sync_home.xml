@@ -1,0 +1,7 @@
+<resources>
+    <string name="sync_devices_detail">Via wifi of een account.</string>
+    <string name="sync_lan_detail">Apparaten op hetzelfde wifinetwerk synchroniseren rechtstreeks.</string>
+    <string name="sync_cloud_detail">Meld je aan om Android- en Apple-apparaten te synchroniseren.</string>
+    <string name="sync_web_detail">Synchroniseer met de browser via wifi of Bluetooth.</string>
+    <string name="sync_backup_detail">Exporteer of herstel een reservekopie.</string>
+</resources>

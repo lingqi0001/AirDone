@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icloud_reminders_title">iCloud Reminders</string>
+    <string name="icloud_reminders_card_detail">Lists, priority, flags, notes, due dates, subtasks</string>
+    <string name="icloud_status_not_connected">Not Connected</string>
+    <string name="icloud_status_synced">Synced</string>
+    <string name="icloud_status_syncing">Syncing…</string>
+    <string name="icloud_status_pending">Waiting to Retry</string>
+    <string name="icloud_status_error_short">Sync Failed</string>
+    <string name="icloud_status_adp_short">Action Needed</string>
+    <string name="icloud_status_engine_pending">Engine Not Built</string>
+
+    <string name="icloud_account_section">Apple Account</string>
+    <string name="icloud_sign_in_title">Sign In to Apple Account</string>
+    <string name="icloud_sign_in_subtitle">Connect directly to iCloud Reminders via SRP</string>
+    <string name="icloud_sign_in_footer">Credentials are encrypted locally in Android Keystore and connect directly to Apple. No third-party servers are used.</string>
+    <string name="icloud_sign_out">Sign Out</string>
+    <string name="icloud_sign_out_title">Sign Out of iCloud?</string>
+    <string name="icloud_sign_out_message">Choose whether to keep reminders synced from iCloud on this device.</string>
+    <string name="icloud_sign_out_keep">Keep Local Reminders</string>
+    <string name="icloud_sign_out_remove">Remove Synced Reminders</string>
+
+    <string name="icloud_sync_section">Sync</string>
+    <string name="icloud_sync_enable">Enable iCloud Sync</string>
+    <string name="icloud_sync_mode">Sync Mode</string>
+    <string name="icloud_mode_bidirectional">Bidirectional</string>
+    <string name="icloud_mode_download">Download Only</string>
+    <string name="icloud_mode_upload">Upload Only</string>
+    <string name="icloud_last_synced">Last Synced</string>
+    <string name="icloud_sync_status">Status</string>
+    <string name="icloud_sync_now">Sync Now</string>
+    <string name="icloud_sync_now_running">Syncing (%1$d / %2$d)…</string>
+    <string name="icloud_dedup_running">Cleaning (%1$d / %2$d)…</string>
+    <string name="icloud_dedup_changed">Lists changed. Scan again before cleaning.</string>
+    <string name="icloud_dedup_unconfirmed">iCloud did not confirm the batch. Sync again to refresh the results.</string>
+    <string name="icloud_dedup_partial">Confirmed %1$d of %2$d lists. %3$s</string>
+    <string name="icloud_dedup_action">Clean Duplicate Lists</string>
+    <string name="icloud_dedup_title">Clean Duplicate Lists?</string>
+    <string name="icloud_dedup_message">Found %1$d duplicate list(s) (%2$d reminder(s)). For each group, the richest/original copy will be kept and duplicates will be moved to Apple\'s Recently Deleted (recoverable).</string>
+    <string name="icloud_dedup_none_title">No Duplicates Found</string>
+    <string name="icloud_dedup_none_message">All synced iCloud lists look unique.</string>
+    <string name="icloud_dedup_confirm">Move Duplicates to Recently Deleted</string>
+    <string name="icloud_dedup_done">Cleaned %1$d list(s) and %2$d reminder(s).</string>
+    <string name="icloud_migrate_action">Migrate Local Lists to iCloud</string>
+    <string name="icloud_migrate_title">Migrate Local Lists?</string>
+    <string name="icloud_migrate_message">Upload %1$d local list(s) (%2$d reminder(s), including subtasks) to your iCloud account and link them to iCloud. Local content will not be deleted. If a list with the same name already exists in iCloud, review after syncing.</string>
+    <string name="icloud_migrate_confirm">Upload &amp; Sync</string>
+    <string name="icloud_migrate_started">Queued %1$d local list(s)/group(s) for iCloud upload.</string>
+    <string name="icloud_migrate_empty_title">No Local Lists</string>
+    <string name="icloud_migrate_empty_message">All lists on this device are already synced with iCloud.</string>
+    <string name="icloud_sync_coexist_footer">If Reminders Account Sync or LAN Sync is also enabled, avoid editing the same reminder on both services simultaneously to prevent duplicates.</string>
+
+    <string name="icloud_fields_section">Synced Properties</string>
+    <string name="icloud_stats_summary">%1$d lists · %2$d reminders</string>
+    <string name="icloud_field_lists">Lists</string>
+    <string name="icloud_field_priority">Priority</string>
+    <string name="icloud_field_flagged">Flagged</string>
+    <string name="icloud_field_notes">Notes</string>
+    <string name="icloud_field_due">Due Date</string>
+    <string name="icloud_field_subtasks">Subtasks</string>
+
+    <string name="icloud_adp_title">Advanced Data Protection Enabled</string>
+    <string name="icloud_adp_body">Open Settings → Apple Account → iCloud on your iPhone and enable "Access iCloud Data on the Web", then try syncing again.</string>
+    <string name="icloud_adp_retry">Recheck &amp; Sync</string>
+
+    <string name="icloud_engine_missing_title">Sync Engine Pending Build</string>
+    <string name="icloud_engine_missing_body">The UI and bridge are wired up. Build Skykeep\'s quince-mobile Rust library with cargo-ndk + uniffi-bindgen into jniLibs/ to enable live Apple SRP sign-in and CloudKit sync.</string>
+
+    <string name="icloud_signin_heading">Sign In with Apple</string>
+    <string name="icloud_signin_subtitle">Two-way sync with official Apple Reminders</string>
+    <string name="icloud_signin_security_notice">Your Apple Account signs in directly to Apple via SRP. Your password is never sent in plain text or stored on any third-party server. Session tokens stay encrypted on this device only.</string>
+    <string name="icloud_signin_email">Apple Account (Email)</string>
+    <string name="icloud_signin_password">Password</string>
+    <string name="icloud_signin_continue">Continue</string>
+    <string name="icloud_signin_error_empty">Please enter both your Apple Account email and password.</string>
+    <string name="icloud_signin_error_engine">Skykeep Rust sync engine (quince-mobile) is not packaged in this build yet.</string>
+
+    <string name="icloud_2fa_heading">Two-Factor Authentication</string>
+    <string name="icloud_2fa_subtitle">Enter the 6-digit verification code sent to your trusted Apple devices or phone number.</string>
+    <string name="icloud_2fa_verify">Verify</string>
+    <string name="icloud_2fa_resend">Resend Code</string>
+    <string name="icloud_2fa_resend_wait">Resend in %1$ds</string>
+    <string name="icloud_2fa_back">Back</string>
+    <string name="icloud_2fa_invalid">Please enter a 6-digit verification code.</string>
+
+    <string name="icloud_merge_heading">Initial Sync</string>
+    <string name="icloud_merge_subtitle">Found %1$d lists and %2$d reminders in iCloud. Choose how to sync with this device.</string>
+    <string name="icloud_merge_combine_title">Merge with Local Reminders (Recommended)</string>
+    <string name="icloud_merge_combine_desc">Keep existing reminders on this device and combine them with iCloud lists.</string>
+    <string name="icloud_merge_replace_title">Download from iCloud Only</string>
+    <string name="icloud_merge_replace_desc">Use only the lists from iCloud Reminders on this device.</string>
+    <string name="icloud_merge_start">Start Sync</string>
+    <string name="icloud_initial_downloading">Downloading iCloud reminders…</string>
+    <string name="icloud_auth_working">Signing in…</string>
+    <string name="icloud_purge_progress">Deleting %1$d/%2$d…</string>
+    <string name="icloud_purge_incomplete">iCloud did not confirm %1$d deletions. The items were kept. Sync and try again.</string>
+    <string name="icloud_purge_read_only">To delete iCloud reminders, enable sync and allow uploads.</string>
+    <string name="icloud_purge_busy">Wait for the current deletion to finish.</string>
+
+    <string name="icloud_field_groups">Groups</string>
+    <string name="icloud_field_smart_lists">Smart Lists</string>
+    <string name="icloud_field_urgent">Urgent</string>
+    <string name="icloud_field_repeat">Repeat</string>
+    <string name="icloud_field_location">Location</string>
+    <string name="icloud_field_tags">Tags</string>
+    <string name="icloud_field_links">Links</string>
+    <string name="icloud_field_images">Images</string>
+    <string name="icloud_field_recently_deleted">Recently Deleted</string>
+
+    <string name="icloud_pending_section">Pending &amp; Failed Changes</string>
+    <string name="icloud_pending_footer">Offline edits are kept locally and retried automatically when iCloud is reachable.</string>
+    <string name="icloud_pending_waiting">Waiting to upload</string>
+    <string name="icloud_pending_retry">Retry</string>
+    <string name="icloud_storage_failed">Could not save changes locally. Check available storage.</string>
+
+    <string-array name="icloud_change_fields">
+        <item>List</item>
+        <item>Group</item>
+        <item>Smart List</item>
+        <item>Name</item>
+        <item>Icon</item>
+        <item>Color</item>
+        <item>List Type</item>
+        <item>Section</item>
+        <item>Order</item>
+        <item>Pin</item>
+        <item>New Reminder</item>
+        <item>Edit</item>
+        <item>Completion</item>
+        <item>Delete</item>
+        <item>Tag</item>
+        <item>Link</item>
+        <item>Repeat</item>
+        <item>Early Reminder</item>
+        <item>Location</item>
+        <item>Messaging</item>
+        <item>Urgent</item>
+        <item>Image</item>
+        <item>Remove Image</item>
+        <item>Recover</item>
+        <item>Delete Permanently</item>
+        <item>Confirm</item>
+    </string-array>
+    <string name="icloud_image_id_missing">Could not identify the iCloud image. Deletion is still pending.</string>
+    <string name="icloud_download_only_pending">Uploads are paused in Download Only mode. Changes stay on this device and upload automatically when you switch back.</string>
+</resources>

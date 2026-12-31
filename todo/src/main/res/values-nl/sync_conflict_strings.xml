@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sync conflicts (ported from iOS) -->
+    <string name="sync_conflicts_this">Deze %1$s</string>
+    <string name="sync_conflicts_auto">Automatisch afgehandeld</string>
+    <string name="sync_conflicts_auto_footer">Als beide apparaten hetzelfde onderdeel wijzigen, wordt één versie automatisch bewaard. Je kunt de andere versie kiezen.</string>
+    <string name="sync_conflicts_cant_apply">Kan niet toepassen</string>
+    <string name="sync_conflicts_auto_empty">In de afgelopen 30 dagen is niets automatisch afgehandeld.</string>
+    <string name="sync_conflicts_auto_records">Gegevens worden 30 dagen bewaard. Een gewisseld item wordt de volgende keer naar je andere apparaten gesynchroniseerd.</string>
+    <string name="sync_conflicts_kept_here">Versie van dit apparaat bewaard</string>
+    <string name="sync_conflicts_kept_on">Versie van %1$s bewaard</string>
+    <string name="sync_conflicts_switched_here">Overgeschakeld naar de versie van dit apparaat</string>
+    <string name="sync_conflicts_switched_on">Overgeschakeld naar de versie van %1$s</string>
+    <string name="sync_conflicts_hint_deleted">Het ene apparaat heeft dit verwijderd en het andere bewerkt, dus de bewerkte versie is bewaard.</string>
+    <string name="sync_conflicts_hint">Tik op de andere versie om ernaar over te schakelen.</string>
+    <string name="sync_conflicts_show_records">Synchronisatiegeschiedenis tonen</string>
+    <string name="sync_c_title">Titel</string>
+    <string name="sync_c_name">Naam</string>
+    <string name="sync_c_notes">Notities</string>
+    <string name="sync_c_due">Vervaldatum</string>
+    <string name="sync_c_completed">Voltooid</string>
+    <string name="sync_c_not_completed">Niet voltooid</string>
+    <string name="sync_c_priority">Prioriteit</string>
+    <string name="sync_c_flag">Markeren</string>
+    <string name="sync_c_tags">Tags</string>
+    <string name="sync_c_subtasks">Subtaken</string>
+    <string name="sync_c_links">Links</string>
+    <string name="sync_c_repeat">Herhalen</string>
+    <string name="sync_c_alert">Melding</string>
+    <string name="sync_c_location">Locatie</string>
+    <string name="sync_c_section">Sectie</string>
+    <string name="sync_c_images">Afbeeldingen</string>
+    <string name="sync_c_pinned">Vastgezet</string>
+    <string name="sync_c_appearance">Weergave</string>
+    <string name="sync_c_deleted_or_edited">Verwijderd of bewerkt</string>
+    <string name="sync_c_other">Overige gegevens</string>
+    <string name="sync_c_deleted">Verwijderd</string>
+    <string name="sync_c_edited">Bewerkt</string>
+    <string name="sync_c_changed">Gewijzigd</string>
+    <string name="sync_c_items">Items: %1$d</string>
+    <string name="sync_c_none">Geen</string>
+    <string name="sync_c_on">Aan</string>
+    <string name="sync_c_off">Uit</string>
+    <string name="sync_c_reminders">Herinneringen</string>
+    <string name="sync_c_lists">Lijsten</string>
+    <string name="sync_c_untitled">Naamloos</string>
+    <string name="sync_c_ok">OK</string>
+    <string name="sync_c_noun_phone">telefoon</string>
+    <string name="sync_c_noun_tablet">tablet</string>
+</resources>

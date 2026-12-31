@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In-app widget library (DesktopWidgetsScreen). -->
+<resources>
+    <string name="wl_search">Cerca widget</string>
+    <string name="wl_see_all">Mostra tutti</string>
+    <string name="wl_cat_reminders">Promemoria</string>
+    <string name="wl_no_results">Nessun risultato</string>
+</resources>

@@ -1,0 +1,40 @@
+<resources>
+    <string name="settings_ui_sync_devices">Sincronizza tra dispositivi</string>
+    <string name="settings_ui_on_open">All’apertura di Reminders</string>
+    <string name="settings_ui_display">Visualizzazione</string>
+    <string-array name="palette_families">
+        <item>Classico</item>
+        <item>Latte</item>
+        <item>Nezumi</item>
+        <item>Smalto Song</item>
+        <item>Terra d’autunno</item>
+        <item>Caramella neon</item>
+        <item>Risografia</item>
+        <item>Pigmenti</item>
+        <item>Mid-Century</item>
+        <item>Cloisonné</item>
+        <item>Tropicale</item>
+        <item>Evidenziatore</item>
+        <item>Tramonto</item>
+    </string-array>
+    <string name="lan_timeout_peer">%1$s non risponde. Apri Reminders su quel dispositivo e riprova.</string>
+    <string name="backup_none_yet">Nessun backup</string>
+    <string name="lan_paired_count">Associati: %1$d</string>
+    <string name="lan_no_pairs">Nessun dispositivo associato</string>
+    <string name="cloud_logged_out">Accesso non effettuato</string>
+    <string name="cloud_auto_on">Accesso effettuato · Sincronizzazione automatica attiva</string>
+    <string name="cloud_auto_off">Accesso effettuato · Sincronizzazione disattivata</string>
+    <string name="reminder_alarm_permissions">Notifiche e sveglie</string>
+    <string name="palette_sea_glass">Vetro di mare</string>
+    <string name="palette_indigo_cloth">Tela indaco</string>
+    <string name="palette_greenhouse">Serra</string>
+    <string-array name="additional_palette_families">
+        <item>Rosa antico</item>
+        <item>Crema al caramello</item>
+        <item>Blu nebbia</item>
+        <item>Caramella al taro</item>
+        <item>Burro e ciliegia</item>
+        <item>Nebbia d\'argento</item>
+        <item>Rosa crepuscolo</item>
+    </string-array>
+</resources>

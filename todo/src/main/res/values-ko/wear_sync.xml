@@ -1,0 +1,20 @@
+<resources>
+    <string name="wear_sync_connected">연결됨</string>
+    <string name="wear_sync_awaiting_confirmation">마지막 동기화: 확인 대기 중</string>
+    <string name="wear_sync_checking">연결 확인 중…</string>
+    <string name="wear_sync_connectivity">Watch 연결</string>
+    <string name="wear_sync_footer_missing_app">Wear OS 워치에 Reminders를 설치하세요</string>
+    <string name="wear_sync_footer_unpaired">워치 연동 앱에서 워치를 페어링하세요</string>
+    <string name="wear_sync_just_now">방금</string>
+    <string name="wear_sync_last_sync">마지막 동기화: %1$s</string>
+    <string name="wear_sync_missing_app">Reminders 미설치</string>
+    <string name="wear_sync_not_paired">페어링 안 됨</string>
+    <string name="wear_sync_section_footer">페어링된 워치에 Reminders가 설치되어 있으면 변경 사항이 Wear OS 데이터 레이어를 통해 자동으로 동기화됩니다.</string>
+    <string name="wear_sync_subtitle_connected">Wear OS 워치와 실시간 통신 가능</string>
+    <string name="wear_sync_subtitle_paired">Wear OS 워치가 페어링됨</string>
+    <string name="wear_sync_subtitle_unpaired">페어링된 Wear OS 워치를 찾을 수 없음</string>
+    <string name="wear_sync_title">Watch와 동기화</string>
+    <string name="wear_sync_unavailable">Watch 연결을 사용할 수 없음</string>
+    <string name="wear_sync_unreachable">일시적으로 연결할 수 없음</string>
+    <string name="sync_watch_detail">Wear OS에서 미리 알림을 확인하고 추가하고 완료하세요.</string>
+</resources>

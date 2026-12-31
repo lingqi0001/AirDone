@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icloud_reminders_title">iCloud 提醒事项</string>
+    <string name="icloud_reminders_card_detail">列表、优先级、旗标、备注、截止时间与子任务</string>
+    <string name="icloud_status_not_connected">未连接</string>
+    <string name="icloud_status_synced">已同步</string>
+    <string name="icloud_status_syncing">同步中…</string>
+    <string name="icloud_status_pending">等待重试</string>
+    <string name="icloud_status_error_short">同步失败</string>
+    <string name="icloud_status_adp_short">需要设置</string>
+    <string name="icloud_status_engine_pending">待构建引擎</string>
+
+    <string name="icloud_account_section">Apple 账号</string>
+    <string name="icloud_sign_in_title">登录 Apple 账号</string>
+    <string name="icloud_sign_in_subtitle">通过官方 SRP 协议直连同步 iCloud 提醒事项</string>
+    <string name="icloud_sign_in_footer">凭证仅加密保存在本机 Android Keystore 中，全程直连 Apple，不经过任何第三方服务器。</string>
+    <string name="icloud_sign_out">退出登录</string>
+    <string name="icloud_sign_out_title">退出 iCloud 账号？</string>
+    <string name="icloud_sign_out_message">请选择是否保留本机上已从 iCloud 同步的提醒事项。</string>
+    <string name="icloud_sign_out_keep">保留本地提醒</string>
+    <string name="icloud_sign_out_remove">移除已同步提醒</string>
+
+    <string name="icloud_sync_section">同步</string>
+    <string name="icloud_sync_enable">启用 iCloud 同步</string>
+    <string name="icloud_sync_mode">同步模式</string>
+    <string name="icloud_mode_bidirectional">双向同步</string>
+    <string name="icloud_mode_download">仅从 iCloud 下载</string>
+    <string name="icloud_mode_upload">仅上传到 iCloud</string>
+    <string name="icloud_last_synced">上次同步时间</string>
+    <string name="icloud_sync_status">同步状态</string>
+    <string name="icloud_sync_now">立即同步</string>
+    <string name="icloud_sync_now_running">同步中（%1$d / %2$d）…</string>
+    <string name="icloud_dedup_running">清理中（%1$d / %2$d）…</string>
+    <string name="icloud_dedup_changed">清单已变更，请重新扫描后再清理。</string>
+    <string name="icloud_dedup_unconfirmed">iCloud 未确认本批清理结果，请重新同步。</string>
+    <string name="icloud_dedup_partial">已确认清理 %1$d / %2$d 个清单。%3$s</string>
+    <string name="icloud_dedup_action">清理重复列表</string>
+    <string name="icloud_dedup_title">清理重复列表？</string>
+    <string name="icloud_dedup_message">共检测到 %1$d 个重复列表（约 %2$d 条提醒）。每个同名组都会保留信息最完整/最原始的那 1 份，其余副本将软删至苹果「最近删除」（可恢复）。</string>
+    <string name="icloud_dedup_none_title">未发现重复列表</string>
+    <string name="icloud_dedup_none_message">当前同步的 iCloud 列表没有重复副本。</string>
+    <string name="icloud_dedup_confirm">移至「最近删除」</string>
+    <string name="icloud_dedup_done">已软删 %1$d 个重复列表及 %2$d 条提醒。</string>
+    <string name="icloud_migrate_action">迁移本地清单到 iCloud</string>
+    <string name="icloud_migrate_title">迁移本地清单到 iCloud？</string>
+    <string name="icloud_migrate_message">将 %1$d 个本地清单（约 %2$d 条提醒及子任务）上传至当前 iCloud 账号并关联为云端清单。不会删除本地内容；若云端已有同名清单，请在同步完成后自行检查。</string>
+    <string name="icloud_migrate_confirm">上传并同步</string>
+    <string name="icloud_migrate_started">已将 %1$d 个本地清单/分组加入 iCloud 上传队列。</string>
+    <string name="icloud_migrate_empty_title">没有可迁移的本地清单</string>
+    <string name="icloud_migrate_empty_message">当前设备上的清单已全部关联到 iCloud。</string>
+    <string name="icloud_sync_coexist_footer">如同时开启了「账号同步」或「局域网同步」，请避免在两边同时编辑同一条提醒以免产生重复条目。</string>
+
+    <string name="icloud_fields_section">已支持原生属性</string>
+    <string name="icloud_stats_summary">%1$d 个列表 · %2$d 条提醒</string>
+    <string name="icloud_field_lists">列表</string>
+    <string name="icloud_field_priority">优先级</string>
+    <string name="icloud_field_flagged">旗标</string>
+    <string name="icloud_field_notes">备注</string>
+    <string name="icloud_field_due">截止时间</string>
+    <string name="icloud_field_subtasks">子任务</string>
+
+    <string name="icloud_adp_title">检测到已开启高级数据保护</string>
+    <string name="icloud_adp_body">请在 iPhone「设置 → Apple 账户 → iCloud」中开启「在网页上访问 iCloud 数据」，然后返回重试。</string>
+    <string name="icloud_adp_retry">重新检测并同步</string>
+
+    <string name="icloud_engine_missing_title">等待编译 Rust 同步引擎</string>
+    <string name="icloud_engine_missing_body">页面与桥接层已就绪。后续在 CI 或本地通过 cargo-ndk + uniffi-bindgen 将 Skykeep 的 quince-mobile 编入 jniLibs/ 后，即可启用真实 SRP 登录与 CloudKit 同步。</string>
+
+    <string name="icloud_signin_heading">登录 Apple 账号</string>
+    <string name="icloud_signin_subtitle">与苹果官方提醒事项双向实时同步</string>
+    <string name="icloud_signin_security_notice">登录将通过 Apple SRP 协议直连官方服务器，密码不会以明文发送，也不会经过任何第三方服务器；会话凭证仅加密存储在当前设备。</string>
+    <string name="icloud_signin_email">Apple 账号（邮箱）</string>
+    <string name="icloud_signin_password">密码</string>
+    <string name="icloud_signin_continue">继续</string>
+    <string name="icloud_signin_error_empty">请输入 Apple 账号邮箱和密码。</string>
+    <string name="icloud_signin_error_engine">当前构建包尚未集成 Skykeep 的 quince-mobile Rust 同步引擎。</string>
+
+    <string name="icloud_2fa_heading">双重认证</string>
+    <string name="icloud_2fa_subtitle">请输入你受信任的苹果设备或短信收到的 6 位验证码。</string>
+    <string name="icloud_2fa_verify">验证</string>
+    <string name="icloud_2fa_resend">重新发送验证码</string>
+    <string name="icloud_2fa_resend_wait">%1$d 秒后可重发</string>
+    <string name="icloud_2fa_back">返回</string>
+    <string name="icloud_2fa_invalid">请输入完整的 6 位数字验证码。</string>
+
+    <string name="icloud_merge_heading">首次同步确认</string>
+    <string name="icloud_merge_subtitle">在 iCloud 中发现 %1$d 个列表、%2$d 条提醒，请选择与本机的同步方式。</string>
+    <string name="icloud_merge_combine_title">与本地提醒合并（推荐）</string>
+    <string name="icloud_merge_combine_desc">保留本机现有的提醒，并与 iCloud 列表合并。</string>
+    <string name="icloud_merge_replace_title">仅从 iCloud 同步</string>
+    <string name="icloud_merge_replace_desc">以 iCloud 提醒事项的列表和内容为准同步到本机。</string>
+    <string name="icloud_merge_start">开始同步</string>
+    <string name="icloud_initial_downloading">正在下载 iCloud 提醒事项…</string>
+    <string name="icloud_auth_working">正在登录…</string>
+    <string name="icloud_purge_progress">正在删除 %1$d/%2$d…</string>
+    <string name="icloud_purge_incomplete">iCloud 未确认 %1$d 项删除，已保留这些事项。请同步后重试。</string>
+    <string name="icloud_purge_read_only">要永久删除 iCloud 提醒事项，请开启同步并允许上传。</string>
+    <string name="icloud_purge_busy">请等待当前删除操作完成。</string>
+
+    <string name="icloud_field_groups">分组</string>
+    <string name="icloud_field_smart_lists">智能列表</string>
+    <string name="icloud_field_urgent">紧急</string>
+    <string name="icloud_field_repeat">重复规则</string>
+    <string name="icloud_field_location">位置提醒</string>
+    <string name="icloud_field_tags">标签</string>
+    <string name="icloud_field_links">网址</string>
+    <string name="icloud_field_images">图片附件</string>
+    <string name="icloud_field_recently_deleted">最近删除</string>
+
+    <string name="icloud_pending_section">待同步与失败明细</string>
+    <string name="icloud_pending_footer">离线修改已保存在本机，网络恢复后将自动重试上传。</string>
+    <string name="icloud_pending_waiting">等待上传</string>
+    <string name="icloud_pending_retry">重试</string>
+    <string name="icloud_storage_failed">无法保存本地修改，请检查设备剩余存储空间。</string>
+
+    <string-array name="icloud_change_fields">
+        <item>列表</item>
+        <item>分组</item>
+        <item>智能列表</item>
+        <item>名称</item>
+        <item>图标</item>
+        <item>颜色</item>
+        <item>列表类型</item>
+        <item>分区</item>
+        <item>排序</item>
+        <item>置顶</item>
+        <item>新建提醒</item>
+        <item>编辑</item>
+        <item>完成状态</item>
+        <item>删除</item>
+        <item>标签</item>
+        <item>网址</item>
+        <item>重复规则</item>
+        <item>提前提醒</item>
+        <item>位置</item>
+        <item>发消息时</item>
+        <item>紧急</item>
+        <item>图片</item>
+        <item>移除图片</item>
+        <item>恢复</item>
+        <item>永久删除</item>
+        <item>确认</item>
+    </string-array>
+    <string name="icloud_image_id_missing">无法确认对应的 iCloud 图片，删除操作仍在等待重试。</string>
+    <string name="icloud_download_only_pending">仅下载模式已暂停上传，期间修改会保留在本机，切回双向或仅上传后会自动补传。</string>
+</resources>

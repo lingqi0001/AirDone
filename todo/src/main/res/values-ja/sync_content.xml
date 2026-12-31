@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_content_title">同期する内容</string>
+    <string name="sync_content_all">すべて</string>
+    <string name="sync_content_count">%1$d 項目</string>
+    <string name="sync_content_group_data">データ</string>
+    <string name="sync_content_group_device">このデバイス</string>
+    <string name="sync_content_group_media">画像</string>
+    <string name="sync_content_reminders">リマインダーとリスト</string>
+    <string name="sync_content_reminders_sub">タグ、テンプレート、最近削除した項目を含む</string>
+    <string name="sync_content_settings">設定と外観</string>
+    <string name="sync_content_settings_sub">テーマ、表示方法、各種設定</string>
+    <string name="sync_content_media">写真と添付ファイル</string>
+    <string name="sync_content_media_lan_sub">画像ファイル（初回は時間がかかります）</string>
+    <string name="sync_content_lan_footer">両方のデバイスでオンになっている項目のみ同期されます。オフにしても既存データは各デバイスに残ります。この設定はこのデバイスのみに適用されます。</string>
+    <string name="lan_auto_footer_short">編集すると、同じ Wi-Fi 上の選択したデバイスへ自動的に同期されます。近くにいないデバイスには再接続時に反映されます。</string>
+</resources>

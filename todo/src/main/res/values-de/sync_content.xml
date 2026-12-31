@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_content_title">Synchronisierungsinhalte</string>
+    <string name="sync_content_all">Alle</string>
+    <string name="sync_content_count">%1$d Elemente</string>
+    <string name="sync_content_group_data">Daten</string>
+    <string name="sync_content_group_device">Dieses Gerät</string>
+    <string name="sync_content_group_media">Medien</string>
+    <string name="sync_content_reminders">Erinnerungen &amp; Listen</string>
+    <string name="sync_content_reminders_sub">Inkl. Tags, Vorlagen und Zuletzt gelöscht</string>
+    <string name="sync_content_settings">Einstellungen &amp; Darstellung</string>
+    <string name="sync_content_settings_sub">Design, Anzeigeoptionen und Einstellungen</string>
+    <string name="sync_content_media">Fotos &amp; Anhänge</string>
+    <string name="sync_content_media_lan_sub">Bilddateien; erste Synchronisierung kann länger dauern</string>
+    <string name="sync_content_lan_footer">Nur Elemente, die auf beiden Geräten aktiviert sind, werden synchronisiert. Beim Deaktivieren bleiben vorhandene Daten auf dem jeweiligen Gerät erhalten. Diese Auswahl gilt nur für dieses Gerät.</string>
+    <string name="lan_auto_footer_short">Nach dem Bearbeiten werden Änderungen automatisch mit den gewählten Geräten im selben WLAN synchronisiert. Abwesende Geräte erhalten sie, sobald sie zurück sind.</string>
+</resources>

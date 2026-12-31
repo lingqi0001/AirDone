@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="84" viewBox="0 0 304 84">
+  <title>Download for Android (APK)</title>
+  <defs>
+    <linearGradient id="surface" x2="0" y2="1">
+      <stop stop-color="#26262a"/><stop offset="1" stop-color="#0b0b0d"/>
+    </linearGradient>
+  </defs>
+  <rect x=".75" y=".75" width="302.5" height="82.5" rx="18" fill="url(#surface)" stroke="#55555c" stroke-width="1.5"/>
+  <g fill="#3ddc84">
+    <path d="M22 52a25 25 0 0 1 50 0Z"/>
+    <path d="m35 32-5-9m29 9 5-9" stroke="#3ddc84" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <circle cx="36" cy="42" r="2.2"/><circle cx="58" cy="42" r="2.2"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif">
+    <text x="89" y="32" font-size="17" font-weight="500" fill="#d1d1d6">Download for</text>
+    <text x="88" y="63" font-size="32" font-weight="700" letter-spacing="-.8" fill="white">Android</text>
+  </g>
+  <path d="M234 21v42" stroke="#ffffff" stroke-opacity=".19"/>
+  <path d="M269 29v19m-8-8 8 8 8-8m-19 11v4h22v-4" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+</svg>

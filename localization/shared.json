@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "sourceLocale": "en",
+  "locales": [
+    {
+      "tag": "en",
+      "android": "values",
+      "ios": "en"
+    },
+    {
+      "tag": "zh-Hans",
+      "android": "values-zh",
+      "ios": "zh-Hans"
+    }
+  ],
+  "approvedChoices": [
+    {
+      "number": 1,
+      "choice": "B",
+      "selected": "重新排序",
+      "messageId": "action.reorder"
+    },
+    {
+      "number": 2,
+      "choice": "B",
+      "selected": "未来",
+      "messageId": "smart_list.upcoming"
+    },
+    {
+      "number": 3,
+      "choice": "B",
+      "selected": "星标",
+      "messageId": "reminders.starred"
+    },
+    {
+      "number": 4,
+      "choice": "B",
+      "selected": "提醒事项",
+      "messageId": "reminders.title"
+    },
+    {
+      "number": 5,
+      "choice": "A",
+      "selected": "无模板",
+      "messageId": "templates.empty"
+    },
+    {
+      "number": 6,
+      "choice": "A",
+      "selected": "晚上",
+      "messageId": "filters.evening"
+    },
+    {
+      "number": 7,
+      "choice": "A",
+      "selected": "包括",
+      "messageId": "filters.include"
+    },
+    {
+      "number": 8,
+      "choice": "A",
+      "selected": "包含的列表",
+      "messageId": "groups.included_lists"
+    },
+    {
+      "number": 9,
+      "choice": "B",
+      "selected": "从",
+      "messageId": "range.from"
+    },
+    {
+      "number": 10,
+      "choice": "B",
+      "selected": "至",
+      "messageId": "range.to"
+    },
+    {
+      "number": 11,
+      "choice": "B",
+      "selected": "日",
+      "messageId": "relative_unit.day"
+    },
+    {
+      "number": 12,
+      "choice": "B",
+      "selected": "取消置顶",
+      "messageId": "action.unpin"
+    },
+    {
+      "number": 13,
+      "choice": "B",
+      "selected": "详情",
+      "messageId": "action.details"
+    },
+    {
+      "number": 14,
+      "choice": "B",
+      "selected": "详情",
+      "messageId": "action.details"
+    },
+    {
+      "number": 15,
+      "choice": "A",
+      "selected": "永不",
+      "messageId": "repeat.never"
+    },
+    {
+      "number": 16,
+      "choice": "A",
+      "selected": "紧急提醒闹钟",
+      "messageId": "reminder.urgent_title"
+    },
+    {
+      "number": 17,
+      "choice": "A",
+      "selected": "完成提醒",
+      "messageId": "reminder.complete"
+    },
+    {
+      "number": 18,
+      "choice": "A",
+      "selected": "发送信息时",
+      "messageId": "reminder.when_messaging"
+    },
+    {
+      "number": 19,
+      "choice": "A",
+      "selected": "通讯录",
+      "messageId": "contacts.title"
+    },
+    {
+      "number": 20,
+      "choice": "A",
+      "selected": "English",
+      "messageId": "language.english"
+    },
+    {
+      "number": 21,
+      "choice": "A",
+      "selected": "群组",
+      "messageId": "group.suffix"
+    },
+    {
+      "number": 22,
+      "choice": "B",
+      "selected": "构建版本",
+      "messageId": "about.build"
+    },
+    {
+      "number": 23,
+      "choice": "B",
+      "selected": "阶段",
+      "messageId": "diagnostics.stage"
+    },
+    {
+      "number": 24,
+      "choice": "A",
+      "selected": "共享",
+      "messageId": "action.share"
+    },
+    {
+      "number": 25,
+      "choice": "A",
+      "selected": "提醒事项",
+      "messageId": "reminder.singular"
+    }
+  ],
+  "messages": [
+    {
+      "id": "action.reorder",
+      "decisions": [
+        1
+      ],
+      "context": "列表排序操作的措辞差异。",
+      "android": [
+        "edit_lists_drag_handle"
+      ],
+      "ios": {
+        "app": [
+          "Reorder"
+        ]
+      },
+      "translations": {
+        "en": "Reorder",
+        "zh-Hans": "重新排序"
+      }
+    },
+    {
+      "id": "smart_list.upcoming",
+      "decisions": [
+        2
+      ],
+      "context": "用途不同：Android 是计划智能列表，iOS 的 Upcoming 用于未来倒数日。iOS 计划列表实际使用 SmartList.Upcoming，中文也是“计划”。保留用途，禁止全局替换。",
+      "android": [
+        "smart_list_scheduled"
+      ],
+      "ios": {
+        "app": [
+          "Upcoming",
+          "SmartList.Upcoming"
+        ]
+      },
+      "translations": {
+        "en": "Scheduled",
+        "zh-Hans": "计划"
+      }
+    },
+    {
+      "id": "reminders.starred",
+      "decisions": [
+        3
+      ],
+      "context": "Android 同时有“星标”列表和“已加星标”筛选状态。选择仅记录本行偏好，状态和列表应保留不同用途。",
+      "android": [],
+      "ios": {
+        "app": [
+          "Starred",
+          "Flagged"
+        ]
+      },
+      "translations": {
+        "en": "Starred",
+        "zh-Hans": "星标"
+      }
+    },
+    {
+      "id": "reminders.flagged",
+      "decisions": [],
+      "context": "提醒事项专版使用苹果的旗标名称。",
+      "android": [
+        "filter_flag_flagged",
+        "smart_list_flagged"
+      ],
+      "ios": {},
+      "translations": {
+        "en": "Flagged",
+        "zh-Hans": "旗标"
+      }
+    },
+    {
+      "id": "reminders.title",
+      "decisions": [
+        4
+      ],
+      "context": "涉及默认列表名称和通知渠道。已有用户列表名称属于用户数据，不应随语言替换。",
+      "android": [
+        "default_list_reminders",
+        "notification_channel_reminders"
+      ],
+      "ios": {
+        "app": [
+          "Reminders"
+        ]
+      },
+      "translations": {
+        "en": "Reminders",
+        "zh-Hans": "提醒事项"
+      }
+    },
+    {
+      "id": "templates.empty",
+      "decisions": [
+        5
+      ],
+      "context": "模板空页面提示的措辞差异。",
+      "android": [
+        "no_templates"
+      ],
+      "ios": {
+        "app": [
+          "No Templates"
+        ]
+      },
+      "translations": {
+        "en": "No Templates",
+        "zh-Hans": "无模板"
+      }
+    },
+    {
+      "id": "filters.evening",
+      "decisions": [
+        6
+      ],
+      "context": "时间筛选标签。需与筛选时间范围一起核对。",
+      "android": [
+        "filter_time_evening"
+      ],
+      "ios": {
+        "app": [
+          "Evening"
+        ]
+      },
+      "translations": {
+        "en": "Evening",
+        "zh-Hans": "晚上"
+      }
+    },
+    {
+      "id": "filters.include",
+      "decisions": [
+        7
+      ],
+      "context": "涉及列表筛选、分组所含列表和模板共享。不同位置应按用途分别设置文案 ID。",
+      "android": [
+        "filter_lists_include"
+      ],
+      "ios": {
+        "app": [
+          "Include",
+          "Filters.Include"
+        ]
+      },
+      "translations": {
+        "en": "Include",
+        "zh-Hans": "包括"
+      }
+    },
+    {
+      "id": "groups.included_lists",
+      "decisions": [
+        8
+      ],
+      "context": "涉及列表筛选、分组所含列表和模板共享。不同位置应按用途分别设置文案 ID。",
+      "android": [
+        "group_include"
+      ],
+      "ios": {
+        "app": [
+          "Groups.IncludedLists"
+        ]
+      },
+      "translations": {
+        "en": "Include",
+        "zh-Hans": "包含的列表"
+      }
+    },
+    {
+      "id": "range.from",
+      "decisions": [
+        9
+      ],
+      "context": "日期范围起点；iOS 同一个 key 还用于课程节次。应分别设置用途。",
+      "android": [
+        "filter_date_from"
+      ],
+      "ios": {
+        "app": [
+          "From"
+        ]
+      },
+      "translations": {
+        "en": "From",
+        "zh-Hans": "从"
+      }
+    },
+    {
+      "id": "range.to",
+      "decisions": [
+        10
+      ],
+      "context": "日期范围终点；iOS 同一个 key 还用于课程节次。应分别设置用途。",
+      "android": [
+        "filter_date_to"
+      ],
+      "ios": {
+        "app": [
+          "To"
+        ]
+      },
+      "translations": {
+        "en": "To",
+        "zh-Hans": "至"
+      }
+    },
+    {
+      "id": "relative_unit.day",
+      "decisions": [
+        11
+      ],
+      "context": "Android 是相对日期数量单位，iOS 同一个 key 还用于日视图。单位和视图名应分开。",
+      "android": [
+        "filter_relative_unit_day"
+      ],
+      "ios": {
+        "app": [
+          "Filters.Day"
+        ]
+      },
+      "translations": {
+        "en": "Day",
+        "zh-Hans": "日"
+      }
+    },
+    {
+      "id": "action.unpin",
+      "decisions": [
+        12
+      ],
+      "context": "取消固定或置顶操作。选择只涉及文字，不改变交互。",
+      "android": [
+        "action_unpin"
+      ],
+      "ios": {
+        "app": [
+          "Unpin"
+        ]
+      },
+      "translations": {
+        "en": "Unpin",
+        "zh-Hans": "取消置顶"
+      }
+    },
+    {
+      "id": "action.details",
+      "decisions": [
+        13,
+        14
+      ],
+      "context": "普通详情与诊断日志属于不同用途，诊断日志不应套用普通详情翻译。",
+      "android": [
+        "label_details",
+        "account_diagnostics_details"
+      ],
+      "ios": {
+        "app": [
+          "Details"
+        ]
+      },
+      "translations": {
+        "en": "Details",
+        "zh-Hans": "详情"
+      }
+    },
+    {
+      "id": "repeat.never",
+      "decisions": [
+        15
+      ],
+      "context": "用途不同：repeat_never 表示永不重复，sync_never 表示从未同步。iOS 当前共用 Never，迁移时应按用途拆分。",
+      "android": [
+        "repeat_never"
+      ],
+      "ios": {
+        "app": [
+          "Never",
+          "Repeat.Never"
+        ]
+      },
+      "translations": {
+        "en": "Never",
+        "zh-Hans": "永不"
+      }
+    },
+    {
+      "id": "reminder.urgent_title",
+      "decisions": [
+        16
+      ],
+      "context": "紧急提醒页面标题。",
+      "android": [
+        "urgent_alarm_screen_label"
+      ],
+      "ios": {
+        "app": [
+          "Urgent Reminder"
+        ]
+      },
+      "translations": {
+        "en": "Urgent Reminder",
+        "zh-Hans": "紧急提醒闹钟"
+      }
+    },
+    {
+      "id": "reminder.complete",
+      "decisions": [
+        17
+      ],
+      "context": "Android 本条是完成提醒操作，iOS 同一个 key 还用于计时结束状态。动作和状态应分别设置文案 ID。",
+      "android": [
+        "urgent_alarm_complete"
+      ],
+      "ios": {
+        "app": [
+          "Reminder.Complete"
+        ]
+      },
+      "translations": {
+        "en": "Complete",
+        "zh-Hans": "完成提醒"
+      }
+    },
+    {
+      "id": "reminder.when_messaging",
+      "decisions": [
+        18
+      ],
+      "context": "发送信息时提醒的措辞差异。平台功能说明应分别保留。",
+      "android": [
+        "label_when_messaging"
+      ],
+      "ios": {
+        "app": [
+          "When Messaging"
+        ]
+      },
+      "translations": {
+        "en": "When Messaging",
+        "zh-Hans": "发送信息时"
+      }
+    },
+    {
+      "id": "contacts.title",
+      "decisions": [
+        19
+      ],
+      "context": "联系人选择页面的名称差异。",
+      "android": [
+        "title_contacts"
+      ],
+      "ios": {
+        "app": [
+          "Contacts"
+        ]
+      },
+      "translations": {
+        "en": "Contacts",
+        "zh-Hans": "通讯录"
+      }
+    },
+    {
+      "id": "language.english",
+      "decisions": [
+        20
+      ],
+      "context": "语言选择器：A 使用语言自称 English，B 使用中文名称“英语”。这是显示策略选择。",
+      "android": [],
+      "ios": {
+        "app": [
+          "English"
+        ]
+      },
+      "translations": {
+        "en": "English",
+        "zh-Hans": "English"
+      }
+    },
+    {
+      "id": "group.suffix",
+      "decisions": [
+        21
+      ],
+      "context": "列表分组的称呼差异。",
+      "android": [
+        "sidebar_home_group_suffix"
+      ],
+      "ios": {
+        "app": [
+          "Group"
+        ]
+      },
+      "translations": {
+        "en": "Group",
+        "zh-Hans": "群组"
+      }
+    },
+    {
+      "id": "about.build",
+      "decisions": [
+        22
+      ],
+      "context": "关于页面构建编号字段的名称差异。",
+      "android": [
+        "about_label_build"
+      ],
+      "ios": {
+        "app": [
+          "Build"
+        ]
+      },
+      "translations": {
+        "en": "Build",
+        "zh-Hans": "构建版本"
+      }
+    },
+    {
+      "id": "diagnostics.stage",
+      "decisions": [
+        23
+      ],
+      "context": "诊断字段。失败阶段和一般阶段的含义需按页面保留。",
+      "android": [
+        "account_diagnostics_stage"
+      ],
+      "ios": {
+        "app": [
+          "Stage"
+        ]
+      },
+      "translations": {
+        "en": "Stage",
+        "zh-Hans": "阶段"
+      }
+    },
+    {
+      "id": "action.share",
+      "decisions": [
+        24
+      ],
+      "context": "共享或分享动作的名称差异。",
+      "android": [
+        "action_share"
+      ],
+      "ios": {
+        "app": [
+          "Share"
+        ]
+      },
+      "translations": {
+        "en": "Share",
+        "zh-Hans": "共享"
+      }
+    },
+    {
+      "id": "reminder.singular",
+      "decisions": [
+        25
+      ],
+      "context": "单条提醒事项名称和入口说明的措辞差异。",
+      "android": [
+        "entry_type_reminder"
+      ],
+      "ios": {
+        "app": [
+          "Reminder"
+        ]
+      },
+      "translations": {
+        "en": "Reminder",
+        "zh-Hans": "提醒事项"
+      }
+    },
+    {
+      "id": "sync.never",
+      "decisions": [],
+      "context": "尚未同步过的时间状态。与永不重复分开，保持原文。",
+      "android": [
+        "sync_never"
+      ],
+      "ios": {
+        "app": [
+          "Sync.Never"
+        ]
+      },
+      "translations": {
+        "en": "Never",
+        "zh-Hans": "从未"
+      }
+    },
+    {
+      "id": "template.include",
+      "decisions": [],
+      "context": "共享模板包含的字段。与列表筛选和包含的列表标题分开，保持原文。",
+      "android": [
+        "share_template_include_section"
+      ],
+      "ios": {
+        "app": [
+          "Template.Include"
+        ]
+      },
+      "translations": {
+        "en": "Include",
+        "zh-Hans": "包含"
+      }
+    }
+  ]
+}

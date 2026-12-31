@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from localization/strings.json. -->
+<resources>
+    <string name="desktop_reminders_empty">لا توجد تذكيرات</string>
+    <string name="desktop_widgets_miui_shortcut_blocked">إذن اختصارات الشاشة الرئيسية معطل في Xiaomi. فعّله من الإعدادات.</string>
+    <string name="desktop_widgets_open_perm_settings">تفعيل الإذن</string>
+    <string name="desktop_widgets_pin_unsupported">لا يمكن الإضافة مباشرة. اضغط مطولًا على الشاشة الرئيسية وابحث في أدوات Android.</string>
+    <string name="desktop_widgets_pinned_hint">تم إرسال الطلب. أكده على الشاشة الرئيسية.</string>
+    <string name="desktop_widgets_title">أدوات الشاشة الرئيسية</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from localization/strings.json. -->
+<resources>
+    <string name="desktop_reminders_empty">Keine Erinnerungen</string>
+    <string name="desktop_widgets_miui_shortcut_blocked">Die Startbildschirm-Verknüpfung ist auf Xiaomi deaktiviert. In den Einstellungen erlauben.</string>
+    <string name="desktop_widgets_open_perm_settings">Berechtigung aktivieren</string>
+    <string name="desktop_widgets_pin_unsupported">Direktes Hinzufügen nicht möglich. Startbildschirm gedrückt halten und Android-Widgets öffnen.</string>
+    <string name="desktop_widgets_pinned_hint">Anfrage gesendet. Auf dem Startbildschirm bestätigen.</string>
+    <string name="desktop_widgets_title">Startbildschirm-Widgets</string>
+</resources>

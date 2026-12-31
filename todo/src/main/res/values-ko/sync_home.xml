@@ -1,0 +1,7 @@
+<resources>
+    <string name="sync_devices_detail">Wi-Fi 또는 계정으로 동기화합니다.</string>
+    <string name="sync_lan_detail">같은 Wi-Fi의 기기끼리 직접 동기화합니다.</string>
+    <string name="sync_cloud_detail">로그인하여 Android와 Apple 기기를 동기화합니다.</string>
+    <string name="sync_web_detail">Wi-Fi 또는 Bluetooth로 브라우저와 동기화합니다.</string>
+    <string name="sync_backup_detail">백업 파일을 내보내거나 복원합니다.</string>
+</resources>

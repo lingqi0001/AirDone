@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sync conflicts (ported from iOS) -->
+    <string name="sync_conflicts_this">هذا الـ%1$s</string>
+    <string name="sync_conflicts_auto">عولج تلقائيًا</string>
+    <string name="sync_conflicts_auto_footer">إذا عدّل الجهازان العنصر نفسه، يتم الاحتفاظ بإحدى النسختين تلقائيًا. يمكنك اختيار النسخة الأخرى.</string>
+    <string name="sync_conflicts_cant_apply">تعذّر التطبيق</string>
+    <string name="sync_conflicts_auto_empty">لم يُعالَج شيء تلقائيًا خلال آخر 30 يومًا.</string>
+    <string name="sync_conflicts_auto_records">تُحفظ السجلات لمدة 30 يومًا. يُزامَن العنصر الذي بدّلته مع أجهزتك الأخرى في المرة التالية.</string>
+    <string name="sync_conflicts_kept_here">احتُفظ بنسخة هذا الجهاز</string>
+    <string name="sync_conflicts_kept_on">احتُفظ بنسخة %1$s</string>
+    <string name="sync_conflicts_switched_here">تم التبديل إلى نسخة هذا الجهاز</string>
+    <string name="sync_conflicts_switched_on">تم التبديل إلى نسخة %1$s</string>
+    <string name="sync_conflicts_hint_deleted">حذفه أحد الجهازين وعدّله الآخر، لذا احتُفظ بالنسخة المعدّلة.</string>
+    <string name="sync_conflicts_hint">اضغط على النسخة الأخرى للتبديل إليها.</string>
+    <string name="sync_conflicts_show_records">عرض سجل المزامنة</string>
+    <string name="sync_c_title">العنوان</string>
+    <string name="sync_c_name">الاسم</string>
+    <string name="sync_c_notes">ملاحظات</string>
+    <string name="sync_c_due">تاريخ الاستحقاق</string>
+    <string name="sync_c_completed">المكتملة</string>
+    <string name="sync_c_not_completed">غير مكتمل</string>
+    <string name="sync_c_priority">الأولوية</string>
+    <string name="sync_c_flag">تمييز</string>
+    <string name="sync_c_tags">الوسوم</string>
+    <string name="sync_c_subtasks">المهام الفرعية</string>
+    <string name="sync_c_links">الروابط</string>
+    <string name="sync_c_repeat">تكرار</string>
+    <string name="sync_c_alert">تنبيه</string>
+    <string name="sync_c_location">الموقع</string>
+    <string name="sync_c_section">قسم</string>
+    <string name="sync_c_images">الصور</string>
+    <string name="sync_c_pinned">المثبتة</string>
+    <string name="sync_c_appearance">المظهر</string>
+    <string name="sync_c_deleted_or_edited">حُذف أو عُدّل</string>
+    <string name="sync_c_other">تفاصيل أخرى</string>
+    <string name="sync_c_deleted">محذوف</string>
+    <string name="sync_c_edited">معدّل</string>
+    <string name="sync_c_changed">تم التغيير</string>
+    <string name="sync_c_items">العناصر: %1$d</string>
+    <string name="sync_c_none">بلا</string>
+    <string name="sync_c_on">تشغيل</string>
+    <string name="sync_c_off">إيقاف</string>
+    <string name="sync_c_reminders">التذكيرات</string>
+    <string name="sync_c_lists">القوائم</string>
+    <string name="sync_c_untitled">بدون اسم</string>
+    <string name="sync_c_ok">موافق</string>
+    <string name="sync_c_noun_phone">الهاتف</string>
+    <string name="sync_c_noun_tablet">الجهاز اللوحي</string>
+</resources>

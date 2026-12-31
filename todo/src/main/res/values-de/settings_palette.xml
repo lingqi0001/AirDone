@@ -1,0 +1,40 @@
+<resources>
+    <string name="settings_ui_sync_devices">Geräteübergreifend synchronisieren</string>
+    <string name="settings_ui_on_open">Beim Öffnen von Reminders</string>
+    <string name="settings_ui_display">Anzeige</string>
+    <string-array name="palette_families">
+        <item>Klassisch</item>
+        <item>Milch</item>
+        <item>Nezumi</item>
+        <item>Song-Glasur</item>
+        <item>Herbsterde</item>
+        <item>Neonbonbon</item>
+        <item>Risograph</item>
+        <item>Mineralfarben</item>
+        <item>Mid-Century</item>
+        <item>Cloisonné</item>
+        <item>Tropisch</item>
+        <item>Textmarker</item>
+        <item>Sonnenuntergang</item>
+    </string-array>
+    <string name="lan_timeout_peer">%1$s antwortet nicht. Öffne Reminders auf dem Gerät und versuche es erneut.</string>
+    <string name="backup_none_yet">Noch keine Sicherung</string>
+    <string name="lan_paired_count">Gekoppelt: %1$d</string>
+    <string name="lan_no_pairs">Keine gekoppelten Geräte</string>
+    <string name="cloud_logged_out">Nicht angemeldet</string>
+    <string name="cloud_auto_on">Angemeldet · Automatische Synchronisierung an</string>
+    <string name="cloud_auto_off">Angemeldet · Synchronisierung aus</string>
+    <string name="reminder_alarm_permissions">Benachrichtigungen und Wecker</string>
+    <string name="palette_sea_glass">Meerglas</string>
+    <string name="palette_indigo_cloth">Indigotuch</string>
+    <string name="palette_greenhouse">Gewächshaus</string>
+    <string-array name="additional_palette_families">
+        <item>Altrosa</item>
+        <item>Karamellcreme</item>
+        <item>Nebelblau</item>
+        <item>Taro-Bonbon</item>
+        <item>Kirschbutter</item>
+        <item>Silbernebel</item>
+        <item>Abendrosa</item>
+    </string-array>
+</resources>

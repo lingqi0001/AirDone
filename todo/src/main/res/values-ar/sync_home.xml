@@ -1,0 +1,7 @@
+<resources>
+    <string name="sync_devices_detail">المزامنة عبر Wi-Fi أو حسابك.</string>
+    <string name="sync_lan_detail">تتزامن الأجهزة على شبكة Wi-Fi نفسها مباشرةً.</string>
+    <string name="sync_cloud_detail">سجّل الدخول لمزامنة أجهزة Android وApple.</string>
+    <string name="sync_web_detail">زامن المتصفح عبر Wi-Fi أو البلوتوث.</string>
+    <string name="sync_backup_detail">صدّر نسخة احتياطية أو استعدها.</string>
+</resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sync conflicts (ported from iOS) -->
+    <string name="sync_conflicts_this">Este %1$s</string>
+    <string name="sync_conflicts_auto">Resuelto automáticamente</string>
+    <string name="sync_conflicts_auto_footer">Si ambos dispositivos editan el mismo elemento, se conserva automáticamente una versión. Puedes cambiar a la otra.</string>
+    <string name="sync_conflicts_cant_apply">No se pudo aplicar</string>
+    <string name="sync_conflicts_auto_empty">No se resolvió nada automáticamente en los últimos 30 días.</string>
+    <string name="sync_conflicts_auto_records">Los registros se guardan 30 días. Un elemento cambiado se sincroniza con tus otros dispositivos la próxima vez.</string>
+    <string name="sync_conflicts_kept_here">Se conservó la versión de este dispositivo</string>
+    <string name="sync_conflicts_kept_on">Se conservó la versión de %1$s</string>
+    <string name="sync_conflicts_switched_here">Se cambió a la versión de este dispositivo</string>
+    <string name="sync_conflicts_switched_on">Se cambió a la versión de %1$s</string>
+    <string name="sync_conflicts_hint_deleted">Un dispositivo lo eliminó y el otro lo editó, así que se conservó la versión editada.</string>
+    <string name="sync_conflicts_hint">Toca la otra versión para cambiar a ella.</string>
+    <string name="sync_conflicts_show_records">Mostrar historial de sincronización</string>
+    <string name="sync_c_title">Título</string>
+    <string name="sync_c_name">Nombre</string>
+    <string name="sync_c_notes">Notas</string>
+    <string name="sync_c_due">Fecha límite</string>
+    <string name="sync_c_completed">Completados</string>
+    <string name="sync_c_not_completed">Sin completar</string>
+    <string name="sync_c_priority">Prioridad</string>
+    <string name="sync_c_flag">Marcar</string>
+    <string name="sync_c_tags">Etiquetas</string>
+    <string name="sync_c_subtasks">Subtareas</string>
+    <string name="sync_c_links">Enlaces</string>
+    <string name="sync_c_repeat">Repetir</string>
+    <string name="sync_c_alert">Alerta</string>
+    <string name="sync_c_location">Ubicación</string>
+    <string name="sync_c_section">Sección</string>
+    <string name="sync_c_images">Imágenes</string>
+    <string name="sync_c_pinned">Fijados</string>
+    <string name="sync_c_appearance">Apariencia</string>
+    <string name="sync_c_deleted_or_edited">Eliminado o editado</string>
+    <string name="sync_c_other">Otros detalles</string>
+    <string name="sync_c_deleted">Eliminado</string>
+    <string name="sync_c_edited">Editado</string>
+    <string name="sync_c_changed">Cambiado</string>
+    <string name="sync_c_items">Elementos: %1$d</string>
+    <string name="sync_c_none">Ninguno</string>
+    <string name="sync_c_on">Activado</string>
+    <string name="sync_c_off">Desactivado</string>
+    <string name="sync_c_reminders">Recordatorios</string>
+    <string name="sync_c_lists">Listas</string>
+    <string name="sync_c_untitled">Sin nombre</string>
+    <string name="sync_c_ok">Aceptar</string>
+    <string name="sync_c_noun_phone">teléfono</string>
+    <string name="sync_c_noun_tablet">tableta</string>
+</resources>

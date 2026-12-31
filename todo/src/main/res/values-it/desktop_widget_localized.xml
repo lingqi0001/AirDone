@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from localization/strings.json. -->
+<resources>
+    <string name="desktop_reminders_empty">Nessun promemoria</string>
+    <string name="desktop_widgets_miui_shortcut_blocked">Il permesso per i collegamenti è disattivato su Xiaomi. Attivalo nelle impostazioni.</string>
+    <string name="desktop_widgets_open_perm_settings">Abilita autorizzazione</string>
+    <string name="desktop_widgets_pin_unsupported">Non è possibile aggiungere direttamente. Tieni premuta la schermata Home e cerca nei widget Android.</string>
+    <string name="desktop_widgets_pinned_hint">Richiesta inviata. Conferma nella schermata Home.</string>
+    <string name="desktop_widgets_title">Widget schermata Home</string>
+</resources>

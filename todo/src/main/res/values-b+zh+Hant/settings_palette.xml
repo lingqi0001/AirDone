@@ -1,0 +1,40 @@
+<resources>
+    <string name="settings_ui_sync_devices">跨裝置同步</string>
+    <string name="settings_ui_on_open">打開Reminders時</string>
+    <string name="settings_ui_display">顯示</string>
+    <string-array name="palette_families">
+        <item>經典</item>
+        <item>牛奶</item>
+        <item>鼠色</item>
+        <item>宋瓷</item>
+        <item>秋土</item>
+        <item>霓虹糖果</item>
+        <item>孔版印刷</item>
+        <item>重彩</item>
+        <item>中世紀</item>
+        <item>景泰藍</item>
+        <item>熱帶</item>
+        <item>螢光筆</item>
+        <item>日落</item>
+    </string-array>
+    <string name="lan_timeout_peer">%1$s 沒有回應。請在該裝置上打開Reminders後重試。</string>
+    <string name="backup_none_yet">尚未備份</string>
+    <string name="lan_paired_count">已配對 %1$d 台</string>
+    <string name="lan_no_pairs">尚未配對裝置</string>
+    <string name="cloud_logged_out">未登入</string>
+    <string name="cloud_auto_on">已登入 · 自動同步已開啟</string>
+    <string name="cloud_auto_off">已登入 · 同步已關閉</string>
+    <string name="reminder_alarm_permissions">通知與鬧鐘權限</string>
+    <string name="palette_sea_glass">海霧淺藍</string>
+    <string name="palette_indigo_cloth">靛染棉布</string>
+    <string name="palette_greenhouse">溫室草綠</string>
+    <string-array name="additional_palette_families">
+        <item>粉霧薔薇</item>
+        <item>焦糖奶油</item>
+        <item>霧藍緞帶</item>
+        <item>香芋軟糖</item>
+        <item>櫻桃奶油</item>
+        <item>銀灰薄霧</item>
+        <item>暮色薔薇</item>
+    </string-array>
+</resources>

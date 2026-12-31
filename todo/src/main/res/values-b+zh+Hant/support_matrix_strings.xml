@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_matrix_title">功能與同步支援</string>
+    <string name="support_matrix_tab_android">Android 功能</string>
+    <string name="support_matrix_tab_icloud">iCloud 同步</string>
+    <string name="support_matrix_load_error">無法載入支援清單。</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ported verbatim from ITD/TodoReminders/*.lproj/Localizable.strings -->
+    <string name="dp_templates">テンプレート</string>
+    <string name="dp_settings_and_appearance">設定と外観</string>
+    <string name="dp_reminders">リマインダー</string>
+    <string name="dp_display">表示</string>
+    <string name="dp_settings">設定</string>
+    <string name="dp_appearance">外観</string>
+    <string name="dp_layout">レイアウト</string>
+    <string name="dp_navigation">ナビゲーション</string>
+    <string name="dp_cloud_sync">クラウド同期</string>
+    <string name="dp_download_other_versions">ほかのバージョンをダウンロード</string>
+    <string name="dp_download_available_for">%1$s、%2$s、Apple Watch、Web で使えます。</string>
+    <string name="dp_download_pick_up">どのデバイスでも続きから</string>
+    <string name="dp_download_once_synced">同期すると、どのデバイスでも同じリストを使えます。</string>
+    <string name="dp_download_apple_devices">Apple デバイス</string>
+    <string name="dp_download_other_devices">その他のデバイス</string>
+    <string name="dp_download_get">入手</string>
+    <string name="dp_download_installed">インストール済み</string>
+    <string name="dp_download_address">アドレス</string>
+    <string name="dp_download_view">表示</string>
+    <string name="dp_download_or_later">%1$s 以降</string>
+    <string name="dp_download_mac_req">M1 以降のチップ、macOS 14 以降</string>
+    <string name="dp_download_web_version">Web 版</string>
+    <string name="dp_download_web_detail">インストール不要。ブラウザで開けます。</string>
+    <string name="dp_download_more_devices">さらに多くのデバイス</string>
+    <string name="dp_download_more_detail">スマートフォン、タブレット、パソコン</string>
+    <string name="dp_download_after_installing">インストール後</string>
+    <string name="dp_download_icloud_footer">Apple デバイス同士は iCloud で同期できます。</string>
+    <string name="dp_download_use_computer">パソコンで使う</string>
+    <string name="dp_download_install_on">%1$s にインストール</string>
+    <string name="dp_download_scan_store">%1$s のカメラで読み取ると、App Store が開きます。</string>
+    <string name="dp_download_mac_step1">Mac で App Store を開きます。</string>
+    <string name="dp_download_mac_step2">「Chrono」を検索します。</string>
+    <string name="dp_download_mac_step3">iPhone と iPad の App を選び、「入手」をクリックします。</string>
+    <string name="dp_download_watch_step1">iPhone で Watch アプリを開きます。</string>
+    <string name="dp_download_watch_step2">「利用可能な App」までスクロールします。</string>
+    <string name="dp_download_watch_step3">Chrono の横にある「インストール」をタップします。</string>
+    <string name="dp_download_web_note">パソコンのブラウザにこのアドレスを入力してください。</string>
+    <string name="dp_download_more_note">もう一方のデバイスで読み取るか、ブラウザにこのアドレスを入力してください。</string>
+    <string name="dp_download_send_link">リンクを共有</string>
+    <string name="dp_download_copied">コピーしました</string>
+    <string name="dp_download_copy_link">リンクをコピー</string>
+    <string name="dp_download_qr_code">QR コード</string>
+    <string name="dp_download_lineup_a11y">Mac、iPad、iPhone、Apple Watch の Chrono</string>
+    <string name="dp_download_sync_devices">デバイス間で同期</string>
+    <string name="dp_download_close">閉じる</string>
+</resources>

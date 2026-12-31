@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_matrix_title">الميزات ودعم المزامنة</string>
+    <string name="support_matrix_tab_android">ميزات Android</string>
+    <string name="support_matrix_tab_icloud">مزامنة iCloud</string>
+    <string name="support_matrix_load_error">تعذر تحميل جدول الدعم.</string>
+</resources>

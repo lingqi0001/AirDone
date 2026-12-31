@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- about_screens -->
+    <string name="copy_about_screens_application">"应用"</string>
+    <string name="copy_about_screens_default_list">"默认列表"</string>
+    <string name="copy_about_screens_legal">"法律信息"</string>
+    <string name="copy_about_screens_support">"支持"</string>
+
+    <!-- reminder links -->
+    <string name="reminder_open_url">打开链接</string>
+
+    <!-- group_detail_content -->
+    <string name="copy_group_detail_content_all_completed">"所有已完成"</string>
+    <string name="copy_group_detail_content_clear_completed_reminders">"清除已完成的提醒事项"</string>
+    <string name="copy_group_detail_content_delete_group">"删除群组"</string>
+    <string name="copy_group_detail_content_delete_reminder">"删除提醒事项"</string>
+    <string name="copy_group_detail_content_group_options">"群组选项"</string>
+    <string name="copy_group_detail_content_no_reminders">"无提醒事项"</string>
+    <string name="copy_group_detail_content_one_completed_reminder_will_be_deleted_from_t">"将从此群组删除 1 项已完成的提醒事项。"</string>
+    <string name="copy_group_detail_content_others">"其他"</string>
+    <string name="copy_group_detail_content_print">"打印"</string>
+    <string name="copy_group_detail_content_select_reminders">"选择提醒事项"</string>
+    <string name="copy_group_detail_content_show_group_info">"显示群组信息"</string>
+
+    <!-- home_adjust -->
+    <string name="copy_home_adjust_discard">"放弃"</string>
+    <string name="copy_home_adjust_discard_changes">放弃更改？</string>
+    <string name="copy_home_adjust_hidden">"已隐藏"</string>
+    <string name="copy_home_adjust_hide">"隐藏"</string>
+    <string name="copy_home_adjust_keep_editing">"继续编辑"</string>
+    <string name="copy_home_adjust_resize">"调整大小"</string>
+    <string name="copy_home_adjust_your_changes_to_the_home_cards_will_be_lost">"对主页卡片的更改将不会保存。"</string>
+
+    <!-- inline_subtask_rows -->
+    <string name="copy_inline_subtask_rows_add_note">"添加备注"</string>
+    <string name="copy_inline_subtask_rows_delete_subtask">"删除子任务？"</string>
+
+    <!-- main_activity -->
+    <string name="copy_main_activity_deselect_all">取消全选</string>
+    <string name="copy_main_activity_hide">"隐藏"</string>
+    <string name="copy_main_activity_pin_to_cards">"置顶为卡片"</string>
+    <string name="copy_main_activity_recently_deleted">"最近删除"</string>
+    <string name="copy_main_activity_redo">"恢复"</string>
+    <string name="copy_main_activity_select_all">"全选"</string>
+    <string name="copy_main_activity_select_reminders">"选择提醒事项"</string>
+    <string name="copy_main_activity_show_sidebar">"显示边栏"</string>
+    <string name="copy_main_activity_undo">"撤销"</string>
+
+    <!-- new_list_sheet -->
+    <string name="copy_new_list_sheet_edit">"编辑"</string>
+
+    <!-- new_reminder_sheet -->
+    <string name="copy_new_reminder_sheet_edit">"编辑"</string>
+
+    <!-- recently_deleted_content -->
+    <string name="copy_recently_deleted_content_delete_all">"全部删除"</string>
+    <string name="copy_recently_deleted_content_delete_all_383d1b53b1">"全部删除？"</string>
+    <string name="copy_recently_deleted_content_move">"移动"</string>
+    <string name="copy_recently_deleted_content_move_to_list">移至清单</string>
+    <string name="copy_recently_deleted_content_no_recently_deleted_reminders">"没有最近删除的提醒事项"</string>
+    <string name="copy_recently_deleted_content_recently_deleted">"最近删除"</string>
+    <string name="copy_recently_deleted_content_recently_deleted_reminder">"最近删除的提醒事项"</string>
+    <string name="copy_recently_deleted_content_recover">"恢复"</string>
+    <string name="copy_recently_deleted_content_recover_all">"全部恢复"</string>
+    <string name="copy_recently_deleted_content_reminders_are_available_here_for_30_days_afte">提醒事项将在此保留 30 天，之后会被永久删除。</string>
+    <string name="copy_recently_deleted_content_select_reminders">"选择提醒事项"</string>
+    <string name="copy_recently_deleted_content_these_items_and_their_time_records_will_be_pe">"这些项目将被彻底删除。"</string>
+    <string name="copy_recently_deleted_content_this_reminder_will_be_deleted_this_action_can">"此提醒事项将被删除。此操作不可撤销。"</string>
+    <string name="copy_recently_deleted_content_to_edit_a_recently_deleted_reminder_you_ll_ne">"若要编辑最近删除的提醒事项，需要先将其恢复。恢复此提醒事项会将其移至默认列表。"</string>
+    <string name="copy_recently_deleted_content_untitled">"无标题"</string>
+
+    <!-- reminder_row_interactions -->
+    <string name="copy_reminder_row_interactions_clear_date">"清除日期"</string>
+    <string name="copy_reminder_row_interactions_copy_title">"拷贝标题"</string>
+    <string name="copy_reminder_row_interactions_cut">"剪切"</string>
+    <string name="copy_reminder_row_interactions_due_date">"截止日期"</string>
+    <string name="copy_reminder_row_interactions_high">"高"</string>
+    <string name="copy_reminder_row_interactions_indent">"缩进"</string>
+    <string name="copy_reminder_row_interactions_indent_reminder">"缩进提醒事项"</string>
+    <string name="copy_reminder_row_interactions_low">"低"</string>
+    <string name="copy_reminder_row_interactions_medium">"中"</string>
+    <string name="copy_reminder_row_interactions_move_to_list">移至清单</string>
+    <string name="copy_reminder_row_interactions_move_to_section">"移动到分区"</string>
+    <string name="copy_reminder_row_interactions_next_week">"下周"</string>
+    <string name="copy_reminder_row_interactions_none">"无"</string>
+    <string name="copy_reminder_row_interactions_others">"其他"</string>
+    <string name="copy_reminder_row_interactions_outdent">"减少缩进"</string>
+    <string name="copy_reminder_row_interactions_outdent_reminder">"减少缩进"</string>
+    <string name="copy_reminder_row_interactions_priority">"优先级"</string>
+    <string name="copy_reminder_row_interactions_tags">"标签"</string>
+    <string name="copy_reminder_row_interactions_today">"今天"</string>
+    <string name="copy_reminder_row_interactions_tomorrow">"明天"</string>
+
+    <!-- reminder_sort_menu -->
+    <string name="copy_reminder_sort_menu_creation_date">"创建日期"</string>
+    <string name="copy_reminder_sort_menu_due_date">"截止日期"</string>
+    <string name="copy_reminder_sort_menu_manual">"手动"</string>
+    <string name="copy_reminder_sort_menu_priority">"优先级"</string>
+    <string name="copy_reminder_sort_menu_reverse_order">"反转顺序"</string>
+    <string name="copy_reminder_sort_menu_title">"标题"</string>
+
+    <!-- reminder_subpages -->
+    <string name="copy_reminder_subpages_title">"标题"</string>
+
+    <!-- selection_toolbar_overlay -->
+    <string name="copy_selection_toolbar_overlay_1_hour_before">"提前 1 小时"</string>
+    <string name="copy_selection_toolbar_overlay_15_minutes_before">"提前 15 分钟"</string>
+    <string name="copy_selection_toolbar_overlay_30_minutes_before">"提前 30 分钟"</string>
+    <string name="copy_selection_toolbar_overlay_5_minutes_before">"提前 5 分钟"</string>
+    <string name="copy_selection_toolbar_overlay_add_tag">"添加标签"</string>
+    <string name="copy_selection_toolbar_overlay_are_you_sure_you_want_to_delete_this_reminder">"确定要删除此提醒事项吗？"</string>
+    <string name="copy_selection_toolbar_overlay_biweekly">"每两周"</string>
+    <string name="copy_selection_toolbar_overlay_custom">"自定义"</string>
+    <string name="copy_selection_toolbar_overlay_daily">"每天"</string>
+    <string name="copy_selection_toolbar_overlay_date">"日期"</string>
+    <string name="copy_selection_toolbar_overlay_date_time">"日期与时间"</string>
+    <string name="copy_selection_toolbar_overlay_delete_reminder">"删除提醒事项"</string>
+    <string name="copy_selection_toolbar_overlay_early_reminder">"提前提醒"</string>
+    <string name="copy_selection_toolbar_overlay_every_3_months">"每 3 个月"</string>
+    <string name="copy_selection_toolbar_overlay_every_6_months">"每 6 个月"</string>
+    <string name="copy_selection_toolbar_overlay_high">"高"</string>
+    <string name="copy_selection_toolbar_overlay_hourly">"每小时"</string>
+    <string name="copy_selection_toolbar_overlay_low">"低"</string>
+    <string name="copy_selection_toolbar_overlay_mark_as_urgent">"标记为紧急"</string>
+    <string name="copy_selection_toolbar_overlay_mark_this_reminder_as_urgent_to_set_an_alarm">"将此提醒标记为紧急以设置闹钟。"</string>
+    <string name="copy_selection_toolbar_overlay_medium">"中"</string>
+    <string name="copy_selection_toolbar_overlay_monthly">"每月"</string>
+    <string name="copy_selection_toolbar_overlay_move_to_list">移至清单</string>
+    <string name="copy_selection_toolbar_overlay_move_to_section">"移动到分区"</string>
+    <string name="copy_selection_toolbar_overlay_new_section">"新建分区"</string>
+    <string name="copy_selection_toolbar_overlay_new_section_with_selection">"用所选项新建分区"</string>
+    <string name="copy_selection_toolbar_overlay_none">"无"</string>
+    <string name="copy_selection_toolbar_overlay_priority">"优先级"</string>
+    <string name="copy_selection_toolbar_overlay_repeat">"重复"</string>
+    <string name="copy_selection_toolbar_overlay_section_title">"分区标题"</string>
+    <string name="copy_selection_toolbar_overlay_time">"时间"</string>
+    <string name="copy_selection_toolbar_overlay_urgent">"紧急"</string>
+    <string name="copy_selection_toolbar_overlay_weekdays">"工作日"</string>
+    <string name="copy_selection_toolbar_overlay_weekends">"周末"</string>
+    <string name="copy_selection_toolbar_overlay_weekly">"每周"</string>
+    <string name="copy_selection_toolbar_overlay_yearly">"每年"</string>
+
+    <!-- smart_list_card -->
+    <string name="copy_smart_list_card_banner">"横条"</string>
+    <string name="copy_smart_list_card_card_size">"卡片尺寸"</string>
+    <string name="copy_smart_list_card_extra_large">"超大"</string>
+    <string name="copy_smart_list_card_hide">"隐藏"</string>
+    <string name="copy_smart_list_card_large">"大"</string>
+    <string name="copy_smart_list_card_medium">"中"</string>
+    <string name="copy_smart_list_card_move_to_my_lists">"移到我的列表"</string>
+    <string name="copy_smart_list_card_small">"小"</string>
+    <string name="copy_smart_list_card_tall">"竖条"</string>
+    <string name="copy_smart_list_card_wide">"宽"</string>
+    <string name="copy_smart_list_card_wide_large">"宽大"</string>
+
+    <!-- smart_list_detail_content -->
+    <string name="copy_smart_list_detail_content_all_completed">"所有已完成"</string>
+    <string name="copy_smart_list_detail_content_all_completed_reminders_will_be_deleted">"所有已完成的提醒事项都将被删除。"</string>
+    <string name="copy_smart_list_detail_content_clear_completed_reminders">"清除已完成的提醒事项"</string>
+    <string name="copy_smart_list_detail_content_creation_date">"创建日期"</string>
+    <string name="copy_smart_list_detail_content_delete_list">"删除列表"</string>
+    <string name="copy_smart_list_detail_content_delete_reminder">"删除提醒事项？"</string>
+    <string name="copy_smart_list_detail_content_delete_reminder_5713bdb51a">"删除提醒事项"</string>
+    <string name="copy_smart_list_detail_content_due_date">"截止日期"</string>
+    <string name="copy_smart_list_detail_content_earliest_first">"最早优先"</string>
+    <string name="copy_smart_list_detail_content_edit_sections">"编辑分区"</string>
+    <string name="copy_smart_list_detail_content_group_by_time">"按时间分组"</string>
+    <string name="copy_smart_list_detail_content_latest_first">"最晚优先"</string>
+    <string name="copy_smart_list_detail_content_list_options">"列表选项"</string>
+    <string name="copy_smart_list_detail_content_manual">"手动"</string>
+    <string name="copy_smart_list_detail_content_move_down">"下移"</string>
+    <string name="copy_smart_list_detail_content_move_up">"上移"</string>
+    <string name="copy_smart_list_detail_content_no_reminders">"无提醒事项"</string>
+    <string name="copy_smart_list_detail_content_one_completed_reminder_will_be_deleted">"将删除 1 项已完成的提醒事项。"</string>
+    <string name="copy_smart_list_detail_content_print">"打印"</string>
+    <string name="copy_smart_list_detail_content_priority">"优先级"</string>
+    <string name="copy_smart_list_detail_content_show_list_info">"显示列表信息"</string>
+    <string name="copy_smart_list_detail_content_sort_by">"排序方式"</string>
+    <string name="copy_smart_list_detail_content_title">"标题"</string>
+    <string name="copy_smart_list_detail_content_tomorrow">"明天"</string>
+
+    <!-- template_library_content -->
+    <string name="copy_template_library_content_add_reminder">"添加提醒事项"</string>
+    <string name="copy_template_library_content_create">"创建"</string>
+    <string name="copy_template_library_content_create_list_from_template">"从模板创建列表"</string>
+    <string name="copy_template_library_content_creation_date">"创建日期"</string>
+    <string name="copy_template_library_content_delete_template">"删除模板"</string>
+    <string name="copy_template_library_content_due_date">"截止日期"</string>
+    <string name="copy_template_library_content_edit_template">"编辑模板"</string>
+    <string name="copy_template_library_content_list_name">"列表名称"</string>
+    <string name="copy_template_library_content_manual">"手动"</string>
+    <string name="copy_template_library_content_move_down">"下移"</string>
+    <string name="copy_template_library_content_move_up">"上移"</string>
+    <string name="copy_template_library_content_name_list">"命名列表"</string>
+    <string name="copy_template_library_content_new_section">"新建分区"</string>
+    <string name="copy_template_library_content_options">"选项"</string>
+    <string name="copy_template_library_content_priority">"优先级"</string>
+    <string name="copy_template_library_content_reverse_order">"反转顺序"</string>
+    <string name="copy_template_library_content_select_a_template_to_create_a_list">"选择一个模板来创建列表。"</string>
+    <string name="copy_template_library_content_select_reminders">"选择提醒事项"</string>
+    <string name="copy_template_library_content_show_template_info">"显示模板信息"</string>
+    <string name="copy_template_library_content_sort_by">"排序方式"</string>
+    <string name="copy_template_library_content_template">"模板"</string>
+    <string name="copy_template_library_content_template_info">"模板信息"</string>
+    <string name="copy_template_library_content_template_options">"模板选项"</string>
+    <string name="copy_template_library_content_title">"标题"</string>
+
+    <!-- user_list_content -->
+    <string name="copy_user_list_content_add_reminder">"添加提醒事项"</string>
+    <string name="copy_user_list_content_all_completed">"所有已完成"</string>
+    <string name="copy_user_list_content_all_completed_reminders_in_this_list">"此列表中所有已完成的提醒事项"</string>
+    <string name="copy_user_list_content_clear_completed_reminders">"清除已完成的提醒事项"</string>
+    <string name="copy_user_list_content_creation_date">"创建日期"</string>
+    <string name="copy_user_list_content_delete_list">"删除列表"</string>
+    <string name="copy_user_list_content_delete_reminder">"删除提醒事项？"</string>
+    <string name="copy_user_list_content_delete_reminder_c666e4e0c4">"删除提醒事项"</string>
+    <string name="copy_user_list_content_delete_reminders">"删除提醒事项"</string>
+    <string name="copy_user_list_content_delete_section">"删除分区"</string>
+    <string name="copy_user_list_content_delete_template">"删除模板"</string>
+    <string name="copy_user_list_content_due_date">"截止日期"</string>
+    <string name="copy_user_list_content_edit_sections">"编辑分区"</string>
+    <string name="copy_user_list_content_edit_template">"编辑模板"</string>
+    <string name="copy_user_list_content_high">"高"</string>
+    <string name="copy_user_list_content_include_completed_reminders">"包含已完成的提醒事项"</string>
+    <string name="copy_user_list_content_list_options">"列表选项"</string>
+    <string name="copy_user_list_content_low">"低"</string>
+    <string name="copy_user_list_content_manage_link">"管理链接"</string>
+    <string name="copy_user_list_content_manage_sections">"管理分区"</string>
+    <string name="copy_user_list_content_manual">"手动"</string>
+    <string name="copy_user_list_content_medium">"中"</string>
+    <string name="copy_user_list_content_move_down">"下移"</string>
+    <string name="copy_user_list_content_move_reminders">"移动提醒事项"</string>
+    <string name="copy_user_list_content_move_up">"上移"</string>
+    <string name="copy_user_list_content_new_list_from_template">从模板创建清单</string>
+    <string name="copy_user_list_content_new_section">"新建分区"</string>
+    <string name="copy_user_list_content_no_reminders">"无提醒事项"</string>
+    <string name="copy_user_list_content_no_sections_reminders_stay_in_others">"暂无分区，提醒事项将保留在“其他”中。"</string>
+    <string name="copy_user_list_content_none">"无"</string>
+    <string name="copy_user_list_content_notes">"备注"</string>
+    <string name="copy_user_list_content_one_completed_reminder_will_be_deleted_from_t">"将从此列表删除 1 项已完成的提醒事项。"</string>
+    <string name="copy_user_list_content_options">"选项"</string>
+    <string name="copy_user_list_content_others">"其他"</string>
+    <string name="copy_user_list_content_print">"打印"</string>
+    <string name="copy_user_list_content_priority">"优先级"</string>
+    <string name="copy_user_list_content_remove_date">"移除日期"</string>
+    <string name="copy_user_list_content_rename_section">"重命名分区"</string>
+    <string name="copy_user_list_content_save_as_template">"存储为模板"</string>
+    <string name="copy_user_list_content_section">"分区"</string>
+    <string name="copy_user_list_content_section_title">"分区标题"</string>
+    <string name="copy_user_list_content_select_reminders">"选择提醒事项"</string>
+    <string name="copy_user_list_content_send_link">"发送链接"</string>
+    <string name="copy_user_list_content_share_template">"共享模板"</string>
+    <string name="copy_user_list_content_show_list_info">"显示列表信息"</string>
+    <string name="copy_user_list_content_sort_by">"排序方式"</string>
+    <string name="copy_user_list_content_stop_sharing">"停止共享"</string>
+    <string name="copy_user_list_content_template">"模板"</string>
+    <string name="copy_user_list_content_templates_use_copies_of_the_list_s_current_re">"模板使用此列表当前提醒事项的副本。你可以在添加或管理列表时查看、编辑或使用模板。"</string>
+    <string name="copy_user_list_content_title">"标题"</string>
+    <string name="copy_user_list_content_to_list">"移动到列表"</string>
+    <string name="copy_user_list_content_to_section">"移动到分区"</string>
+    <string name="copy_user_list_content_update_link">"更新链接"</string>
+
+    <!-- group_detail_content -->
+    <string name="copy_group_detail_content_completed_reminders_will_be_deleted_from_this">"将从此群组删除 %1$s 项已完成的提醒事项。"</string>
+
+    <!-- inline_subtask_rows -->
+    <string name="copy_inline_subtask_rows_are_you_sure_you_want_to_delete">"确定要删除“%1$s”吗？"</string>
+
+    <!-- logged_out_home -->
+    <string name="copy_logged_out_home_1_send_this_device_id_to_the_owner">"1. 把本机 Device ID 发给授权人"</string>
+    <string name="copy_logged_out_home_2_paste_the_license_you_get_back_valid_for_24">"2. 粘贴授权人返回的授权码（24 小时内有效）"</string>
+    <string name="copy_logged_out_home_activate">"激活"</string>
+    <string name="copy_logged_out_home_activate_chrono">"激活 Reminders"</string>
+    <string name="copy_logged_out_home_copied">"已复制"</string>
+    <string name="copy_logged_out_home_copy">拷贝</string>
+    <string name="copy_logged_out_home_enter">"进入"</string>
+    <string name="copy_logged_out_home_invalid_license">"授权码无效"</string>
+    <string name="copy_logged_out_home_license_has_expired">"授权已到期"</string>
+    <string name="copy_logged_out_home_phone_clock_looks_wrong_fix_it_and_retry">"手机时间不正确，请校准后重试"</string>
+    <string name="copy_logged_out_home_redeem_window_24_h_has_closed_request_a_new_o">"授权码已过 24 小时兑换期，请重新申请"</string>
+    <string name="copy_logged_out_home_this_license_is_for_another_device">"这个授权码不属于本设备"</string>
+    <string name="copy_logged_out_home_too_many_tries_wait_s">"尝试次数过多，请 %1$s 秒后再试"</string>
+
+    <!-- main_activity -->
+    <string name="copy_main_activity_selected">"已选择 %1$s 项"</string>
+
+    <!-- recently_deleted_content -->
+    <string name="copy_recently_deleted_content_these_reminders_will_be_deleted_this_action_c">"这 %1$s 项提醒事项将被删除。此操作不可撤销。"</string>
+
+    <!-- reminder_inline_menus -->
+    <string name="copy_reminder_inline_menus_12_00_pm_noon">"12:00 PM · 中午"</string>
+    <string name="copy_reminder_inline_menus_3_00_pm_afternoon">"3:00 PM · 下午"</string>
+    <string name="copy_reminder_inline_menus_6_00_pm_evening">"6:00 PM · 晚上"</string>
+    <string name="copy_reminder_inline_menus_9_00_am_morning">"9:00 AM · 上午"</string>
+    <string name="copy_reminder_inline_menus_9_00_pm_night">"9:00 PM · 夜间"</string>
+    <string name="copy_reminder_inline_menus_arriving_home">"到家时"</string>
+    <string name="copy_reminder_inline_menus_choose_photo">选取照片</string>
+    <string name="copy_reminder_inline_menus_clear_tags">"清除标签"</string>
+    <string name="copy_reminder_inline_menus_current_location">"当前位置"</string>
+    <string name="copy_reminder_inline_menus_custom">"自定义"</string>
+    <string name="copy_reminder_inline_menus_daily">"每天"</string>
+    <string name="copy_reminder_inline_menus_edit_tags">编辑标签...</string>
+    <string name="copy_reminder_inline_menus_edit_tags_2e18ad1d9e">"编辑标签"</string>
+    <string name="copy_reminder_inline_menus_getting_in_car">"上车时"</string>
+    <string name="copy_reminder_inline_menus_getting_out_of_car">"下车时"</string>
+    <string name="copy_reminder_inline_menus_mark_as_urgent">"标记为紧急"</string>
+    <string name="copy_reminder_inline_menus_monthly">"每月"</string>
+    <string name="copy_reminder_inline_menus_next_week">"下周"</string>
+    <string name="copy_reminder_inline_menus_none">"无"</string>
+    <string name="copy_reminder_inline_menus_take_photo">"拍照"</string>
+    <string name="copy_reminder_inline_menus_this_weekend">"本周末"</string>
+    <string name="copy_reminder_inline_menus_today">"今天"</string>
+    <string name="copy_reminder_inline_menus_tomorrow">"明天"</string>
+    <string name="copy_reminder_inline_menus_weekdays">"工作日"</string>
+    <string name="copy_reminder_inline_menus_weekends">"周末"</string>
+    <string name="copy_reminder_inline_menus_weekly">"每周"</string>
+    <string name="copy_reminder_inline_menus_yearly">"每年"</string>
+
+    <!-- selection_toolbar_overlay -->
+    <string name="copy_selection_toolbar_overlay_are_you_sure_you_want_to_delete_these_reminde">"确定要删除这 %1$s 项提醒事项吗？"</string>
+    <string name="copy_selection_toolbar_overlay_delete_reminders">"删除 %1$s 项提醒事项"</string>
+    <string name="copy_selection_toolbar_overlay_min_before">"提前 %1$s 分钟"</string>
+
+    <!-- smart_list_detail_content -->
+    <string name="copy_smart_list_detail_content_are_you_sure_you_want_to_delete">"确定要删除“%1$s”吗？"</string>
+    <string name="copy_smart_list_detail_content_completed">"完成于 %1$s"</string>
+    <string name="copy_smart_list_detail_content_completed_reminders_will_be_deleted">"将删除 %1$s 项已完成的提醒事项。"</string>
+    <string name="copy_smart_list_detail_content_date_time">"日期与\n时间"</string>
+    <string name="copy_smart_list_detail_content_this_weekend">"本周末"</string>
+
+    <!-- template_library_content -->
+    <string name="copy_template_library_content_delete_the_template">"删除模板“%1$s”？"</string>
+    <string name="copy_template_library_content_selected">"已选择 %1$s 项"</string>
+
+    <!-- user_list_content -->
+    <string name="copy_user_list_content_are_you_sure_you_want_to_delete">"确定要删除“%1$s”吗？"</string>
+    <string name="copy_user_list_content_completed_reminders_will_be_deleted_from_this">"将从此列表删除 %1$s 项已完成的提醒事项。"</string>
+    <string name="copy_user_list_content_ignore">"忽略"</string>
+    <string name="copy_user_list_content_move">"移动"</string>
+    <string name="copy_user_list_content_others_0c019c0e88">"其他"</string>
+    <string name="copy_user_list_content_selected">"已选择 %1$s 项"</string>
+
+    <!-- group_detail_content -->
+    <string name="copy_group_detail_content_hide">"隐藏"</string>
+    <string name="copy_group_detail_content_hide_completed">"隐藏已完成"</string>
+    <string name="copy_group_detail_content_show">"显示"</string>
+    <string name="copy_group_detail_content_show_completed">"显示已完成"</string>
+
+    <!-- new_reminder_draft -->
+    <string name="copy_new_reminder_draft_1_day_before">"提前 1 天"</string>
+    <string name="copy_new_reminder_draft_1_hour_before">"提前 1 小时"</string>
+    <string name="copy_new_reminder_draft_1_month_before">"提前 1 个月"</string>
+    <string name="copy_new_reminder_draft_1_week_before">"提前 1 周"</string>
+    <string name="copy_new_reminder_draft_15_minutes_before">"提前 15 分钟"</string>
+    <string name="copy_new_reminder_draft_2_days_before">"提前 2 天"</string>
+    <string name="copy_new_reminder_draft_2_hours_before">"提前 2 小时"</string>
+    <string name="copy_new_reminder_draft_30_minutes_before">"提前 30 分钟"</string>
+    <string name="copy_new_reminder_draft_5_minutes_before">"提前 5 分钟"</string>
+    <string name="copy_new_reminder_draft_arriving">"到达时"</string>
+    <string name="copy_new_reminder_draft_biweekly">"每两周"</string>
+    <string name="copy_new_reminder_draft_current_location">"当前位置"</string>
+    <string name="copy_new_reminder_draft_custom">"自定义"</string>
+    <string name="copy_new_reminder_draft_custom_location">"自定义位置"</string>
+    <string name="copy_new_reminder_draft_daily">"每天"</string>
+    <string name="copy_new_reminder_draft_every_3_months">"每 3 个月"</string>
+    <string name="copy_new_reminder_draft_every_6_months">"每 6 个月"</string>
+    <string name="copy_new_reminder_draft_getting_in_the_car">"上车时"</string>
+    <string name="copy_new_reminder_draft_getting_out_of_the_car">"下车时"</string>
+    <string name="copy_new_reminder_draft_hourly">"每小时"</string>
+    <string name="copy_new_reminder_draft_leaving">"离开时"</string>
+    <string name="copy_new_reminder_draft_min_before">"提前 %1$s 分钟"</string>
+    <string name="copy_new_reminder_draft_monthly">"每月"</string>
+    <string name="copy_new_reminder_draft_none">"无"</string>
+    <string name="copy_new_reminder_draft_on_time">"准时"</string>
+    <string name="copy_new_reminder_draft_today">"今天"</string>
+    <string name="copy_new_reminder_draft_tomorrow">"明天"</string>
+    <string name="copy_new_reminder_draft_weekdays">"工作日"</string>
+    <string name="copy_new_reminder_draft_weekends">"周末"</string>
+    <string name="copy_new_reminder_draft_weekly">"每周"</string>
+    <string name="copy_new_reminder_draft_yearly">"每年"</string>
+    <string name="copy_new_reminder_draft_yesterday">"昨天"</string>
+
+    <!-- reminder_details_content -->
+    <string name="copy_reminder_details_content_arriving_home">"到家时"</string>
+    <string name="copy_reminder_details_content_leaving_home">"离家时"</string>
+    <string name="copy_reminder_details_content_messaging">"信息："</string>
+
+    <!-- reminder_row_interactions -->
+    <string name="copy_reminder_row_interactions_mark_as_completed">"标记为已完成"</string>
+    <string name="copy_reminder_row_interactions_mark_as_incomplete">"标记为未完成"</string>
+    <string name="copy_reminder_row_interactions_mark_as_urgent">"标记为紧急"</string>
+    <string name="copy_reminder_row_interactions_remove_urgent">"取消紧急"</string>
+    <string name="copy_reminder_row_interactions_star">"旗标"</string>
+    <string name="copy_reminder_row_interactions_unstar">"取消旗标"</string>
+
+    <!-- selection_toolbar_overlay -->
+    <string name="copy_selection_toolbar_overlay_mark_as_completed">"标记为已完成"</string>
+    <string name="copy_selection_toolbar_overlay_mark_as_incomplete">"标记为未完成"</string>
+    <string name="copy_selection_toolbar_overlay_star">"加旗标"</string>
+    <string name="copy_selection_toolbar_overlay_unstar">"取消旗标"</string>
+
+    <!-- smart_list_detail_content -->
+    <string name="copy_smart_list_detail_content_done_selecting">"完成选择"</string>
+    <string name="copy_smart_list_detail_content_hide">"隐藏"</string>
+    <string name="copy_smart_list_detail_content_hide_completed">"隐藏已完成"</string>
+    <string name="copy_smart_list_detail_content_select_reminders">"选择提醒事项"</string>
+    <string name="copy_smart_list_detail_content_show">"显示"</string>
+    <string name="copy_smart_list_detail_content_show_completed">"显示已完成"</string>
+
+    <!-- todo_print_helper -->
+    <string name="copy_todo_print_helper_0_reminders">"0 项"</string>
+    <string name="copy_todo_print_helper_active_completed">"%1$s 项待办 · %2$s 项已完成"</string>
+    <string name="copy_todo_print_helper_arriving_home">"到家时"</string>
+    <string name="copy_todo_print_helper_completed">"%1$s 项已完成"</string>
+    <string name="copy_todo_print_helper_failed_to_open_print_preview">"打印启动失败 (%1$s)"</string>
+    <string name="copy_todo_print_helper_leaving_home">"离家时"</string>
+    <string name="copy_todo_print_helper_messaging">"信息："</string>
+    <string name="copy_todo_print_helper_no_reminders">"无提醒事项"</string>
+    <string name="copy_todo_print_helper_print_service_is_unavailable">"当前设备不支持打印服务"</string>
+    <string name="copy_todo_print_helper_unable_to_start_printing">"无法启动打印"</string>
+
+    <!-- user_list_content -->
+    <string name="copy_user_list_content_collapse">"折叠"</string>
+    <string name="copy_user_list_content_expand">"展开"</string>
+    <string name="copy_user_list_content_hide">"隐藏"</string>
+    <string name="copy_user_list_content_hide_completed">"隐藏已完成"</string>
+    <string name="copy_user_list_content_show">"显示"</string>
+    <string name="copy_user_list_content_show_completed">"显示已完成"</string>
+    <string name="copy_user_list_content_view_as_columns">"以列显示"</string>
+    <string name="copy_user_list_content_view_as_list">"以列表显示"</string>
+    <string name="copy_user_list_delete_count">"将从此列表删除 %1$d 项提醒事项。"</string>
+    <plurals name="reminder_day_unit">
+        <item quantity="other">天</item>
+    </plurals>
+    <plurals name="copy_reminder_delete_with_subtasks">
+        <item quantity="other">将删除“%1$s”及其 %2$d 项子任务。</item>
+    </plurals>
+    <plurals name="copy_template_include_completed">
+        <item quantity="other">包含后，%1$d 个已完成的提醒事项将标记为未完成并添加到此模板。</item>
+    </plurals>
+
+    <!-- Display names -->
+    <string name="copy_app_skin_liquid">"液态玻璃"</string>
+    <string name="copy_app_skin_frosted">"磨砂玻璃"</string>
+    <string name="copy_app_skin_pixel">"像素"</string>
+
+    <!-- user_list_content -->
+    <string name="copy_user_list_content_move_to">"将“%1$s”移至 %2$s？"</string>
+    <string name="copy_completed_count_summary">"%1$d 已完成"</string>
+    <string name="copy_completed_count_summary_with_separator">"%1$d 已完成 •"</string>
+
+    <!-- new_reminder_draft -->
+    <string name="copy_new_reminder_draft_my_home">"我的家"</string>
+
+    <!-- Recurrence, interval and print quantities -->
+    <string name="copy_repeat_ordinal_first">第一个</string>
+    <string name="copy_repeat_ordinal_second">第二个</string>
+    <string name="copy_repeat_ordinal_third">第三个</string>
+    <string name="copy_repeat_ordinal_fourth">第四个</string>
+    <string name="copy_repeat_ordinal_fifth">第五个</string>
+    <string name="copy_repeat_ordinal_last">"最后一个"</string>
+    <string name="copy_repeat_option_sunday">"星期日"</string>
+    <string name="copy_repeat_option_monday">"星期一"</string>
+    <string name="copy_repeat_option_tuesday">"星期二"</string>
+    <string name="copy_repeat_option_wednesday">"星期三"</string>
+    <string name="copy_repeat_option_thursday">"星期四"</string>
+    <string name="copy_repeat_option_friday">"星期五"</string>
+    <string name="copy_repeat_option_saturday">"星期六"</string>
+    <string name="copy_repeat_option_day">"天"</string>
+    <string name="copy_repeat_option_weekday">"工作日"</string>
+    <string name="copy_repeat_option_weekend">"周末"</string>
+    <string name="copy_print_page_footer">"第 %1$d 页，共 %2$d 页"</string>
+    <plurals name="copy_repeat_unit_hour">
+        <item quantity="other">小时</item>
+    </plurals>
+    <plurals name="copy_repeat_unit_week">
+        <item quantity="other">周</item>
+    </plurals>
+    <plurals name="copy_repeat_unit_month">
+        <item quantity="other">个月</item>
+    </plurals>
+    <plurals name="copy_repeat_unit_year">
+        <item quantity="other">年</item>
+    </plurals>
+    <plurals name="copy_print_reminder_count">
+        <item quantity="other">%1$d 项</item>
+    </plurals>
+</resources>

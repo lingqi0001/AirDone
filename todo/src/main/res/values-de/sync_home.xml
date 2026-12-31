@@ -1,0 +1,7 @@
+<resources>
+    <string name="sync_devices_detail">Über WLAN oder ein Konto synchronisieren.</string>
+    <string name="sync_lan_detail">Geräte im selben WLAN synchronisieren sich direkt.</string>
+    <string name="sync_cloud_detail">Zum Synchronisieren von Android- und Apple-Geräten anmelden.</string>
+    <string name="sync_web_detail">Über WLAN oder Bluetooth mit dem Browser synchronisieren.</string>
+    <string name="sync_backup_detail">Sicherung exportieren oder wiederherstellen.</string>
+</resources>

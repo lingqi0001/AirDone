@@ -1,0 +1,7 @@
+<resources>
+    <string name="sync_devices_detail">Sincroniza por Wi-Fi o con una cuenta.</string>
+    <string name="sync_lan_detail">Los dispositivos de la misma red Wi-Fi se sincronizan directamente.</string>
+    <string name="sync_cloud_detail">Inicia sesión para sincronizar dispositivos Android y Apple.</string>
+    <string name="sync_web_detail">Sincroniza con el navegador por Wi-Fi o Bluetooth.</string>
+    <string name="sync_backup_detail">Exporta o restaura una copia de seguridad.</string>
+</resources>

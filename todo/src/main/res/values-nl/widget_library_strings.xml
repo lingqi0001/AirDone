@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In-app widget library (DesktopWidgetsScreen). -->
+<resources>
+    <string name="wl_search">Zoek widgets</string>
+    <string name="wl_see_all">Toon alles</string>
+    <string name="wl_cat_reminders">Herinneringen</string>
+    <string name="wl_no_results">Geen resultaten</string>
+</resources>

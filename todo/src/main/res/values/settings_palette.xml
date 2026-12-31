@@ -1,0 +1,41 @@
+<resources>
+    <string name="settings_ui_sync_devices">Sync Across Devices</string>
+    <string name="settings_ui_on_open">When Reminders Opens</string>
+    <string name="settings_ui_display">Display</string>
+    <string-array name="palette_families">
+        <item>Classic</item>
+        <item>Milk</item>
+        <item>Nezumi</item>
+        <item>Song Glaze</item>
+        <item>Autumn Earth</item>
+        <item>Neon Candy</item>
+        <item>Risograph</item>
+        <item>Heavy Pigment</item>
+        <item>Mid-Century</item>
+        <item>Cloisonné</item>
+        <item>Tropical</item>
+        <item>Highlighter</item>
+        <item>Sunset</item>
+        <item>Dusty Rose</item>
+    </string-array>
+    <string name="lan_timeout_peer">%1$s didn\'t respond. Open Reminders on it and try again.</string>
+    <string name="backup_none_yet">No backup yet</string>
+    <string name="lan_paired_count">Paired: %1$d</string>
+    <string name="lan_no_pairs">No paired devices</string>
+    <string name="cloud_logged_out">Not signed in</string>
+    <string name="cloud_auto_on">Signed in · Auto-sync on</string>
+    <string name="cloud_auto_off">Signed in · Sync off</string>
+    <string name="reminder_alarm_permissions">Notifications and alarms</string>
+    <string name="palette_sea_glass">Sea Glass</string>
+    <string name="palette_indigo_cloth">Indigo Cloth</string>
+    <string name="palette_greenhouse">Greenhouse</string>
+    <string-array name="additional_palette_families">
+        <item>Dusty Rose</item>
+        <item>Caramel Cream</item>
+        <item>Misty Blue</item>
+        <item>Taro Candy</item>
+        <item>Cherry Butter</item>
+        <item>Silver Mist</item>
+        <item>Dusk Rose</item>
+    </string-array>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from localization/strings.json. -->
+<resources>
+    <string name="desktop_reminders_empty">리마인더 없음</string>
+    <string name="desktop_widgets_miui_shortcut_blocked">Xiaomi에서 홈 화면 바로가기 권한이 꺼져 있습니다. 설정에서 허용하세요.</string>
+    <string name="desktop_widgets_open_perm_settings">권한 허용</string>
+    <string name="desktop_widgets_pin_unsupported">직접 추가할 수 없습니다. 홈 화면을 길게 눌러 Android 위젯에서 찾으세요.</string>
+    <string name="desktop_widgets_pinned_hint">추가 요청을 보냈습니다. 홈 화면에서 확인하세요.</string>
+    <string name="desktop_widgets_title">홈 화면 위젯</string>
+</resources>

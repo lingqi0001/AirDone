@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sync conflicts (ported from iOS) -->
+    <string name="sync_conflicts_this">この%1$s</string>
+    <string name="sync_conflicts_auto">自動で処理済み</string>
+    <string name="sync_conflicts_auto_footer">両方のデバイスで同じ項目を編集した場合、一方のバージョンが自動的に保存されます。もう一方に切り替えることもできます。</string>
+    <string name="sync_conflicts_cant_apply">適用できません</string>
+    <string name="sync_conflicts_auto_empty">過去30日間に自動で処理されたものはありません。</string>
+    <string name="sync_conflicts_auto_records">記録は30日間保存されます。切り替えた項目は次回の同期でほかのデバイスに反映されます。</string>
+    <string name="sync_conflicts_kept_here">このデバイスのバージョンを残しました</string>
+    <string name="sync_conflicts_kept_on">%1$sのバージョンを残しました</string>
+    <string name="sync_conflicts_switched_here">このデバイスのバージョンに切り替えました</string>
+    <string name="sync_conflicts_switched_on">%1$sのバージョンに切り替えました</string>
+    <string name="sync_conflicts_hint_deleted">一方のデバイスで削除され、もう一方で編集されたため、編集後のバージョンを残しました。</string>
+    <string name="sync_conflicts_hint">もう一方のバージョンをタップすると切り替えられます。</string>
+    <string name="sync_conflicts_show_records">同期の記録を表示</string>
+    <string name="sync_c_title">タイトル</string>
+    <string name="sync_c_name">名前</string>
+    <string name="sync_c_notes">メモ</string>
+    <string name="sync_c_due">期限</string>
+    <string name="sync_c_completed">完了済み</string>
+    <string name="sync_c_not_completed">未完了</string>
+    <string name="sync_c_priority">優先順位</string>
+    <string name="sync_c_flag">フラグ</string>
+    <string name="sync_c_tags">タグ</string>
+    <string name="sync_c_subtasks">サブタスク</string>
+    <string name="sync_c_links">リンク</string>
+    <string name="sync_c_repeat">繰り返し</string>
+    <string name="sync_c_alert">通知</string>
+    <string name="sync_c_location">場所</string>
+    <string name="sync_c_section">セクション</string>
+    <string name="sync_c_images">画像</string>
+    <string name="sync_c_pinned">ピン留め済み</string>
+    <string name="sync_c_appearance">外観</string>
+    <string name="sync_c_deleted_or_edited">削除と編集</string>
+    <string name="sync_c_other">その他の情報</string>
+    <string name="sync_c_deleted">削除済み</string>
+    <string name="sync_c_edited">編集済み</string>
+    <string name="sync_c_changed">変更あり</string>
+    <string name="sync_c_items">%1$d 件</string>
+    <string name="sync_c_none">なし</string>
+    <string name="sync_c_on">オン</string>
+    <string name="sync_c_off">オフ</string>
+    <string name="sync_c_reminders">リマインダー</string>
+    <string name="sync_c_lists">リスト</string>
+    <string name="sync_c_untitled">名称未設定</string>
+    <string name="sync_c_ok">OK</string>
+    <string name="sync_c_noun_phone">スマートフォン</string>
+    <string name="sync_c_noun_tablet">タブレット</string>
+</resources>

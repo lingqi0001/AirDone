@@ -1,0 +1,20 @@
+<resources>
+    <string name="wear_sync_connected">متصل</string>
+    <string name="wear_sync_awaiting_confirmation">آخر مزامنة: في انتظار التأكيد</string>
+    <string name="wear_sync_checking">جارٍ التحقق من الاتصال…</string>
+    <string name="wear_sync_connectivity">اتصال الساعة</string>
+    <string name="wear_sync_footer_missing_app">ثبّت Reminders على ساعة Wear OS</string>
+    <string name="wear_sync_footer_unpaired">أقرن ساعة Wear OS في التطبيق المرافق للساعة</string>
+    <string name="wear_sync_just_now">الآن</string>
+    <string name="wear_sync_last_sync">آخر مزامنة: %1$s</string>
+    <string name="wear_sync_missing_app">Reminders غير مثبت</string>
+    <string name="wear_sync_not_paired">غير مقترن</string>
+    <string name="wear_sync_section_footer">تتم مزامنة التغييرات تلقائيًا عبر طبقة بيانات Wear OS عندما يكون تطبيق Reminders مثبتًا على ساعتك المقترنة.</string>
+    <string name="wear_sync_subtitle_connected">ساعة Wear OS متاحة للاتصال المباشر</string>
+    <string name="wear_sync_subtitle_paired">تم إقران ساعة Wear OS</string>
+    <string name="wear_sync_subtitle_unpaired">لم يتم اكتشاف ساعة Wear OS مقترنة</string>
+    <string name="wear_sync_title">المزامنة مع الساعة</string>
+    <string name="wear_sync_unavailable">اتصال الساعة غير متاح</string>
+    <string name="wear_sync_unreachable">تعذّر الوصول مؤقتًا</string>
+    <string name="sync_watch_detail">عرض التذكيرات وإضافتها وإكمالها على Wear OS.</string>
+</resources>

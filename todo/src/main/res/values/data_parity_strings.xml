@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ported verbatim from ITD/TodoReminders/*.lproj/Localizable.strings -->
+    <string name="dp_templates">Templates</string>
+    <string name="dp_settings_and_appearance">Settings &amp; Appearance</string>
+    <string name="dp_reminders">Reminders</string>
+    <string name="dp_display">Display</string>
+    <string name="dp_settings">Settings</string>
+    <string name="dp_appearance">Appearance</string>
+    <string name="dp_layout">Layout</string>
+    <string name="dp_navigation">Navigation</string>
+    <string name="dp_cloud_sync">Cloud Sync</string>
+    <string name="dp_download_other_versions">Download Other Versions</string>
+    <string name="dp_download_available_for">Available for %1$s, %2$s, Apple Watch and the web.</string>
+    <string name="dp_download_pick_up">Pick Up on Any Device</string>
+    <string name="dp_download_once_synced">Once synced, every device has the same lists.</string>
+    <string name="dp_download_apple_devices">Apple Devices</string>
+    <string name="dp_download_other_devices">Other Devices</string>
+    <string name="dp_download_get">Get</string>
+    <string name="dp_download_installed">Installed</string>
+    <string name="dp_download_address">Address</string>
+    <string name="dp_download_view">View</string>
+    <string name="dp_download_or_later">%1$s or later</string>
+    <string name="dp_download_mac_req">M1 chip or later, macOS 14 or later</string>
+    <string name="dp_download_web_version">Web Version</string>
+    <string name="dp_download_web_detail">No install needed. Opens in a browser.</string>
+    <string name="dp_download_more_devices">More Devices</string>
+    <string name="dp_download_more_detail">Phones, tablets and computers</string>
+    <string name="dp_download_after_installing">After Installing</string>
+    <string name="dp_download_icloud_footer">Apple devices can sync with iCloud.</string>
+    <string name="dp_download_use_computer">Use on a Computer</string>
+    <string name="dp_download_install_on">Install on %1$s</string>
+    <string name="dp_download_scan_store">Scan with the camera on your %1$s to open the App Store.</string>
+    <string name="dp_download_mac_step1">Open the App Store on your Mac.</string>
+    <string name="dp_download_mac_step2">Search for “Chrono”.</string>
+    <string name="dp_download_mac_step3">Choose iPhone &amp; iPad Apps, then click Get.</string>
+    <string name="dp_download_watch_step1">Open the Watch app on your iPhone.</string>
+    <string name="dp_download_watch_step2">Scroll to Available Apps.</string>
+    <string name="dp_download_watch_step3">Tap Install next to Chrono.</string>
+    <string name="dp_download_web_note">Enter this address in the browser on your computer.</string>
+    <string name="dp_download_more_note">Scan with the other device, or enter this address in its browser.</string>
+    <string name="dp_download_send_link">Share Link</string>
+    <string name="dp_download_copied">Copied</string>
+    <string name="dp_download_copy_link">Copy Link</string>
+    <string name="dp_download_qr_code">QR Code</string>
+    <string name="dp_download_lineup_a11y">Chrono on Mac, iPad, iPhone and Apple Watch</string>
+    <string name="dp_download_sync_devices">Sync Across Devices</string>
+    <string name="dp_download_close">Close</string>
+</resources>

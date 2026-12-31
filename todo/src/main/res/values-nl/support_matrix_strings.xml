@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_matrix_title">Functies &amp; synchronisatie</string>
+    <string name="support_matrix_tab_android">Android</string>
+    <string name="support_matrix_tab_icloud">iCloud</string>
+    <string name="support_matrix_load_error">Kan de ondersteuningstabel niet laden.</string>
+</resources>

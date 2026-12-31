@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_content_title">Synchronisatie-inhoud</string>
+    <string name="sync_content_all">Alles</string>
+    <string name="sync_content_count">%1$d items</string>
+    <string name="sync_content_group_data">Gegevens</string>
+    <string name="sync_content_group_device">Dit apparaat</string>
+    <string name="sync_content_group_media">Media</string>
+    <string name="sync_content_reminders">Herinneringen &amp; lijsten</string>
+    <string name="sync_content_reminders_sub">Inclusief tags, sjablonen en recent verwijderd</string>
+    <string name="sync_content_settings">Instellingen &amp; weergave</string>
+    <string name="sync_content_settings_sub">Thema, weergaveopties en voorkeuren</string>
+    <string name="sync_content_media">Foto’s &amp; bijlagen</string>
+    <string name="sync_content_media_lan_sub">Afbeeldingsbestanden; de eerste synchronisatie kan langer duren</string>
+    <string name="sync_content_lan_footer">Alleen onderdelen die op beide apparaten aan staan worden gesynchroniseerd. Uitschakelen bewaart bestaande gegevens op elk apparaat. Deze keuzes gelden alleen voor dit apparaat.</string>
+    <string name="lan_auto_footer_short">Na bewerking worden wijzigingen gesynchroniseerd met de gekozen apparaten op hetzelfde wifi-netwerk. Afwezige apparaten ontvangen ze zodra ze terug zijn.</string>
+</resources>

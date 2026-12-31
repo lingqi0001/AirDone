@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from localization/shared.json. Edit the catalog, then run the generator. -->
+<resources>
+    <string name="edit_lists_drag_handle">"重新排序"</string>
+    <string name="smart_list_scheduled">"计划"</string>
+    <string name="filter_flag_flagged">"旗标"</string>
+    <string name="smart_list_flagged">"旗标"</string>
+    <string name="default_list_reminders">"提醒事项"</string>
+    <string name="notification_channel_reminders">"提醒事项"</string>
+    <string name="no_templates">"无模板"</string>
+    <string name="filter_time_evening">"晚上"</string>
+    <string name="filter_lists_include">"包括"</string>
+    <string name="group_include">"包含的列表"</string>
+    <string name="filter_date_from">"从"</string>
+    <string name="filter_date_to">"至"</string>
+    <string name="filter_relative_unit_day">"日"</string>
+    <string name="action_unpin">"取消置顶"</string>
+    <string name="label_details">"详情"</string>
+    <string name="account_diagnostics_details">"详情"</string>
+    <string name="repeat_never">"永不"</string>
+    <string name="urgent_alarm_screen_label">"紧急提醒闹钟"</string>
+    <string name="urgent_alarm_complete">"完成提醒"</string>
+    <string name="label_when_messaging">"发送信息时"</string>
+    <string name="title_contacts">"通讯录"</string>
+    <string name="sidebar_home_group_suffix">"群组"</string>
+    <string name="about_label_build">"构建版本"</string>
+    <string name="account_diagnostics_stage">"阶段"</string>
+    <string name="action_share">"共享"</string>
+    <string name="entry_type_reminder">"提醒事项"</string>
+    <string name="sync_never">"从未"</string>
+    <string name="share_template_include_section">"包含"</string>
+</resources>

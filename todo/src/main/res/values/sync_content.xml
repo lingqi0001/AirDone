@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_content_title">Sync Content</string>
+    <string name="sync_content_all">All</string>
+    <string name="sync_content_count">%1$d items</string>
+    <string name="sync_content_group_data">Data</string>
+    <string name="sync_content_group_device">This Device</string>
+    <string name="sync_content_group_media">Media</string>
+    <string name="sync_content_reminders">Reminders &amp; Lists</string>
+    <string name="sync_content_reminders_sub">Includes tags, templates and recently deleted</string>
+    <string name="sync_content_settings">Settings &amp; Appearance</string>
+    <string name="sync_content_settings_sub">Theme, display options and preferences</string>
+    <string name="sync_content_media">Photos &amp; Attachments</string>
+    <string name="sync_content_media_lan_sub">Image files; the first sync may take longer</string>
+    <string name="sync_content_lan_footer">Only items turned on on both devices sync. Turning one off keeps existing data on each device. These choices apply only to this device.</string>
+    <string name="lan_auto_footer_short">After you edit, changes sync to the chosen devices on the same Wi-Fi. Devices that are away get them when they come back.</string>
+</resources>

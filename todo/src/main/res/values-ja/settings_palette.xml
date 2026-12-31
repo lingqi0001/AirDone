@@ -1,0 +1,40 @@
+<resources>
+    <string name="settings_ui_sync_devices">デバイス間で同期</string>
+    <string name="settings_ui_on_open">Reminders を開いたとき</string>
+    <string name="settings_ui_display">表示</string>
+    <string-array name="palette_families">
+        <item>クラシック</item>
+        <item>ミルク</item>
+        <item>鼠色</item>
+        <item>宋磁</item>
+        <item>秋の土</item>
+        <item>ネオンキャンディ</item>
+        <item>リソグラフ</item>
+        <item>岩絵具</item>
+        <item>ミッドセンチュリー</item>
+        <item>七宝</item>
+        <item>トロピカル</item>
+        <item>蛍光ペン</item>
+        <item>夕焼け</item>
+    </string-array>
+    <string name="lan_timeout_peer">%1$s から応答がありません。そのデバイスで Reminders を開いてから、もう一度お試しください。</string>
+    <string name="backup_none_yet">まだバックアップがありません</string>
+    <string name="lan_paired_count">ペアリング済み：%1$d 台</string>
+    <string name="lan_no_pairs">ペアリング済みのデバイスはありません</string>
+    <string name="cloud_logged_out">未サインイン</string>
+    <string name="cloud_auto_on">サインイン済み · 自動同期オン</string>
+    <string name="cloud_auto_off">サインイン済み · 同期オフ</string>
+    <string name="reminder_alarm_permissions">通知とアラームの権限</string>
+    <string name="palette_sea_glass">シーグラス</string>
+    <string name="palette_indigo_cloth">藍染め</string>
+    <string name="palette_greenhouse">温室グリーン</string>
+    <string-array name="additional_palette_families">
+        <item>ダスティローズ</item>
+        <item>キャラメルクリーム</item>
+        <item>ミスティブルー</item>
+        <item>タロキャンディ</item>
+        <item>チェリーバター</item>
+        <item>シルバーミスト</item>
+        <item>ダスクローズ</item>
+    </string-array>
+</resources>

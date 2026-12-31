@@ -1,0 +1,7 @@
+<resources>
+    <string name="sync_devices_detail">透過 Wi-Fi 或帳號同步。</string>
+    <string name="sync_lan_detail">同一 Wi-Fi 下的裝置直接同步，無需雲端。</string>
+    <string name="sync_cloud_detail">登入帳號，在 Android 和 Apple 裝置間同步。</string>
+    <string name="sync_web_detail">透過 Wi-Fi 或藍牙與瀏覽器同步。</string>
+    <string name="sync_backup_detail">匯出備份檔案或從備份回復。</string>
+</resources>

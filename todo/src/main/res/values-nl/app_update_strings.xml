@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_check_title">Controleren op updates</string>
+    <string name="app_update_auto_check">Automatisch controleren</string>
+    <string name="app_update_status_checking">Controleren…</string>
+    <string name="app_update_status_up_to_date">Actueel</string>
+    <string name="app_update_status_available">v%1$s beschikbaar</string>
+    <string name="app_update_status_downloading">Downloaden %1$d%%</string>
+    <string name="app_update_status_ready">Klaar om te installeren</string>
+    <string name="app_update_status_failed">Controle mislukt</string>
+    <string name="app_update_dialog_title">Update beschikbaar</string>
+    <string name="app_update_dialog_version">Versie %1$s (%2$d) · %3$s</string>
+    <string name="app_update_dialog_default_notes">Er is een nieuwere previewversie beschikbaar op GitHub Releases.</string>
+    <string name="app_update_notes_title">Wat is er nieuw</string>
+    <string name="app_update_dialog_downloading">Update downloaden… %1$s / %2$s (%3$d%%)</string>
+    <string name="app_update_dialog_verifying">Pakket verifiëren…</string>
+    <string name="app_update_dialog_permission">Sta het installeren van onbekende apps toe voor Chrono Reminders en keer terug om de installatie te voltooien.</string>
+    <string name="app_update_dialog_ready">Download geverifieerd. Tik op Installeren om zonder gegevensverlies bij te werken.</string>
+    <string name="app_update_action_update">Nu bijwerken</string>
+    <string name="app_update_action_install">Installeren</string>
+    <string name="app_update_action_open_settings">Instellingen openen</string>
+    <string name="app_update_action_retry">Opnieuw proberen</string>
+    <string name="app_update_action_browser">Downloadpagina openen</string>
+    <string name="app_update_action_skip">Deze versie overslaan</string>
+    <string name="app_update_action_later">Later</string>
+    <string name="app_update_action_cancel">Annuleren</string>
+    <string name="app_update_error_network">Kan GitHub Releases niet bereiken. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="app_update_error_checksum">De integriteitscontrole van het gedownloade bestand is mislukt.</string>
+    <string name="app_update_error_signature">De handtekening van de gedownloade APK komt niet overeen met de geïnstalleerde app.</string>
+    <string name="app_update_error_package">De gedownloade APK komt niet overeen met deze app of versie.</string>
+    <string name="app_update_error_url">Niet-vertrouwd downloadadres geblokkeerd.</string>
+    <string name="app_update_error_size">De gedownloade APK overschrijdt de maximale grootte.</string>
+    <string name="app_update_toast_up_to_date">Je gebruikt al de nieuwste versie (%1$s).</string>
+</resources>

@@ -1,0 +1,150 @@
+package com.todo.app
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+import java.util.Locale
+
+class AppUpdaterTest {
+    private val validSha = "a".repeat(64)
+
+    @Test
+    fun allowedUpdateUrlsRequireHttpsAndTrustedGitHubHosts() {
+        assertTrue(AppUpdater.isAllowedUpdateUrl("https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.6/app.apk"))
+        assertTrue(AppUpdater.isAllowedUpdateUrl("https://release-assets.githubusercontent.com/github-production-release-asset/123/456"))
+        assertTrue(AppUpdater.isAllowedUpdateUrl("https://objects.githubusercontent.com/github-production-release-asset/123/456"))
+        assertTrue(AppUpdater.isAllowedUpdateUrl("https://raw.githubusercontent.com/lingqi0001/Reminders-on-Android/main/update.json"))
+
+        assertFalse(AppUpdater.isAllowedUpdateUrl("http://github.com/lingqi0001/repo/releases/download/v1/app.apk"))
+        assertFalse(AppUpdater.isAllowedUpdateUrl("https://evil.example.com/app.apk"))
+        assertFalse(AppUpdater.isAllowedUpdateUrl("https://github.com.evil.example/app.apk"))
+        assertFalse(AppUpdater.isAllowedUpdateUrl("https://user:pass@github.com/a/b"))
+        assertFalse(AppUpdater.isAllowedUpdateUrl("file:///sdcard/app.apk"))
+    }
+
+    @Test
+    fun parseUpdateManifestValidatesFieldsAndRejectsBadInputs() {
+        val raw = """
+            {
+              "versionCode": 10005,
+              "versionName": "1.0.7",
+              "tag": "v1.0.7",
+              "apkUrl": "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.7/chrono-reminders-1.0.7-10005.apk",
+              "sha256": "${validSha.uppercase()}",
+              "sizeBytes": 38900000,
+              "notes": "Bug fixes"
+            }
+        """.trimIndent()
+        val parsed = AppUpdater.parseUpdateManifest(raw)
+        assertNotNull(parsed)
+        assertEquals(10005, parsed!!.versionCode)
+        assertEquals("1.0.7", parsed.versionName)
+        assertEquals(validSha, parsed.sha256)
+        assertEquals(38900000L, parsed.sizeBytes)
+        assertEquals("Bug fixes", parsed.notes)
+
+        assertNull(AppUpdater.parseUpdateManifest(raw.replace(validSha.uppercase(), "not-a-hash")))
+        assertNull(AppUpdater.parseUpdateManifest(raw.replace("https://github.com", "https://evil.example")))
+    }
+
+    @Test
+    fun parseGitHubReleaseFallbackExtractsApkDigestAndVersionCode() {
+        val apiRaw = """
+            {
+              "tag_name": "v1.0.8",
+              "body": "Performance improvements",
+              "published_at": "2026-12-30T22:00:00Z",
+              "assets": [
+                {
+                  "name": "README.txt",
+                  "browser_download_url": "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.8/README.txt",
+                  "size": 100
+                },
+                {
+                  "name": "chrono-reminders-1.0.8-10006.apk",
+                  "browser_download_url": "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.8/chrono-reminders-1.0.8-10006.apk",
+                  "size": 39123456,
+                  "digest": "sha256:$validSha"
+                }
+              ]
+            }
+        """.trimIndent()
+        val info = AppUpdater.parseGitHubReleaseFallback(apiRaw)
+        assertNotNull(info)
+        assertEquals(10006, info!!.versionCode)
+        assertEquals("1.0.8", info.versionName)
+        assertEquals(validSha, info.sha256)
+        assertEquals(39123456L, info.sizeBytes)
+    }
+
+    @Test
+    fun versionComparisonCooldownAndChecksumBehaveAsExpected() {
+        val info = AppUpdateInfo(
+            versionCode = 10005,
+            versionName = "1.0.7",
+            tag = "v1.0.7",
+            apkUrl = "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.7/a.apk",
+            sha256 = validSha,
+            sizeBytes = 1000L,
+            notes = "",
+        )
+        assertTrue(AppUpdater.isNewerUpdate(info, currentVersionCode = 10004, ignoredVersionCode = 0, respectIgnored = true))
+        assertFalse(AppUpdater.isNewerUpdate(info, currentVersionCode = 10005, ignoredVersionCode = 0, respectIgnored = true))
+        assertFalse(AppUpdater.isNewerUpdate(info, currentVersionCode = 10004, ignoredVersionCode = 10005, respectIgnored = true))
+        assertTrue(AppUpdater.isNewerUpdate(info, currentVersionCode = 10004, ignoredVersionCode = 10005, respectIgnored = false))
+
+        assertFalse(AppUpdater.shouldAutoCheck(autoEnabled = false, lastCheckMs = 0L, nowMs = 1_000_000L))
+        assertTrue(AppUpdater.shouldAutoCheck(autoEnabled = true, lastCheckMs = 0L, nowMs = 1_000_000L))
+        assertFalse(AppUpdater.shouldAutoCheck(autoEnabled = true, lastCheckMs = 1_000L, nowMs = 1_000L + AppUpdater.AUTO_CHECK_COOLDOWN_MS - 1))
+        assertTrue(AppUpdater.shouldAutoCheck(autoEnabled = true, lastCheckMs = 1_000L, nowMs = 1_000L + AppUpdater.AUTO_CHECK_COOLDOWN_MS))
+
+        val tmp = File.createTempFile("app_updater_test", ".bin")
+        try {
+            tmp.writeBytes("hello".toByteArray())
+            assertEquals("2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824", AppUpdater.sha256Hex(tmp))
+        } finally {
+            tmp.delete()
+        }
+    }
+
+    @Test
+    fun localizedReleaseNotesMatchExactScriptAndFallback() {
+        val raw = """
+            {
+              "versionCode": 10005,
+              "versionName": "1.0.7",
+              "tag": "v1.0.7",
+              "apkUrl": "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v1.0.7/chrono-reminders-1.0.7-10005.apk",
+              "sha256": "$validSha",
+              "sizeBytes": 38900000,
+              "notes": "Fallback notes",
+              "notesByLocale": {
+                "en": "English release notes",
+                "zh-Hans": "简体中文更新内容",
+                "zh-Hant": "繁體中文更新內容",
+                "ja": "日本語のリリースノート"
+              }
+            }
+        """.trimIndent()
+        val info = AppUpdater.parseUpdateManifest(raw)!!
+        assertEquals("English release notes", info.notesForLocale(Locale.US))
+        assertEquals("简体中文更新内容", info.notesForLocale(Locale.SIMPLIFIED_CHINESE))
+        assertEquals("繁體中文更新內容", info.notesForLocale(Locale.TRADITIONAL_CHINESE))
+        assertEquals("日本語のリリースノート", info.notesForLocale(Locale.JAPANESE))
+        assertEquals("English release notes", info.notesForLocale(Locale.FRENCH))
+
+        val body = """
+            <!-- lang:en -->
+            EN text
+            <!-- lang:zh-Hans -->
+            ZH text
+        """.trimIndent()
+        val parsedBody = AppUpdater.parseReleaseBodyLocales(body)
+        assertEquals("EN text", parsedBody["en"])
+        assertEquals("ZH text", parsedBody["zh-Hans"])
+    }
+}

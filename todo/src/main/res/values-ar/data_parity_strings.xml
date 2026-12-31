@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ported verbatim from ITD/TodoReminders/*.lproj/Localizable.strings -->
+    <string name="dp_templates">القوالب</string>
+    <string name="dp_settings_and_appearance">الإعدادات والمظهر</string>
+    <string name="dp_reminders">التذكيرات</string>
+    <string name="dp_display">العرض</string>
+    <string name="dp_settings">الإعدادات</string>
+    <string name="dp_appearance">المظهر</string>
+    <string name="dp_layout">التخطيط</string>
+    <string name="dp_navigation">شريط التنقل</string>
+    <string name="dp_cloud_sync">المزامنة السحابية</string>
+    <string name="dp_download_other_versions">تنزيل الإصدارات الأخرى</string>
+    <string name="dp_download_available_for">متوفر على %1$s و%2$s و Apple Watch والويب.</string>
+    <string name="dp_download_pick_up">تابع على أي جهاز</string>
+    <string name="dp_download_once_synced">بعد المزامنة، تظهر القوائم نفسها على كل جهاز.</string>
+    <string name="dp_download_apple_devices">أجهزة Apple</string>
+    <string name="dp_download_other_devices">أجهزة أخرى</string>
+    <string name="dp_download_get">تنزيل</string>
+    <string name="dp_download_installed">مثبّت</string>
+    <string name="dp_download_address">العنوان</string>
+    <string name="dp_download_view">عرض</string>
+    <string name="dp_download_or_later">%1$s أو أحدث</string>
+    <string name="dp_download_mac_req">شريحة M1 أو أحدث، macOS 14 أو أحدث</string>
+    <string name="dp_download_web_version">إصدار الويب</string>
+    <string name="dp_download_web_detail">بلا تثبيت، يُفتح في المتصفح.</string>
+    <string name="dp_download_more_devices">المزيد من الأجهزة</string>
+    <string name="dp_download_more_detail">الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر</string>
+    <string name="dp_download_after_installing">بعد التثبيت</string>
+    <string name="dp_download_icloud_footer">يمكن مزامنة أجهزة Apple عبر iCloud.</string>
+    <string name="dp_download_use_computer">الاستخدام على الكمبيوتر</string>
+    <string name="dp_download_install_on">التثبيت على %1$s</string>
+    <string name="dp_download_scan_store">امسح الرمز بكاميرا %1$s لفتح App Store.</string>
+    <string name="dp_download_mac_step1">افتح App Store على جهاز Mac.</string>
+    <string name="dp_download_mac_step2">ابحث عن \"Chrono\".</string>
+    <string name="dp_download_mac_step3">اختر تطبيقات iPhone و iPad، ثم انقر على \"تنزيل\".</string>
+    <string name="dp_download_watch_step1">افتح تطبيق Watch على iPhone.</string>
+    <string name="dp_download_watch_step2">مرّر إلى التطبيقات المتوفرة.</string>
+    <string name="dp_download_watch_step3">اضغط على \"تثبيت\" بجانب Chrono.</string>
+    <string name="dp_download_web_note">أدخل هذا العنوان في متصفح الكمبيوتر.</string>
+    <string name="dp_download_more_note">امسح الرمز بالجهاز الآخر، أو أدخل هذا العنوان في متصفحه.</string>
+    <string name="dp_download_send_link">مشاركة الرابط</string>
+    <string name="dp_download_copied">تم النسخ</string>
+    <string name="dp_download_copy_link">نسخ الرابط</string>
+    <string name="dp_download_qr_code">رمز QR</string>
+    <string name="dp_download_lineup_a11y">Chrono على Mac و iPad و iPhone و Apple Watch</string>
+    <string name="dp_download_sync_devices">المزامنة بين الأجهزة</string>
+    <string name="dp_download_close">إغلاق</string>
+</resources>

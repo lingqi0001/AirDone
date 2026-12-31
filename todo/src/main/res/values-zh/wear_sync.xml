@@ -1,0 +1,20 @@
+<resources>
+    <string name="wear_sync_connected">"已连接"</string>
+    <string name="wear_sync_awaiting_confirmation">上次同步：等待手表确认</string>
+    <string name="wear_sync_checking">正在检查连接…</string>
+    <string name="wear_sync_connectivity">手表连接</string>
+    <string name="wear_sync_footer_missing_app">请在手表上安装 Reminders</string>
+    <string name="wear_sync_footer_unpaired">请通过手表配对应用完成配对</string>
+    <string name="wear_sync_just_now">刚刚</string>
+    <string name="wear_sync_last_sync">上次同步：%1$s</string>
+    <string name="wear_sync_missing_app">未安装 Reminders</string>
+    <string name="wear_sync_not_paired">未配对</string>
+    <string name="wear_sync_section_footer">手表已配对且安装 Reminders 后，更改会通过 Wear OS 数据层自动同步。</string>
+    <string name="wear_sync_subtitle_connected">Wear OS 手表可即时通信</string>
+    <string name="wear_sync_subtitle_paired">Wear OS 手表已配对</string>
+    <string name="wear_sync_subtitle_unpaired">未检测到已配对的 Wear OS 手表</string>
+    <string name="wear_sync_title">与手表同步</string>
+    <string name="wear_sync_unavailable">手表连接不可用</string>
+    <string name="wear_sync_unreachable">暂不可连接</string>
+    <string name="sync_watch_detail">在 Wear OS 手表上查看、新建和完成提醒事项。</string>
+</resources>

@@ -1,0 +1,40 @@
+<resources>
+    <string name="settings_ui_sync_devices">Synchroniser entre appareils</string>
+    <string name="settings_ui_on_open">À l’ouverture de Reminders</string>
+    <string name="settings_ui_display">Affichage</string>
+    <string-array name="palette_families">
+        <item>Classique</item>
+        <item>Lait</item>
+        <item>Nezumi</item>
+        <item>Glaçure Song</item>
+        <item>Terre d’automne</item>
+        <item>Bonbon néon</item>
+        <item>Risographie</item>
+        <item>Pigments</item>
+        <item>Mid-Century</item>
+        <item>Cloisonné</item>
+        <item>Tropical</item>
+        <item>Surligneur</item>
+        <item>Coucher de soleil</item>
+    </string-array>
+    <string name="lan_timeout_peer">%1$s ne répond pas. Ouvrez Reminders sur cet appareil et réessayez.</string>
+    <string name="backup_none_yet">Aucune sauvegarde pour l’instant</string>
+    <string name="lan_paired_count">Jumelés : %1$d</string>
+    <string name="lan_no_pairs">Aucun appareil jumelé</string>
+    <string name="cloud_logged_out">Non connecté</string>
+    <string name="cloud_auto_on">Connecté · Synchro auto activée</string>
+    <string name="cloud_auto_off">Connecté · Synchro désactivée</string>
+    <string name="reminder_alarm_permissions">Notifications et alarmes</string>
+    <string name="palette_sea_glass">Verre de mer</string>
+    <string name="palette_indigo_cloth">Toile indigo</string>
+    <string name="palette_greenhouse">Serre</string>
+    <string-array name="additional_palette_families">
+        <item>Rose poudré</item>
+        <item>Crème caramel</item>
+        <item>Bleu brume</item>
+        <item>Bonbon taro</item>
+        <item>Beurre cerise</item>
+        <item>Brume argentée</item>
+        <item>Rose crépuscule</item>
+    </string-array>
+</resources>

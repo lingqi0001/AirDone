@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_grocery_category_baby_care">"婴儿护理"</string>
+    <string name="copy_grocery_category_bakery">烘焙</string>
+    <string name="copy_grocery_category_baking_items">"烘焙原料"</string>
+    <string name="copy_grocery_category_beverages">"饮料"</string>
+    <string name="copy_grocery_category_breads_cereals">"面包与谷物"</string>
+    <string name="copy_grocery_category_canned_foods_soups">"罐头与汤品"</string>
+    <string name="copy_grocery_category_coffee_tea">"咖啡与茶"</string>
+    <string name="copy_grocery_category_dairy_eggs_cheese">"乳制品、蛋类与奶酪"</string>
+    <string name="copy_grocery_category_deli">"熟食"</string>
+    <string name="copy_grocery_category_frozen_foods">"冷冻食品"</string>
+    <string name="copy_grocery_category_household_items">"家居用品"</string>
+    <string name="copy_grocery_category_meat">"肉类"</string>
+    <string name="copy_grocery_category_oils_dressings">"食用油与沙拉酱"</string>
+    <string name="copy_grocery_category_pasta_rice_beans">"意面、米与豆类"</string>
+    <string name="copy_grocery_category_personal_care_health">"个人护理与健康"</string>
+    <string name="copy_grocery_category_pet_care">"宠物护理"</string>
+    <string name="copy_grocery_category_produce">果蔬</string>
+    <string name="copy_grocery_category_sauces_condiments">"酱料与调味品"</string>
+    <string name="copy_grocery_category_seafood">"海鲜"</string>
+    <string name="copy_grocery_category_snacks_candy">"零食与糖果"</string>
+    <string name="copy_grocery_category_spices_seasonings">"香料与调料"</string>
+    <string name="copy_grocery_category_wine_beer_spirits">"酒类"</string>
+    <string name="copy_grocery_category_other">"其他"</string>
+</resources>

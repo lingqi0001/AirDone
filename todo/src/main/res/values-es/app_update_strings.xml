@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_check_title">Buscar actualizaciones</string>
+    <string name="app_update_auto_check">Buscar automáticamente</string>
+    <string name="app_update_status_checking">Buscando…</string>
+    <string name="app_update_status_up_to_date">Actualizada</string>
+    <string name="app_update_status_available">v%1$s disponible</string>
+    <string name="app_update_status_downloading">Descargando %1$d%%</string>
+    <string name="app_update_status_ready">Lista para instalar</string>
+    <string name="app_update_status_failed">Error al buscar</string>
+    <string name="app_update_dialog_title">Actualización disponible</string>
+    <string name="app_update_dialog_version">Versión %1$s (%2$d) · %3$s</string>
+    <string name="app_update_dialog_default_notes">Hay una nueva versión preliminar disponible en GitHub Releases.</string>
+    <string name="app_update_notes_title">Novedades</string>
+    <string name="app_update_dialog_downloading">Descargando… %1$s / %2$s (%3$d%%)</string>
+    <string name="app_update_dialog_verifying">Verificando paquete…</string>
+    <string name="app_update_dialog_permission">Permite instalar aplicaciones desconocidas para Chrono Reminders y vuelve para completar la instalación.</string>
+    <string name="app_update_dialog_ready">Descarga verificada. Toca Instalar para actualizar sin perder tus datos.</string>
+    <string name="app_update_action_update">Actualizar ahora</string>
+    <string name="app_update_action_install">Instalar</string>
+    <string name="app_update_action_open_settings">Abrir ajustes</string>
+    <string name="app_update_action_retry">Reintentar</string>
+    <string name="app_update_action_browser">Abrir página de descarga</string>
+    <string name="app_update_action_skip">Omitir esta versión</string>
+    <string name="app_update_action_later">Más tarde</string>
+    <string name="app_update_action_cancel">Cancelar</string>
+    <string name="app_update_error_network">No se pudo conectar con GitHub Releases. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="app_update_error_checksum">El archivo descargado no superó la verificación de integridad.</string>
+    <string name="app_update_error_signature">La firma del APK descargado no coincide con la aplicación instalada.</string>
+    <string name="app_update_error_package">El APK descargado no coincide con esta aplicación o versión.</string>
+    <string name="app_update_error_url">Se bloqueó una dirección de descarga no confiable.</string>
+    <string name="app_update_error_size">El APK descargado superó el tamaño máximo permitido.</string>
+    <string name="app_update_toast_up_to_date">Ya tienes la última versión (%1$s).</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from localization/strings.json. -->
+<resources>
+    <string name="desktop_reminders_empty">Aucun rappel</string>
+    <string name="desktop_widgets_miui_shortcut_blocked">L’autorisation des raccourcis est désactivée sur Xiaomi. Activez-la dans les réglages.</string>
+    <string name="desktop_widgets_open_perm_settings">Activer l’autorisation</string>
+    <string name="desktop_widgets_pin_unsupported">Ajout direct impossible. Appuyez longuement sur l’accueil et cherchez dans les widgets Android.</string>
+    <string name="desktop_widgets_pinned_hint">Demande envoyée. Confirmez sur l’écran d’accueil.</string>
+    <string name="desktop_widgets_title">Widgets de l’écran d’accueil</string>
+</resources>

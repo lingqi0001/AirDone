@@ -1,0 +1,41 @@
+<resources>
+    <string name="settings_ui_sync_devices">跨设备同步</string>
+    <string name="settings_ui_on_open">打开 Reminders 时</string>
+    <string name="settings_ui_display">显示</string>
+    <string-array name="palette_families">
+        <item>经典</item>
+        <item>牛奶</item>
+        <item>鼠色</item>
+        <item>宋瓷</item>
+        <item>秋土</item>
+        <item>霓虹糖果</item>
+        <item>孔版印刷</item>
+        <item>重彩</item>
+        <item>中世纪</item>
+        <item>景泰蓝</item>
+        <item>热带</item>
+        <item>荧光笔</item>
+        <item>日落</item>
+        <item>粉雾蔷薇</item>
+    </string-array>
+    <string name="lan_timeout_peer">%1$s 没有响应。请在该设备上打开 Reminders 后重试。</string>
+    <string name="backup_none_yet">还没有备份</string>
+    <string name="lan_paired_count">已配对 %1$d 台</string>
+    <string name="lan_no_pairs">还没有配对设备</string>
+    <string name="cloud_logged_out">未登录</string>
+    <string name="cloud_auto_on">已登录 · 自动同步已开启</string>
+    <string name="cloud_auto_off">已登录 · 同步已关闭</string>
+    <string name="reminder_alarm_permissions">通知与闹钟权限</string>
+    <string name="palette_sea_glass">海雾浅蓝</string>
+    <string name="palette_indigo_cloth">靛染棉布</string>
+    <string name="palette_greenhouse">温室草绿</string>
+    <string-array name="additional_palette_families">
+        <item>粉雾蔷薇</item>
+        <item>焦糖奶油</item>
+        <item>雾蓝缎带</item>
+        <item>香芋软糖</item>
+        <item>樱桃黄油</item>
+        <item>银灰薄雾</item>
+        <item>暮色蔷薇</item>
+    </string-array>
+</resources>

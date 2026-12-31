@@ -1,0 +1,40 @@
+<resources>
+    <string name="settings_ui_sync_devices">Synchroniseren tussen apparaten</string>
+    <string name="settings_ui_on_open">Bij het openen van Reminders</string>
+    <string name="settings_ui_display">Weergave</string>
+    <string-array name="palette_families">
+        <item>Klassiek</item>
+        <item>Melk</item>
+        <item>Nezumi</item>
+        <item>Song-glazuur</item>
+        <item>Herfstaarde</item>
+        <item>Neonsnoep</item>
+        <item>Risografie</item>
+        <item>Pigment</item>
+        <item>Mid-century</item>
+        <item>Cloisonné</item>
+        <item>Tropisch</item>
+        <item>Markeerstift</item>
+        <item>Zonsondergang</item>
+    </string-array>
+    <string name="lan_timeout_peer">%1$s reageert niet. Open Reminders op dat apparaat en probeer het opnieuw.</string>
+    <string name="backup_none_yet">Nog geen reservekopie</string>
+    <string name="lan_paired_count">Gekoppeld: %1$d</string>
+    <string name="lan_no_pairs">Geen gekoppelde apparaten</string>
+    <string name="cloud_logged_out">Niet ingelogd</string>
+    <string name="cloud_auto_on">Ingelogd · Automatisch synchroniseren aan</string>
+    <string name="cloud_auto_off">Ingelogd · Synchroniseren uit</string>
+    <string name="reminder_alarm_permissions">Meldingen en alarmen</string>
+    <string name="palette_sea_glass">Zeeglas</string>
+    <string name="palette_indigo_cloth">Indigodoek</string>
+    <string name="palette_greenhouse">Kas</string>
+    <string-array name="additional_palette_families">
+        <item>Oudroze</item>
+        <item>Karamelcrème</item>
+        <item>Mistblauw</item>
+        <item>Tarosnoepje</item>
+        <item>Kersenboter</item>
+        <item>Zilvermist</item>
+        <item>Schemerroze</item>
+    </string-array>
+</resources>

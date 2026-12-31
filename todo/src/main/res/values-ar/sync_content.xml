@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_content_title">محتوى المزامنة</string>
+    <string name="sync_content_all">الكل</string>
+    <string name="sync_content_count">%1$d عناصر</string>
+    <string name="sync_content_group_data">البيانات</string>
+    <string name="sync_content_group_device">هذا الجهاز</string>
+    <string name="sync_content_group_media">الصور والوسائط</string>
+    <string name="sync_content_reminders">التذكيرات والقوائم</string>
+    <string name="sync_content_reminders_sub">يتضمن الوسوم والقوالب والمحذوفة مؤخراً</string>
+    <string name="sync_content_settings">الإعدادات والمظهر</string>
+    <string name="sync_content_settings_sub">السمة وخيارات العرض والتفضيلات</string>
+    <string name="sync_content_media">الصور والمرفقات</string>
+    <string name="sync_content_media_lan_sub">ملفات الصور؛ قد تستغرق المزامنة الأولى وقتاً أطول</string>
+    <string name="sync_content_lan_footer">تتم مزامنة العناصر المفعّلة على كلا الجهازين فقط. عند إيقاف أي عنصر تبقى البيانات الموجودة على كل جهاز. تنطبق هذه الخيارات على هذا الجهاز فقط.</string>
+    <string name="lan_auto_footer_short">بعد التعديل، تتم مزامنة التغييرات تلقائياً مع الأجهزة المختارة على نفس شبكة Wi-Fi، وتصل للأجهزة البعيدة عند عودتها.</string>
+</resources>

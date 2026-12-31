@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glasmio_ui_search">Search</string>
+    <string name="glasmio_ui_show_sidebar">Show Sidebar</string>
+    <string name="glasmio_ui_popover">Popover</string>
+    <string name="glasmio_ui_sheet">Sheet</string>
+    <string name="glasmio_ui_decrease">Decrease</string>
+    <string name="glasmio_ui_increase">Increase</string>
+    <string name="glasmio_ui_more_reactions">More reactions</string>
+</resources>
