@@ -796,6 +796,9 @@ internal fun NewReminderDraft.applyEdits(
         subtasks = if (subtasks != initial.subtasks) proposed.subtasks else current.subtasks,
         imageUris = if (imageUris != initial.imageUris) imageUris else current.imageUris,
         dueAt = if (scheduleChanged) proposed.dueAt else current.dueAt,
+        repeatAnchorDay = current.repeatAnchorDay.takeIf {
+            dateEnabled && selectedDate == initial.selectedDate && repeatPreset == initial.repeatPreset
+        },
         dateEnabled = if (scheduleChanged) proposed.dateEnabled else current.dateEnabled,
         timeEnabled = if (scheduleChanged) proposed.timeEnabled else current.timeEnabled,
         timeZoneId = if (scheduleChanged) proposed.timeZoneId else current.timeZoneId,

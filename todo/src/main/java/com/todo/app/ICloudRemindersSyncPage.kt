@@ -543,7 +543,10 @@ private fun ICloudSyncContent(pageBackgroundColor: Color) {
         onDismissRequest = { pendingDupReport = null },
         title = stringResource(R.string.icloud_dedup_title),
         message = pendingDupReport?.let {
-            stringResource(R.string.icloud_dedup_message, it.listGuids.size, it.reminderCount)
+            stringResource(R.string.icloud_dedup_message, it.listGuids.size, it.reminderCount) +
+                it.candidates.joinToString(separator = "\n", prefix = "\n\n", limit = 8) { list ->
+                    "• ${list.name} (${list.reminders.size})"
+                }
         }.orEmpty(),
         messageColor = colors.secondaryContent,
         buttonLayout = GlasmioAlertButtonLayout.Stacked,

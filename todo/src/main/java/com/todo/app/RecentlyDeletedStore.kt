@@ -73,9 +73,17 @@ internal object RecentlyDeletedStore {
         }
     }
 
+    fun recoveryTargets(lists: List<UserList>, ids: Set<String>): List<UserList> {
+        // A local destination has no CloudKit GUID. Restoring there would also
+        // restore the same record in its original cloud list on the next pull.
+        val needsCloud = ids.any { it.startsWith(ICLOUD_ID_PREFIX) }
+        return lists.filter { it.acceptsReminders && (!needsCloud || it.id.startsWith(ICLOUD_ID_PREFIX)) }
+    }
+
     fun defaultRecoveryListId(userLists: List<UserList>): String? =
-        userLists.firstOrNull { it.id == "reminders" && !it.isGroup }?.id
-            ?: userLists.firstOrNull { !it.isGroup }?.id
+        userLists.firstOrNull { it.id == "reminders" && it.acceptsReminders }?.id
+            ?: userLists.firstOrNull { it.acceptsReminders && !it.id.startsWith(ICLOUD_ID_PREFIX) }?.id
+            ?: userLists.firstOrNull { it.acceptsReminders }?.id
 
     fun rescheduleIfActive(context: Context, reminder: ListReminder, listId: String) {
         if (!reminder.completed && reminder.dateEnabled && reminder.dueAt != null) {

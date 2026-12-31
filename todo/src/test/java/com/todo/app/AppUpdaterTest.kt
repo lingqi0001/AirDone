@@ -13,6 +13,15 @@ class AppUpdaterTest {
     private val validSha = "a".repeat(64)
 
     @Test
+    fun releasesEndpointIsAllowedForMetadataOnly() {
+        val endpoint = AppUpdater.latestReleaseApiUrl(BuildConfig.UPDATE_REPO)
+        assertTrue(AppUpdater.isAllowedMetadataUrl(endpoint))
+        assertFalse(AppUpdater.isAllowedUpdateUrl(endpoint))
+        assertFalse(AppUpdater.isAllowedMetadataUrl(AppUpdater.latestReleaseApiUrl("someone/other")))
+        assertFalse(AppUpdater.isAllowedMetadataUrl(endpoint.replace("https:", "http:")))
+    }
+
+    @Test
     fun allowedUpdateUrlsRequireHttpsAndTrustedGitHubHosts() {
         assertTrue(AppUpdater.isAllowedUpdateUrl("https://github.com/lingqi0001/AirDone/releases/download/v1.0.6/app.apk"))
         assertTrue(AppUpdater.isAllowedUpdateUrl("https://release-assets.githubusercontent.com/github-production-release-asset/123/456"))

@@ -182,6 +182,8 @@ internal data class ListReminder(
     val messagingContactName: String = "",
     val imageUris: List<String> = emptyList(),
     val isManualCategory: Boolean = false,
+    // Only needed while a short month has clamped the original recurrence day.
+    val repeatAnchorDay: Int? = null,
 )
 
 internal data class ListSection(val id: String = newContentId(), val title: String, val collapsed: Boolean = false)
@@ -329,6 +331,7 @@ internal fun readReminders(array: JSONArray?): List<ListReminder> = buildList {
                 urgent = o.optBoolean("urgent", false),
                 flagged = o.optBoolean("flagged", false),
                 repeatRule = readRepeatRule(o.optJSONObject("repeatRule")),
+                repeatAnchorDay = o.optInt("repeatAnchorDay").takeIf { it in 29..31 },
                 earlyReminderMinutes = if (o.has("earlyReminderMinutes") && !o.isNull("earlyReminderMinutes")) {
                     o.optInt("earlyReminderMinutes")
                 } else null,
@@ -387,6 +390,7 @@ internal fun writeReminders(items: List<ListReminder>): JSONArray = JSONArray().
                 put("urgent", r.urgent)
                 put("flagged", r.flagged)
                 writeRepeatRule(r.repeatRule)?.let { put("repeatRule", it) }
+                r.repeatAnchorDay?.let { put("repeatAnchorDay", it) }
                 if (r.earlyReminderMinutes != null) put("earlyReminderMinutes", r.earlyReminderMinutes)
                 if (r.tags.isNotEmpty()) put("tags", JSONArray().apply { r.tags.forEach(::put) })
                 if (r.subtasks.isNotEmpty()) {
@@ -807,7 +811,7 @@ internal fun computeNextOccurrenceMillis(
         var n = ((nowMillis - fromMillis) / period - 2).coerceAtLeast(1L)
         var guard = 0
         while (guard++ < 1000) {
-            val candidate = anchoredOccurrence(base, rule, zone, n) ?: break
+            val candidate = anchoredOccurrence(base, rule, zone, n, reminder.repeatAnchorDay) ?: break
             if (isPastEnd(candidate)) return null
             val millis = candidate.toInstant().toEpochMilli()
             if (millis > nowMillis) return millis
@@ -839,7 +843,16 @@ internal fun completeReminder(reminder: ListReminder, nowMillis: Long = System.c
         // Completing early consumes this occurrence too. Scheduling alone may return it.
         val next = computeNextOccurrenceMillis(reminder, due, maxOf(nowMillis, due))
         if (next != null) {
-            return reminder.copy(dueAt = next, completed = false, completedAt = null)
+            val anchorDay = when (rule.preset) {
+                RepeatPreset.Monthly, RepeatPreset.Every3Months, RepeatPreset.Every6Months, RepeatPreset.Yearly -> {
+                    val zone = reminder.timeZoneId?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: ZoneId.systemDefault()
+                    val date = Instant.ofEpochMilli(due).atZone(zone).toLocalDate()
+                    val day = recurrenceDay(date, reminder.repeatAnchorDay)
+                    day.takeIf { it > Instant.ofEpochMilli(next).atZone(zone).dayOfMonth }
+                }
+                else -> null
+            }
+            return reminder.copy(dueAt = next, completed = false, completedAt = null, repeatAnchorDay = anchorDay)
         }
     }
     return reminder.copy(
@@ -878,19 +891,27 @@ private fun anchoredPeriodMillis(rule: ReminderRepeatRule): Long? {
 }
 
 /** The [n]th occurrence after [anchor], always measured from the anchor (never from a clamped step). */
-private fun anchoredOccurrence(anchor: ZonedDateTime, rule: ReminderRepeatRule, zone: ZoneId, n: Long): ZonedDateTime? {
+private fun recurrenceDay(date: LocalDate, saved: Int?): Int =
+    saved?.takeIf { it > date.dayOfMonth && date.dayOfMonth == date.lengthOfMonth() } ?: date.dayOfMonth
+
+private fun anchoredOccurrence(anchor: ZonedDateTime, rule: ReminderRepeatRule, zone: ZoneId, n: Long, savedDay: Int?): ZonedDateTime? {
     val interval = rule.interval.coerceAtLeast(1).toLong()
     val date = anchor.toLocalDate()
     val time = anchor.toLocalTime()
+    fun inMonth(offset: Long): ZonedDateTime {
+        val month = YearMonth.from(date).plusMonths(offset)
+        val day = recurrenceDay(date, savedDay).coerceAtMost(month.lengthOfMonth())
+        return ZonedDateTime.of(month.atDay(day), time, zone)
+    }
     return when (rule.preset) {
         RepeatPreset.Hourly -> anchor.plusHours(n)
         RepeatPreset.Daily -> ZonedDateTime.of(date.plusDays(n), time, zone)
         RepeatPreset.Weekly -> ZonedDateTime.of(date.plusWeeks(n), time, zone)
         RepeatPreset.Biweekly -> ZonedDateTime.of(date.plusWeeks(2 * n), time, zone)
-        RepeatPreset.Monthly -> ZonedDateTime.of(date.plusMonths(n), time, zone)
-        RepeatPreset.Every3Months -> ZonedDateTime.of(date.plusMonths(3 * n), time, zone)
-        RepeatPreset.Every6Months -> ZonedDateTime.of(date.plusMonths(6 * n), time, zone)
-        RepeatPreset.Yearly -> ZonedDateTime.of(date.plusYears(n), time, zone)
+        RepeatPreset.Monthly -> inMonth(n)
+        RepeatPreset.Every3Months -> inMonth(3 * n)
+        RepeatPreset.Every6Months -> inMonth(6 * n)
+        RepeatPreset.Yearly -> inMonth(12 * n)
         RepeatPreset.Custom -> when (rule.frequency) {
             CustomRepeatFrequency.Hourly -> anchor.plusHours(n * interval)
             CustomRepeatFrequency.Daily -> ZonedDateTime.of(date.plusDays(n * interval), time, zone)

@@ -171,6 +171,10 @@ internal object AppUpdater {
         return host in ALLOWED_UPDATE_HOSTS
     }
 
+    // The releases API serves metadata only. Never use it as an APK source.
+    internal fun isAllowedMetadataUrl(raw: String): Boolean =
+        isAllowedUpdateUrl(raw) || raw == latestReleaseApiUrl(BuildConfig.UPDATE_REPO)
+
     fun isNewerUpdate(
         info: AppUpdateInfo,
         currentVersionCode: Int,
@@ -284,10 +288,11 @@ internal object AppUpdater {
         else String.format(Locale.US, "%.0f KB", (bytes.toDouble() / 1024.0).coerceAtLeast(1.0))
     }
 
-    private fun openSafeConnection(startUrl: String, accept: String? = null): HttpURLConnection {
+    private fun openSafeConnection(startUrl: String, accept: String? = null, metadata: Boolean = false): HttpURLConnection {
         var current = startUrl
         repeat(MAX_REDIRECTS + 1) {
-            if (!isAllowedUpdateUrl(current)) {
+            val allowed = if (metadata) isAllowedMetadataUrl(current) else isAllowedUpdateUrl(current)
+            if (!allowed) {
                 throw SecurityException("untrusted_url")
             }
             val conn = (URL(current).openConnection() as HttpURLConnection).apply {
@@ -313,7 +318,7 @@ internal object AppUpdater {
     }
 
     fun fetchText(url: String, accept: String? = null): String {
-        val conn = openSafeConnection(url, accept)
+        val conn = openSafeConnection(url, accept, metadata = true)
         try {
             if (conn.responseCode !in 200..299) {
                 throw IllegalStateException("http_${conn.responseCode}")

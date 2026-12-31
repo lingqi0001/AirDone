@@ -10,14 +10,18 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = JSON.parse(await fs.readFile(path.join(root, 'localization/shared.json'), 'utf8'));
 const copy = () => structuredClone(catalog);
 
-test('all 25 approved selections map to the exact chosen text', () => {
+test('all 25 approved selections retain their wording and scheduled list context', () => {
   const selected = ['重新排序','未来','星标','提醒事项','无模板','晚上','包括','包含的列表','从','至','日','取消置顶','详情','详情','永不','紧急提醒闹钟','完成提醒','发送信息时','通讯录','English','群组','构建版本','阶段','共享','提醒事项'];
   assert.equal(catalog.approvedChoices.length, selected.length);
   for (const [index, expected] of selected.entries()) {
     const choice = catalog.approvedChoices[index];
     assert.equal(choice.number, index + 1);
     assert.equal(choice.selected, expected);
-    assert.equal(catalog.messages.find(message => message.id === choice.messageId).translations['zh-Hans'], expected);
+    const message = catalog.messages.find(message => message.id === choice.messageId);
+    // Choice 2 refers to upcoming countdowns. The scheduled reminders list has a distinct label.
+    const scheduled = message.id === 'smart_list.upcoming';
+    if (scheduled) assert.deepEqual(message.android, ['smart_list_scheduled']);
+    assert.equal(message.translations['zh-Hans'], scheduled ? '计划' : expected);
   }
 });
 
@@ -88,6 +92,12 @@ test('an added language generates both native formats and check mode never write
   await assert.rejects(fs.access(path.join(directory, 'todo')), { code: 'ENOENT' });
   await sync({ root: directory, appleRoot, write: true });
   assert.equal((await sync({ root: directory, appleRoot })).changed.length, 0);
+  const xml = path.join(directory, 'todo/src/main/res/values-ja/shared_strings.xml');
+  const crlf = (await fs.readFile(xml, 'utf8')).replace(/\r?\n/g, '\r\n');
+  await fs.writeFile(xml, crlf);
+  assert.deepEqual((await sync({ root: directory, appleRoot })).changed, []);
+  await fs.writeFile(xml, crlf.replace('日本語のテスト', '変更'));
+  assert.deepEqual((await sync({ root: directory, appleRoot })).changed, ['todo/src/main/res/values-ja/shared_strings.xml']);
 });
 
 test('checked-in generated resources match the shared catalog', async () => {

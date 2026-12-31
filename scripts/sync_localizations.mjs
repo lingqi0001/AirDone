@@ -107,7 +107,9 @@ export async function sync({ root = ROOT, appleRoot = path.resolve(root, '../ITD
   }
   const changed = [];
   for (const [file, content] of desired) {
-    if (content !== await readOptional(path.join(root, file))) changed.push(file);
+    const existing = await readOptional(path.join(root, file));
+    // Git may check generated XML out as CRLF on Windows.
+    if (content.replaceAll('\r\n', '\n') !== existing.replaceAll('\r\n', '\n')) changed.push(file);
   }
   if (write) for (const file of changed) {
     await fs.mkdir(path.dirname(path.join(root, file)), { recursive: true });

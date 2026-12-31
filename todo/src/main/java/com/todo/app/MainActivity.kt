@@ -886,8 +886,23 @@ fun TodoApp() {
                 android.widget.Toast.makeText(context, R.string.icloud_purge_busy, android.widget.Toast.LENGTH_SHORT).show()
                 return
             }
-            val resolvedTargetId = targetListId ?: RecentlyDeletedStore.defaultRecoveryListId(userLists) ?: return
-            val targetIdx = userLists.indexOfFirst { it.id == resolvedTargetId && !it.isGroup }
+            if (targetListId == null) {
+                // "Recover All" must not send local items to iCloud just because the
+                // trash also contains cloud records. Only an explicit move may do that.
+                val (cloud, local) = ids.partition { it.startsWith(ICLOUD_ID_PREFIX) }
+                if (cloud.isNotEmpty() && local.isNotEmpty()) {
+                    recoverDeletedRemindersToList(local.toSet(), null)
+                    recoverDeletedRemindersToList(cloud.toSet(), null)
+                    return
+                }
+            }
+            val targets = RecentlyDeletedStore.recoveryTargets(userLists, ids)
+            val resolvedTargetId = targetListId ?: RecentlyDeletedStore.defaultRecoveryListId(targets)
+            if (targets.none { it.id == resolvedTargetId }) {
+                android.widget.Toast.makeText(context, R.string.recovery_no_destination, android.widget.Toast.LENGTH_SHORT).show()
+                return
+            }
+            val targetIdx = userLists.indexOfFirst { it.id == resolvedTargetId }
             if (targetIdx < 0) return
             val target = userLists[targetIdx]
             val toRecover = recentlyDeleted.filter { it.reminder.id in ids }.map { it.reminder.copy(sectionId = null) }
@@ -3021,15 +3036,14 @@ fun TodoApp() {
                             onMoveToRecentlyDeleted = ::moveRemindersToRecentlyDeleted,
                             onMoveToList = { ids, targetId ->
                                 val sourceRoute = backStack.lastOrNull()
+                                val source = selectionSourceList(sourceRoute, userLists)
                                 val sourceLists = when {
-                                    sourceRoute != null && sourceRoute.startsWith("user-list:") -> {
-                                        listOfNotNull(userLists.firstOrNull { it.id == sourceRoute.removePrefix("user-list:") })
-                                    }
+                                    source != null -> listOf(source)
                                     sourceRoute != null && sourceRoute.startsWith("group:") -> {
                                         val groupId = sourceRoute.removePrefix("group:")
                                         userLists.filter { !it.isGroup && it.parentGroupId == groupId }
                                     }
-                                    else -> emptyList()
+                                    else -> userLists.filter { it.acceptsReminders }
                                 }
                                 moveToList(sourceLists.mapTo(mutableSetOf()) { it.id }, ids, targetId)
                             },

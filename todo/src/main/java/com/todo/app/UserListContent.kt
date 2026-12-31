@@ -1254,7 +1254,10 @@ internal class ReminderSelection {
                                         }
                                         pendingCompletion = pendingCompletion + r.id
                                         latestOnChange(updatedList)
-                                        ReminderAlarmScheduler.cancelReminder(context, r.id)
+                                        updated.firstOrNull { it.id == r.id }?.let {
+                                            // A repeating item advances instead of becoming completed.
+                                            ReminderAlarmScheduler.scheduleReminder(context, it, current.id)
+                                        }
                                         completionJobs[r.id]?.cancel()
                                         completionJobs[r.id] = completionScope.launch {
                                             if (effectiveShowCompleted) {

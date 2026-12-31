@@ -387,6 +387,11 @@ internal object ReminderAlarmScheduler {
         scheduleAll(context, UserListStore.load(context))
     }
 
+    fun reconcile(context: Context, before: List<UserList>, after: List<UserList>) {
+        staleAlarmIds(before, after).forEach { cancelReminder(context, it) }
+        scheduleAll(context, after)
+    }
+
     /** Schedules every dated reminder (and nested subtask detail) from an in-memory snapshot. */
     fun scheduleAll(context: Context, lists: List<UserList>) {
         lists.forEach { list ->
@@ -719,20 +724,19 @@ internal class ReminderAlarmReceiver : BroadcastReceiver() {
 
         val urgent = intent.getBooleanExtra(ReminderAlarmScheduler.EXTRA_URGENT, false)
         val targetId = intent.getStringExtra(ReminderAlarmScheduler.EXTRA_TARGET_ID)
+        // An alarm already dispatched by Android may race with a sync cancellation.
+        val reminder = if (listId != null) {
+            activeAlarmReminder(UserListStore.load(context), listId, targetId ?: reminderId) ?: return
+        } else null
+        if (targetId != null && reminder?.earlyReminderMinutes == null) return
         ReminderAlarmScheduler.deliverNotification(context, reminderId, listId, title, notes, urgent, targetId)
 
-        if (listId != null) {
-            val lists = UserListStore.load(context)
-            val reminders = lists.firstOrNull { it.id == listId }?.reminders.orEmpty()
-            val reminder = reminders.firstOrNull { it.id == reminderId } ?: reminders.asSequence()
-                .flatMap { it.subtasks.asSequence() }.firstOrNull { it.id == reminderId }
-                ?.let { child -> child.details?.copy(id = child.id, title = child.title, completed = child.completed) }
-            if (reminder != null && reminder.repeatRule?.isActive == true && !reminder.completed) {
-                val base = reminder.dueAt ?: System.currentTimeMillis()
-                val next = computeNextOccurrenceMillis(reminder, base, System.currentTimeMillis() + 1_000L)
-                if (next != null) {
-                    ReminderAlarmScheduler.scheduleReminder(context, reminder.copy(dueAt = next), listId, dismissNotification = false)
-                }
+        // An early alert must not replace the main alarm.
+        if (listId != null && targetId == null && reminder?.repeatRule?.isActive == true) {
+            val base = reminder.dueAt ?: return
+            val next = computeNextOccurrenceMillis(reminder, base, System.currentTimeMillis() + 1_000L)
+            if (next != null) {
+                ReminderAlarmScheduler.scheduleReminder(context, reminder.copy(dueAt = next), listId, dismissNotification = false)
             }
         }
     }

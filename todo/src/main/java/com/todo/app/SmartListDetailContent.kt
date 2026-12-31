@@ -3141,7 +3141,7 @@ private fun Modifier.smartSectionFooterShift(sectionKey: String?): Modifier {
     return this.graphicsLayer { translationY = shift }
 }
 
-private fun commitSmartListAggregateDrop(
+internal fun commitSmartListAggregateDrop(
     smartListId: String,
     groupByTime: Boolean,
     drop: AggregateDragDrop,
@@ -3181,7 +3181,9 @@ private fun commitSmartListAggregateDrop(
     val targetList = userLists.firstOrNull { !it.isGroup && it.id == targetListId } ?: return
 
     var updatedReminder = when (smartListId) {
-        "today" -> if (groupByTime) {
+        "today" -> if (groupByTime && drop.isSameView && drop.targetSectionId == drop.moving.sectionId) {
+            baseReminder
+        } else if (groupByTime) {
             val bucketName = drop.targetSectionId?.removePrefix("today:")
             val bucket = runCatching { TodayTimeBucket.valueOf(bucketName ?: "") }.getOrNull()
             val targetTime = when (bucket) {
