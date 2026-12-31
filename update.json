@@ -1,0 +1,23 @@
+{
+  "versionCode": 10009,
+  "versionName": "0.1.0",
+  "tag": "v0.1.0",
+  "apkUrl": "https://github.com/lingqi0001/Reminders-on-Android/releases/download/v0.1.0/chrono-reminders-0.1.0-10009.apk",
+  "sha256": "6bff4816801ce746735b24de93c401926e72d6dfd8d6090aad10dd52bd0925d5",
+  "sizeBytes": 38575152,
+  "notes": "• First public release on Reminders-on-Android (v0.1.0, versionCode 10009 — seamlessly upgrades over previous preview builds).\n• Updated in-app auto-updater endpoint to lingqi0001/Reminders-on-Android.\n• Includes all recent fixes including completed subtask outdent handling and 9 animated README demos across 11 languages.",
+  "publishedAt": "2026-12-31T04:38:31Z",
+  "notesByLocale": {
+    "en": "• First public release on Reminders-on-Android (v0.1.0, versionCode 10009 — seamlessly upgrades over previous preview builds).\n• Updated in-app auto-updater endpoint to lingqi0001/Reminders-on-Android.\n• Includes all recent fixes including completed subtask outdent handling and 9 animated README demos across 11 languages.",
+    "zh-Hans": "• 正式迁移至新公开仓库 Reminders-on-Android 的首个版本（v0.1.0，versionCode 10009，可直接覆盖升级旧预览版）。\n• 应用内自动更新检查地址已切换为 lingqi0001/Reminders-on-Android。\n• 包含已完成子任务 outdent 修复及 11 种语言 README 的 9 张功能展示动图。",
+    "zh-Hant": "• 正式遷移至新公開倉庫 Reminders-on-Android 的首個版本（v0.1.0，versionCode 10009，可直接覆蓋升級舊預覽版）。\n• 應用程式內自動更新檢查位址已切換為 lingqi0001/Reminders-on-Android。\n• 包含已完成子任務 outdent 修復及 11 種語言 README 的 9 張功能展示動圖。",
+    "ja": "• 正式公開リポジトリ Reminders-on-Android の初回リリース（v0.1.0、versionCode 10009。旧プレビュー版からそのまま上書き更新できます）。\n• アプリ内自動更新の確認先を lingqi0001/Reminders-on-Android に切り替えました。\n• 完了済みサブタスクのインデント解除修正および 11 言語 README のアニメーションデモを含みます。",
+    "es": "• Primer lanzamiento público en Reminders-on-Android (v0.1.0, versionCode 10009; actualiza directamente desde versiones previas).\n• Se actualizó el repositorio de comprobación de actualizaciones a lingqi0001/Reminders-on-Android.\n• Incluye la corrección al quitar sangría de subtareas completadas y 9 demos animadas en los 11 idiomas del README.",
+    "ko": "• 공식 공개 저장소 Reminders-on-Android의 첫 릴리스(v0.1.0, versionCode 10009 — 기존 프리뷰 버전에서 바로 덮어쓰기 업데이트 가능).\n• 앱 내 자동 업데이트 확인 주소를 lingqi0001/Reminders-on-Android로 변경했습니다.\n• 완료된 하위 작업 내어쓰기 수정 및 11개 언어 README 애니메이션 데모를 포함합니다.",
+    "it": "• Prima release pubblica su Reminders-on-Android (v0.1.0, versionCode 10009; aggiorna direttamente le versioni preview precedenti).\n• Aggiornato l’endpoint di aggiornamento in-app a lingqi0001/Reminders-on-Android.\n• Include la correzione del rientro dei promemoria secondari completati e 9 demo animate nelle 11 lingue del README.",
+    "fr": "• Première version publique sur Reminders-on-Android (v0.1.0, versionCode 10009 ; met directement à niveau les versions preview précédentes).\n• Mise à jour de la source de vérification des mises à jour vers lingqi0001/Reminders-on-Android.\n• Inclut le correctif de retrait des sous-tâches terminées et 9 démos animées dans les 11 langues du README.",
+    "ar": "• أول إصدار عام على مستودع Reminders-on-Android (الإصدار v0.1.0 برقم 10009، يحدّث النسخ التجريبية السابقة مباشرة).\n• تم تحديث رابط التحقق من التحديثات داخل التطبيق إلى lingqi0001/Reminders-on-Android.\n• يتضمن إصلاح إزالة إزاحة المهام الفرعية المكتملة و9 عروض متحركة في README بجميع اللغات الـ 11.",
+    "nl": "• Eerste publieke release op Reminders-on-Android (v0.1.0, versionCode 10009; werkt eerdere preview-builds direct bij).\n• In-app update-endpoint gewijzigd naar lingqi0001/Reminders-on-Android.\n• Bevat de fix voor het terugspringen van voltooide subtaken en 9 geanimeerde README-demo’s in 11 talen.",
+    "de": "• Erste öffentliche Version unter Reminders-on-Android (v0.1.0, versionCode 10009; aktualisiert frühere Preview-Builds direkt).\n• In-App-Update-Endpunkt auf lingqi0001/Reminders-on-Android umgestellt.\n• Enthält den Fix für ausgerückte erledigte Unteraufgaben sowie 9 animierte README-Demos in 11 Sprachen."
+  }
+}
