@@ -1609,7 +1609,16 @@ fun TodoApp() {
                 )
             } ?: glassColors
         }
+        var pendingGuideUrgent by rememberSaveable { mutableStateOf<Boolean?>(null) }
+        val onReminderScheduled = remember(context) {
+            { reminder: ListReminder, previous: ListReminder? ->
+                if (needsBackgroundGuide(reminder, previous, context.backgroundGuideShown())) {
+                    pendingGuideUrgent = reminder.ringsAsAlarm
+                }
+            }
+        }
         CompositionLocalProvider(
+            LocalReminderScheduled provides onReminderScheduled,
             io.github.neoruaa.glasmio.ui.LocalGlasmioPixelMenu provides pixelMenuStyle,
             io.github.neoruaa.glasmio.ui.LocalGlasmioPixelControls provides pixelMenuStyle,
             io.github.neoruaa.glasmio.core.LocalGlassColors provides appColors,
@@ -3389,13 +3398,17 @@ fun TodoApp() {
                             PocketBaseShareApi.pushListUpdateAsync(context, userLists[oldIdx])
                         }
                         val finalReminder = updatedList.reminders.firstOrNull { it.id == reminder.id } ?: reminder
-                        ReminderAlarmScheduler.scheduleReminder(context, finalReminder, resolvedListId)
+                        val scheduled = ReminderAlarmScheduler.scheduleReminder(context, finalReminder, resolvedListId)
+                        if (scheduled) onReminderScheduled(finalReminder, editingReminderPair?.second.takeIf { oldIdx >= 0 })
                     }
                     editingReminderPair = null
                     reminderOpenedFromNotification = false
                 },
             )
 
+            BackgroundGuideDialog(pendingGuideUrgent, showNewReminderSheet || notificationSubtask != null) {
+                pendingGuideUrgent = null
+            }
             LanSyncConfirmDialog()
 
             val shareListTarget = shareListId?.let { id -> userLists.firstOrNull { it.id == id } }

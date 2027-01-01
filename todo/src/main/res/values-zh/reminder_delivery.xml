@@ -22,6 +22,10 @@
     <string name="delivery_exempt">已豁免</string>
     <string name="delivery_managed">系统管理</string>
     <string name="delivery_autostart">后台自启动</string>
+    <string name="delivery_sleep">后台使用限制</string>
+    <string name="delivery_guide_title">减少锁屏时的提醒延迟</string>
+    <string name="delivery_guide_skip">暂不设置</string>
+    <string name="delivery_guide_open">前往设置</string>
     <string name="delivery_xiaomi">小米、Redmi 和 POCO 用户可在系统设置中搜索「后台自启动」，允许本应用自启动。如果仍有延迟，请在应用耗电管理中尝试「无限制」。</string>
     <string name="delivery_samsung">三星用户请检查「电池」中的「后台使用限制」，从休眠和深度休眠应用中移除本应用。仍有延迟时可将它加入「从不自动休眠的应用」。</string>
     <string name="delivery_huawei">华为和荣耀用户可在设置中搜索「应用启动管理」，将本应用改为手动管理，允许自动启动、关联启动和后台活动。</string>

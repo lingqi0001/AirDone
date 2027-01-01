@@ -22,6 +22,10 @@
     <string name="delivery_exempt">Exempt</string>
     <string name="delivery_managed">System managed</string>
     <string name="delivery_autostart">Background autostart</string>
+    <string name="delivery_sleep">Background usage limits</string>
+    <string name="delivery_guide_title">Reduce delays when your screen is locked</string>
+    <string name="delivery_guide_skip">Not now</string>
+    <string name="delivery_guide_open">Open settings</string>
     <string name="delivery_xiaomi">Xiaomi, Redmi and POCO — In Settings, search for Background autostart and allow this app. If reminders are delayed, open the battery settings for this app and try No restrictions.</string>
     <string name="delivery_samsung">Samsung — Under Battery, check Background usage limits. Remove this app from Sleeping and Deep sleeping apps. For delayed alerts, try Never auto sleeping apps.</string>
     <string name="delivery_huawei">Huawei and HONOR — Search Settings for App launch. Switch this app to manual management and allow auto-launch, secondary launch and background activity.</string>

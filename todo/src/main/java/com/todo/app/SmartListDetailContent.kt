@@ -191,6 +191,7 @@ internal fun SmartListDetailContent(
     val colors = LocalGlassColors.current
         val pageBackgroundColor = if (colors.isDark) Color.Black else Color(0xFFF2F1F6)
     val context = LocalContext.current
+    val onReminderScheduled = LocalReminderScheduled.current
     val density = LocalDensity.current
     val focusManager = LocalFocusManager.current
     val imeInsets = WindowInsets.ime
@@ -607,7 +608,9 @@ internal fun SmartListDetailContent(
         val targetList = latestUserLists.firstOrNull { it.id == listId } ?: return
         val nextReminders = targetList.reminders + reminder
         latestOnChange(targetList.copy(reminders = nextReminders, count = nextReminders.count { !it.completed }))
-        ReminderAlarmScheduler.scheduleReminder(context, reminder, targetList.id)
+        if (ReminderAlarmScheduler.scheduleReminder(context, reminder, targetList.id)) {
+            onReminderScheduled(reminder, null)
+        }
     }
 
     if (false) {

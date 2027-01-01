@@ -18,6 +18,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -29,6 +30,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.neoruaa.glasmio.core.GlasmioTheme
+import io.github.neoruaa.glasmio.ui.GlasmioAlertButtonRole
+import io.github.neoruaa.glasmio.ui.GlasmioAlertButtonSpec
+import io.github.neoruaa.glasmio.ui.GlasmioAlertDialog
 import io.github.neoruaa.glasmio.ui.GlasmioGroupedList
 import io.github.neoruaa.glasmio.ui.GlasmioGroupedTableFooter
 import io.github.neoruaa.glasmio.ui.GlasmioListRow
@@ -48,12 +52,39 @@ internal fun backgroundGuide(maker: String, brand: String): Int {
     }
 }
 
-private fun Context.openDeliverySettings(intent: Intent) {
+private fun Context.openDeliverySettings(vararg intents: Intent) {
     val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
-    for (candidate in listOf(intent, details)) {
+    for (candidate in intents.toList() + details) {
         if (runCatching { startActivity(candidate.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
     }
     Toast.makeText(this, R.string.delivery_open_manually, Toast.LENGTH_LONG).show()
+}
+
+// Vendor screens vary by OS version. Try only the matching device family, then app details.
+private fun Context.openBackgroundSettings(device: Int) {
+    fun screen(pkg: String, activity: String) = Intent().setClassName(pkg, activity)
+    when (device) {
+        R.string.delivery_xiaomi -> openDeliverySettings(
+            Intent("miui.intent.action.OP_AUTO_START").setPackage("com.miui.securitycenter"),
+            screen("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"),
+        )
+        R.string.delivery_samsung -> openDeliverySettings(
+            screen("com.samsung.android.lool", "com.samsung.android.sm.ui.battery.BatteryActivity"),
+            screen("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"),
+        )
+        R.string.delivery_huawei -> openDeliverySettings(
+            screen("com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"),
+        )
+        R.string.delivery_oppo -> openDeliverySettings(
+            screen("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"),
+            screen("com.oppo.safe", "com.oppo.safe.permission.startup.StartupAppListActivity"),
+        )
+        R.string.delivery_vivo -> openDeliverySettings(
+            screen("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"),
+            screen("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.BgStartUpManager"),
+        )
+        else -> openDeliverySettings()
+    }
 }
 
 private fun Context.openNotifications(channel: String? = null) {
@@ -103,6 +134,59 @@ private fun rememberDeliveryStatus(): DeliveryStatus {
     return status
 }
 
+// Only local editor saves trigger the guide. Sync, reboot and rescheduling never request UI.
+internal val LocalReminderScheduled = staticCompositionLocalOf<(ListReminder, ListReminder?) -> Unit> { { _, _ -> } }
+private const val BACKGROUND_GUIDE_SHOWN = "backgroundGuideShown"
+
+internal fun needsBackgroundGuide(reminder: ListReminder, previous: ListReminder?, shown: Boolean): Boolean =
+    !shown && reminder.dateEnabled && reminder.timeEnabled && !reminder.completed && reminder.dueAt != null &&
+        (previous == null || !previous.dateEnabled || !previous.timeEnabled || previous.dueAt != reminder.dueAt)
+
+internal fun Context.backgroundGuideShown() = ReminderDelivery.prefs(this).getBoolean(BACKGROUND_GUIDE_SHOWN, false)
+
+internal fun shouldOfferBackgroundGuide(
+    device: Int, restricted: Boolean, notificationsEnabled: Boolean, channelEnabled: Boolean,
+) = notificationsEnabled && channelEnabled && (restricted || device != R.string.delivery_other)
+
+@Composable
+internal fun BackgroundGuideDialog(urgent: Boolean?, editorOpen: Boolean, onConsumed: () -> Unit) {
+    val context = LocalContext.current
+    val device = backgroundGuide(Build.MANUFACTURER.orEmpty(), Build.BRAND.orEmpty())
+    var visible by rememberSaveable { mutableStateOf(false) }
+    if (urgent != null && !editorOpen) {
+        // The editor can remain open while Android asks for notification permission.
+        val lifecycle = LocalLifecycleOwner.current.lifecycle
+        val state by lifecycle.currentStateFlow.collectAsState()
+        LaunchedEffect(state, urgent) {
+            if (state != Lifecycle.State.RESUMED) return@LaunchedEffect
+            val store = ReminderDelivery.prefs(context)
+            val status = inspectDelivery(context)
+            val channel = if (urgent) status.urgent else status.standard
+            val eligible = shouldOfferBackgroundGuide(
+                device, status.restricted, status.appEnabled, channel != NotificationManager.IMPORTANCE_NONE,
+            )
+            if (eligible && !context.backgroundGuideShown()) {
+                store.edit().putBoolean(BACKGROUND_GUIDE_SHOWN, true).apply()
+                visible = true
+            }
+            onConsumed()
+        }
+    }
+    GlasmioAlertDialog(
+        visible = visible && !editorOpen,
+        onDismissRequest = { visible = false },
+        title = stringResource(R.string.delivery_guide_title),
+        message = stringResource(device),
+        buttons = listOf(
+            GlasmioAlertButtonSpec(stringResource(R.string.delivery_guide_skip), { visible = false }, GlasmioAlertButtonRole.Cancel),
+            GlasmioAlertButtonSpec(stringResource(R.string.delivery_guide_open), {
+                visible = false
+                context.openBackgroundSettings(device)
+            }),
+        ),
+    )
+}
+
 @Composable
 internal fun StandardReminderHint(urgentStatus: UrgentCapabilityStatus) {
     val context = LocalContext.current
@@ -121,7 +205,7 @@ internal fun StandardReminderHint(urgentStatus: UrgentCapabilityStatus) {
                 R.string.delivery_hint_app -> context.openNotifications()
                 R.string.delivery_hint_channel -> context.openNotifications(ReminderAlarmScheduler.CHANNEL_STANDARD)
                 R.string.delivery_hint_exact -> ReminderAlarmScheduler.openExactAlarmSettings(context)
-                else -> context.openDeliverySettings(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}")))
+                else -> context.openDeliverySettings()
             }
         }.padding(horizontal = 16.dp, vertical = 10.dp),
     )
@@ -186,14 +270,13 @@ internal fun ReminderSettingsPage(background: Color) {
             GlasmioGroupedList {
                 GlasmioListRow(title = stringResource(R.string.delivery_app_battery), showTopSeparator = false,
                     detail = stringResource(if (status.restricted) R.string.delivery_restricted else R.string.delivery_review),
-                    onClick = { context.openDeliverySettings(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))) })
+                    onClick = { context.openDeliverySettings() })
                 GlasmioListRow(title = stringResource(R.string.delivery_optimization),
                     detail = stringResource(if (status.exempt) R.string.delivery_exempt else R.string.delivery_managed),
                     onClick = { context.openDeliverySettings(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) })
-                if (device == R.string.delivery_xiaomi) {
-                    GlasmioListRow(title = stringResource(R.string.delivery_autostart), onClick = {
-                        context.openDeliverySettings(Intent("miui.intent.action.OP_AUTO_START").setPackage("com.miui.securitycenter"))
-                    })
+                if (device != R.string.delivery_other) {
+                    val label = if (device == R.string.delivery_samsung) R.string.delivery_sleep else R.string.delivery_autostart
+                    GlasmioListRow(title = stringResource(label), onClick = { context.openBackgroundSettings(device) })
                 }
             }
             GlasmioGroupedTableFooter(stringResource(device))

@@ -50,6 +50,29 @@ class ReminderDeliveryTest {
         assertTrue(alarmEntries(listOf(list.copy(reminders = listOf(parent.copy(completed = true))))).isEmpty())
     }
 
+    @Test fun guideOnlyFollowsNewOrChangedTimesAndIsShownOnce() {
+        assertTrue(needsBackgroundGuide(item, null, shown = false))
+        assertTrue(needsBackgroundGuide(item, item.copy(timeEnabled = false), shown = false))
+        assertTrue(needsBackgroundGuide(item, item.copy(dueAt = due - 1), shown = false))
+        assertFalse(needsBackgroundGuide(item, item.copy(title = "Old title"), shown = false))
+        assertFalse(needsBackgroundGuide(item, null, shown = true))
+        assertFalse(needsBackgroundGuide(item.copy(urgent = true), null, shown = true))
+        for (invalid in listOf(item.copy(dateEnabled = false), item.copy(timeEnabled = false),
+            item.copy(dueAt = null), item.copy(completed = true))) {
+            assertFalse(needsBackgroundGuide(invalid, null, shown = false))
+        }
+    }
+
+    @Test fun guideWaitsForNotificationAccessAndRequiresRelevantDeviceOrRestriction() {
+        val xiaomi = backgroundGuide("Xiaomi", "Redmi")
+        assertTrue(shouldOfferBackgroundGuide(xiaomi, false, true, true))
+        assertTrue(shouldOfferBackgroundGuide(R.string.delivery_samsung, false, true, true))
+        assertFalse(shouldOfferBackgroundGuide(xiaomi, true, false, true))
+        assertFalse(shouldOfferBackgroundGuide(xiaomi, true, true, false))
+        assertFalse(shouldOfferBackgroundGuide(R.string.delivery_other, false, true, true))
+        assertTrue(shouldOfferBackgroundGuide(R.string.delivery_other, true, true, true))
+    }
+
     @Test fun deviceGuidanceUsesManufacturerOrBrand() {
         assertEquals(R.string.delivery_xiaomi, backgroundGuide("Xiaomi", "Redmi"))
         assertEquals(R.string.delivery_xiaomi, backgroundGuide("unknown", "POCO"))

@@ -12,6 +12,10 @@ The phone app targets API 37 and supports API 29 and above. Open **Settings → 
 
 ## Device-specific checks
 
+After a local save successfully schedules a new or changed reminder time, AirDone offers a one-time background settings guide for the device families below. Other devices see the guide only if Android reports restricted background activity. It waits for the editor and notification request to close, and skips the guide if app notifications or the relevant channel are disabled. A later eligible save can still show it. Sync, boot and automatic rescheduling do not trigger the prompt.
+
+Opening settings or dismissing the guide leaves the saved reminder intact. The same shortcut remains under **Notifications and alarms → Background activity**. Vendor screens are best-effort shortcuts and fall back to app details. Showing the guide does not establish that autostart is enabled.
+
 | Device | Review if notifications are delayed |
 | --- | --- |
 | Xiaomi, Redmi, POCO | [Background autostart](https://www.mi.com/global/support/faq/details/KA-497677/) and [battery settings](https://www.mi.com/global/support/faq/details/KA-538010/) |
@@ -21,6 +25,8 @@ The phone app targets API 37 and supports API 29 and above. Open **Settings → 
 | vivo, iQOO | [Background power usage](https://bbs.vivo.com/in/thread/11952) and autostart where available |
 
 ## Lock-screen verification
+
+On a fresh install, save a date-only item and check that no background guide opens. Save a future timed item, dismiss the guide and relaunch. Saving another timed item should not show it again. Check the manual shortcut, including the fallback on devices without the vendor activity.
 
 1. Allow notifications and the standard channel. Run the one-minute test, immediately lock the phone, and leave the app in the background. Do not force-stop it. Open the page afterward and compare scheduled time with callback time. A posted notification means Android accepted the request. It does not prove the user saw or heard it.
 2. Repeat with exact alarm access enabled, then with system alarm timing enabled. Check whether a status-bar alarm indicator appears. A standard reminder should never open the full-screen alarm.

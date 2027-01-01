@@ -361,6 +361,7 @@ internal class ReminderSelection {
     val effectiveShowCompleted = groupShowCompleted ?: list.showCompleted
     val colors = LocalGlassColors.current
     val context = LocalContext.current
+    val onReminderScheduled = LocalReminderScheduled.current
     // iOS Reminders uses a muted system fill for selected rows, not the bright
     // tinted glass that resulted from layering white over the backdrop.
     val selectedRowColor = if (colors.isDark) Color(0xFF353535) else Color(0xFFC7C7CC)
@@ -756,7 +757,9 @@ internal class ReminderSelection {
                     pendingMoveSuggestion = outcome.moveSuggestion
                 }
                 if (outcome.savedReminder.dateEnabled && outcome.savedReminder.dueAt != null) {
-                    ReminderAlarmScheduler.scheduleReminder(context, outcome.savedReminder, current.id)
+                    if (ReminderAlarmScheduler.scheduleReminder(context, outcome.savedReminder, current.id)) {
+                        onReminderScheduled(outcome.savedReminder, null)
+                    }
                 }
             }
             return created
