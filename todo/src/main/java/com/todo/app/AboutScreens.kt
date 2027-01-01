@@ -110,6 +110,7 @@ internal fun AboutScreen(
     onOpenICloudReminders: () -> Unit = {},
     onOpenSupportMatrix: () -> Unit = {},
     onOpenAccount: () -> Unit,
+    onOpenReminderSettings: () -> Unit = {},
     sidebarHomeActive: Boolean = false,
     sidebarHomeModeEnabled: Boolean = false,
     onSidebarHomeModeEnabledChange: (Boolean) -> Unit = {},
@@ -278,10 +279,7 @@ internal fun AboutScreen(
                     leading = { AboutRowIcon(Icons.Outlined.Notifications) },
                     leadingSpacing = 14.dp,
                     showTopSeparator = false,
-                    onClick = {
-                        ReminderAlarmScheduler.openAlarmOrNotificationSettings(
-                            context, ReminderAlarmScheduler.inspectUrgentCapabilities(context))
-                    },
+                    onClick = onOpenReminderSettings,
                 )
             }
             Spacer(Modifier.height(16.dp))

@@ -713,6 +713,7 @@ fun TodoApp() {
             val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
                 if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
                     AppUpdateController.resumeInstallIfPermitted(context)
+                    ReminderDelivery.onResume(context.applicationContext)
                     if (ICloudRemindersController.account != null && ICloudRemindersController.enabled) {
                         ICloudRemindersController.syncNow(context, silent = true)
                     }
@@ -2118,6 +2119,7 @@ fun TodoApp() {
                         }
                         route == "recently-deleted" -> stringResource(R.string.copy_main_activity_recently_deleted)
                         route == "settings/account" -> stringResource(R.string.account_title)
+                        route == "settings/reminders" -> stringResource(R.string.reminder_alarm_permissions)
                         route == "about" -> stringResource(R.string.settings_title)
                         route == "downloads" -> stringResource(R.string.dp_download_other_versions)
                         route == "sync" || route.startsWith("sync/") -> stringResource(syncPageTitle(route))
@@ -2483,6 +2485,8 @@ fun TodoApp() {
                                         }
                                     } else if (route == "widgets") {
                                         DesktopWidgetsScreen(pageBackgroundColor = tabPageBackground)
+                                    } else if (route == "settings/reminders") {
+                                        ReminderSettingsPage(tabPageBackground)
                                     } else if (route == "settings/account") {
                                         AccountSheet(
                                             visible = true,
@@ -2501,6 +2505,7 @@ fun TodoApp() {
                                             onOpenICloudReminders = { openRoute("icloud-reminders") },
                                             onOpenSupportMatrix = { openRoute("support-matrix") },
                                             onOpenAccount = { openRoute("settings/account") },
+                                            onOpenReminderSettings = { openRoute("settings/reminders") },
                                             sidebarHomeActive = isSidebarHomeActive,
                                             sidebarHomeModeEnabled = sidebarHomeModeEnabled,
                                             onSidebarHomeModeEnabledChange = { enabled ->
