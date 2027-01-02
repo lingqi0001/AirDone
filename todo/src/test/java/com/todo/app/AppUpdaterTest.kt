@@ -74,6 +74,18 @@ class AppUpdaterTest {
                   "size": 100
                 },
                 {
+                  "name": "notes-0.1.0-1.apk",
+                  "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/notes-v0.1.0/notes-0.1.0-1.apk",
+                  "size": 11111111,
+                  "digest": "sha256:${"b".repeat(64)}"
+                },
+                {
+                  "name": "reminders-wear-20001.apk",
+                  "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/v1.0.8/reminders-wear-20001.apk",
+                  "size": 22222222,
+                  "digest": "sha256:${"c".repeat(64)}"
+                },
+                {
                   "name": "chrono-reminders-1.0.8-10006.apk",
                   "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/v1.0.8/chrono-reminders-1.0.8-10006.apk",
                   "size": 39123456,

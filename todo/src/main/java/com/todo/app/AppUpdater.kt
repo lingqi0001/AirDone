@@ -253,11 +253,24 @@ internal object AppUpdater {
             val a = assets.optJSONObject(i) ?: continue
             val name = a.optString("name").trim()
             if (!name.endsWith(".apk", ignoreCase = true)) continue
-            apkName = name
-            apkUrl = a.optString("browser_download_url").trim()
-            sizeBytes = a.optLong("size", 0L).coerceAtLeast(0L)
-            sha256 = a.optString("digest").trim().removePrefix("sha256:").lowercase(Locale.ROOT)
-            break
+            val lower = name.lowercase(Locale.ROOT)
+            if (lower.startsWith("notes-") || lower.contains("wear")) continue
+            val candidateUrl = a.optString("browser_download_url").trim()
+            val candidateSize = a.optLong("size", 0L).coerceAtLeast(0L)
+            val candidateSha = a.optString("digest").trim().removePrefix("sha256:").lowercase(Locale.ROOT)
+            if (lower.startsWith("chrono-reminders-")) {
+                apkName = name
+                apkUrl = candidateUrl
+                sizeBytes = candidateSize
+                sha256 = candidateSha
+                break
+            }
+            if (apkName.isEmpty()) {
+                apkName = name
+                apkUrl = candidateUrl
+                sizeBytes = candidateSize
+                sha256 = candidateSha
+            }
         }
         val versionCode = APK_VERSION_CODE_REGEX.find(apkName)?.groupValues?.get(1)?.toIntOrNull()
             ?: BODY_VERSION_CODE_REGEX.find(body)?.groupValues?.get(1)?.toIntOrNull()

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="promo_download_notes_title">Android 版メモをダウンロード</string>
+    <string name="promo_download_notes_subtitle">Apple iCloud メモと同期する Android アプリ</string>
+</resources>
