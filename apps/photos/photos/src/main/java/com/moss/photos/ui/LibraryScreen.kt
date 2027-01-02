@@ -40,9 +40,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -64,7 +67,7 @@ import io.github.neoruaa.glasmio.glass.GlassSurfaceStyle
 import io.github.neoruaa.glasmio.glass.GlasmioBackdropProvider
 import io.github.neoruaa.glasmio.glass.progressiveBlurBackdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.LayerBackdrop
-import io.github.neoruaa.glasmio.glass.render.backdrops.layerBackdrop
+import io.github.neoruaa.glasmio.glass.render.backdrops.conditionalLayerBackdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.rememberCanvasBackdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
 import io.github.neoruaa.glasmio.glass.scrollEdgeContentFade
@@ -140,6 +143,7 @@ fun LibraryScreen(
     val morphState = rememberPhotoGridPinchMorphState()
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val densityObj = LocalDensity.current
 
     val activeDownloads by PhotoImageLoader.activeCloudDownloads.collectAsState()
@@ -200,6 +204,7 @@ fun LibraryScreen(
         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         animateZoomGridToAsset(
             scope = scope,
+            context = context,
             state = morphState,
             gridState = gridState,
             assets = filteredAssets,
@@ -246,8 +251,6 @@ fun LibraryScreen(
         Box(
             Modifier
                 .fillMaxSize()
-                .layerBackdrop(gridBlurBackdrop, reuseContent = true)
-                .trackBackdropPosition(gridBlurBackdrop)
                 .background(canvasBg)
                 .pinchGridMorphGesture(
                     state = morphState,
@@ -277,6 +280,12 @@ fun LibraryScreen(
                     verticalArrangement = Arrangement.spacedBy(spacing),
                     modifier = Modifier
                         .fillMaxSize()
+                        .conditionalLayerBackdrop(
+                            backdrop = gridBlurBackdrop,
+                            captureEnabled = showTopBlur && !morphState.active,
+                            maxCaptureHeight = statusBarTop + 74.dp + 32.dp,
+                        )
+                        .trackBackdropPosition(gridBlurBackdrop)
                         .scrollEdgeContentFade(
                             progress = { topSoftEdgeProgress },
                             headerHeight = statusBarTop + 74.dp,
@@ -431,9 +440,13 @@ fun LibraryScreen(
                 ) {
                     Text(
                         text = gridColumnShortLabel(liveCols),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.content,
+                        style = TextStyle(
+                            fontSize = 13.sp,
+                            lineHeight = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.content,
+                            platformStyle = PlatformTextStyle(includeFontPadding = false),
+                        ),
                         modifier = Modifier.padding(horizontal = 12.dp),
                     )
                 }
@@ -536,9 +549,13 @@ private fun VisibleYearsOverlay(
                 ) {
                     Text(
                         text = "${year}年",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.content,
+                        style = TextStyle(
+                            fontSize = 13.sp,
+                            lineHeight = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.content,
+                            platformStyle = PlatformTextStyle(includeFontPadding = false),
+                        ),
                         modifier = Modifier.padding(horizontal = 8.dp),
                     )
                 }

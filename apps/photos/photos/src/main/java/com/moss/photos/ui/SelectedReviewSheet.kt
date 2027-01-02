@@ -9,18 +9,19 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -29,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,11 +45,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.kyant.capsule.ContinuousRoundedRectangle
 import com.moss.photos.data.PhotoAsset
 import com.moss.photos.data.PhotoImageLoader
 import com.moss.photos.data.rememberAssetFullRequest
-import com.moss.photos.data.rememberAssetThumbRequest
 import io.github.neoruaa.glasmio.core.GlasmioTheme
 import io.github.neoruaa.glasmio.core.IosTypography
 import io.github.neoruaa.glasmio.glass.GlassEmphasis
@@ -139,26 +139,24 @@ fun SelectedReviewSheet(
     ) {
         val sheetPadding = LocalGlasmioSheetContentPadding.current
         if (selectedAssets.isEmpty()) return@GlasmioBottomSheet
+        val bottomInset = sheetPadding.calculateBottomPadding()
+        var currentSinglePage by remember(visible) { mutableIntStateOf(safeIndex) }
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(
-                    top = sheetPadding.calculateTopPadding(),
-                    bottom = sheetPadding.calculateBottomPadding() + 12.dp,
-                ),
-        ) {
+        Box(modifier = Modifier.fillMaxSize()) {
             AnimatedContent(
                 targetState = singleMode,
                 transitionSpec = { fadeIn() togetherWith fadeOut() },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.fillMaxSize(),
                 label = "selectedReviewMode",
             ) { isSingle ->
                 if (!isSingle) {
                     LazyVerticalGrid(
                         state = gridState,
                         columns = GridCells.Fixed(3),
-                        contentPadding = PaddingValues(vertical = 2.dp),
+                        contentPadding = PaddingValues(
+                            top = sheetPadding.calculateTopPadding() + 2.dp,
+                            bottom = bottomInset + 84.dp,
+                        ),
                         horizontalArrangement = Arrangement.spacedBy(2.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                         modifier = Modifier.fillMaxSize(),
@@ -173,6 +171,7 @@ fun SelectedReviewSheet(
                                 cornerRadius = 0.dp,
                                 onClick = {
                                     focusedIndex = idx
+                                    currentSinglePage = idx
                                     singleMode = true
                                 },
                                 onLongClick = { onToggleSelect(asset.id) },
@@ -181,94 +180,106 @@ fun SelectedReviewSheet(
                     }
                 } else {
                     val pagerState = rememberPagerState(initialPage = safeIndex) { selectedAssets.size }
-                    focusedIndex = pagerState.currentPage.coerceIn(0, selectedAssets.lastIndex)
+                    LaunchedEffect(pagerState.currentPage) {
+                        val clamped = pagerState.currentPage.coerceIn(0, selectedAssets.lastIndex)
+                        focusedIndex = clamped
+                        currentSinglePage = clamped
+                    }
 
-                    Column(Modifier.fillMaxSize()) {
+                    Box(modifier = Modifier.fillMaxSize()) {
                         HorizontalPager(
                             state = pagerState,
                             modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth(),
+                                .fillMaxSize()
+                                .padding(
+                                    top = sheetPadding.calculateTopPadding(),
+                                    bottom = bottomInset + 126.dp,
+                                ),
                         ) { page ->
                             val asset = selectedAssets[page]
-                            Box(modifier = Modifier.fillMaxSize()) {
-                                AsyncImage(
-                                    model = rememberAssetFullRequest(asset, 1440),
-                                    imageLoader = PhotoImageLoader.get(context),
-                                    contentDescription = asset.filename,
-                                    contentScale = ContentScale.Fit,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.BottomEnd)
-                                        .padding(16.dp)
-                                        .size(28.dp)
-                                        .clip(CircleShape)
-                                        .background(colors.accent)
-                                        .border(2.dp, Color.White, CircleShape)
-                                        .clickable { onToggleSelect(asset.id) },
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    SfIcon("checkmark", "取消选择", size = 14.dp, tint = Color.White)
+                            val initialAspect = if (asset.width > 0 && asset.height > 0) {
+                                (asset.width.toFloat() / asset.height.toFloat()).coerceIn(0.2f, 5f)
+                            } else 1f
+                            var resolvedAspect by remember(asset.id) { mutableFloatStateOf(initialAspect) }
+
+                            BoxWithConstraints(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                val boxW = maxWidth
+                                val boxH = maxHeight
+                                val boxAspect = if (boxH.value > 0f) boxW.value / boxH.value else 1f
+                                val fittedW = if (resolvedAspect >= boxAspect) boxW else boxH * resolvedAspect
+                                val fittedH = if (resolvedAspect >= boxAspect) boxW / resolvedAspect else boxH
+
+                                Box(modifier = Modifier.size(width = fittedW, height = fittedH)) {
+                                    AsyncImage(
+                                        model = rememberAssetFullRequest(asset, 1440),
+                                        imageLoader = PhotoImageLoader.get(context),
+                                        contentDescription = asset.filename,
+                                        contentScale = ContentScale.Fit,
+                                        onSuccess = { state ->
+                                            val sz = state.painter.intrinsicSize
+                                            if (sz.width > 1f && sz.height > 1f) {
+                                                resolvedAspect = (sz.width / sz.height).coerceIn(0.2f, 5f)
+                                            }
+                                        },
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .align(Alignment.BottomEnd)
+                                            .padding(10.dp)
+                                            .size(28.dp)
+                                            .clip(CircleShape)
+                                            .background(colors.accent)
+                                            .border(2.dp, Color.White, CircleShape)
+                                            .clickable { onToggleSelect(asset.id) },
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        SfIcon("checkmark", "取消选择", size = 14.dp, tint = Color.White)
+                                    }
                                 }
                             }
                         }
 
-                        val stripShape = ContinuousRoundedRectangle(5.dp)
-                        LazyRow(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
-                            contentPadding = PaddingValues(horizontal = 20.dp),
-                        ) {
-                            itemsIndexed(selectedAssets, key = { _, it -> "strip:${it.id}" }) { idx, asset ->
-                                val active = idx == pagerState.currentPage
-                                AsyncImage(
-                                    model = rememberAssetThumbRequest(asset, 256),
-                                    imageLoader = PhotoImageLoader.get(context),
-                                    contentDescription = null,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier
-                                        .size(width = if (active) 44.dp else 32.dp, height = 44.dp)
-                                        .clip(stripShape)
-                                        .border(
-                                            width = if (active) 2.dp else 0.dp,
-                                            color = if (active) colors.accent else Color.Transparent,
-                                            shape = stripShape,
-                                        )
-                                        .clickable {
-                                            scope.launch { pagerState.animateScrollToPage(idx) }
-                                        },
-                                )
-                            }
+                        if (selectedAssets.size > 1) {
+                            PhotoFilmstripScrubber(
+                                assets = selectedAssets,
+                                currentPage = pagerState.currentPage.coerceIn(0, selectedAssets.lastIndex),
+                                onScrubToPage = { idx ->
+                                    if (idx != pagerState.currentPage) {
+                                        scope.launch { pagerState.scrollToPage(idx) }
+                                    }
+                                },
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .fillMaxWidth()
+                                    .padding(bottom = bottomInset + 74.dp),
+                            )
                         }
                     }
                 }
             }
 
-            Box(
+            // Floating transparent Liquid Glass button — zero gray slab underneath.
+            GlasmioButton(
+                onClick = {
+                    onClearAll()
+                    onDismiss()
+                },
+                size = GlasmioButtonSize.Large,
+                style = GlassSurfaceStyle.Navigation,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp, bottom = 4.dp),
-                contentAlignment = Alignment.Center,
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = bottomInset + 16.dp),
             ) {
-                GlasmioButton(
-                    onClick = {
-                        onClearAll()
-                        onDismiss()
-                    },
-                    size = GlasmioButtonSize.Large,
-                    style = GlassSurfaceStyle.Navigation,
-                ) {
-                    Text(
-                        text = "取消全选",
-                        style = IosTypography.body,
-                        fontWeight = FontWeight.Medium,
-                        color = colors.content,
-                    )
-                }
+                Text(
+                    text = "取消全选",
+                    style = IosTypography.body,
+                    fontWeight = FontWeight.Medium,
+                    color = colors.content,
+                )
             }
         }
     }

@@ -11,6 +11,7 @@ import android.util.Size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import coil3.ImageLoader
@@ -128,6 +129,14 @@ object PhotoImageLoader {
     val prefetchInFlight: StateFlow<Boolean> = _prefetchInFlight.asStateFlow()
     private val _lastCloudError = MutableStateFlow<String?>(null)
     val lastCloudError: StateFlow<String?> = _lastCloudError.asStateFlow()
+
+    fun clearMissingKey(rawId: String, size: PSize) {
+        val k = key(rawId, size)
+        MISSING_UNTIL_MS.remove(k)
+        if (size == PSize.FULL) {
+            KNOWN_CACHED_KEYS.remove(k)
+        }
+    }
 
     fun resetErrorCount() {
         failedCounter.set(0)
@@ -522,11 +531,22 @@ internal suspend fun loadLocalThumbnailFast(
         cont.invokeOnCancellation { signal.cancel() }
         val bmp = try {
             val raw = context.contentResolver.loadThumbnail(uri, Size(sizePx, sizePx), signal)
-            if (preferRgb565 && raw.config != Bitmap.Config.RGB_565 && !raw.hasAlpha()) {
-                val converted = raw.copy(Bitmap.Config.RGB_565, false)
+            val isHardware = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O &&
+                raw.config == Bitmap.Config.HARDWARE
+            val targetConfig = when {
+                preferRgb565 && !raw.hasAlpha() -> Bitmap.Config.RGB_565
+                isHardware -> Bitmap.Config.ARGB_8888
+                else -> null
+            }
+            if (targetConfig != null && raw.config != targetConfig) {
+                val converted = raw.copy(targetConfig, false)
                 if (converted != null) {
                     raw.recycle()
                     converted
+                } else if (isHardware) {
+                    // Never leak a HARDWARE bitmap that would turn black in software Canvas draws.
+                    raw.recycle()
+                    decodeLocalFallback(context, uri, sizePx, preferRgb565)
                 } else {
                     raw
                 }
@@ -586,6 +606,10 @@ object MicroThumbCache {
         }
     }
 
+    // Batched contiguous RGB_565 row strips for 30-column Canvas drawing (1 GPU draw per row instead of 30).
+    // Each 30-col strip is 1440x48 RGB_565 = 135 KB; 64 strips ≈ 8.6 MB max.
+    private val rowStripCache = object : LruCache<String, ImageBitmap>(64) {}
+
     private val inFlight = ConcurrentHashMap<String, Deferred<ImageBitmap?>>()
     private val shardDirs = arrayOfNulls<File>(256)
 
@@ -616,8 +640,40 @@ object MicroThumbCache {
 
     fun getCached(assetId: String): ImageBitmap? = cache.get(assetId)
 
+    fun getCachedRowStrip(rowKey: String): ImageBitmap? = rowStripCache.get(rowKey)
+
+    fun buildAndCacheRowStrip(rowKey: String, columns: Int, tiles: Array<ImageBitmap?>): ImageBitmap? {
+        rowStripCache.get(rowKey)?.let { return it }
+        if (tiles.isEmpty() || columns <= 0) return null
+        // Only bake full-row strips once every tile in the row is available in RAM.
+        if (tiles.any { it == null }) return null
+        return runCatching {
+            val stripW = columns * MICRO_PX
+            val out = Bitmap.createBitmap(stripW, MICRO_PX, Bitmap.Config.RGB_565)
+            val canvas = android.graphics.Canvas(out)
+            val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
+            val srcRect = android.graphics.Rect()
+            val dstRect = android.graphics.Rect(0, 0, MICRO_PX, MICRO_PX)
+            for (i in tiles.indices) {
+                val img = tiles[i] ?: continue
+                val bmp = img.asAndroidBitmap()
+                if (bmp.isRecycled) return null
+                val bw = bmp.width
+                val bh = bmp.height
+                val side = minOf(bw, bh).coerceAtLeast(1)
+                val sx = (bw - side) / 2
+                val sy = (bh - side) / 2
+                srcRect.set(sx, sy, sx + side, sy + side)
+                dstRect.set(i * MICRO_PX, 0, (i + 1) * MICRO_PX, MICRO_PX)
+                canvas.drawBitmap(bmp, srcRect, dstRect, paint)
+            }
+            out.asImageBitmap().also { rowStripCache.put(rowKey, it) }
+        }.getOrNull()
+    }
+
     fun clear() {
         cache.evictAll()
+        rowStripCache.evictAll()
         GridThumbPool.clear()
     }
 
@@ -650,21 +706,32 @@ object MicroThumbCache {
     }
 
     private fun cropScaleToMicroRgb565(src: Bitmap): Bitmap {
-        val sw = src.width
-        val sh = src.height
-        val side = minOf(sw, sh).coerceAtLeast(1)
-        val sx = (sw - side) / 2
-        val sy = (sh - side) / 2
-        val out = Bitmap.createBitmap(MICRO_PX, MICRO_PX, Bitmap.Config.RGB_565)
-        val canvas = android.graphics.Canvas(out)
-        val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
-        canvas.drawBitmap(
-            src,
-            android.graphics.Rect(sx, sy, sx + side, sy + side),
-            android.graphics.Rect(0, 0, MICRO_PX, MICRO_PX),
-            paint,
-        )
-        return out
+        val isHardware = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O &&
+            src.config == Bitmap.Config.HARDWARE
+        val softwareSrc = if (isHardware) {
+            src.copy(Bitmap.Config.ARGB_8888, false) ?: src
+        } else {
+            src
+        }
+        return try {
+            val sw = softwareSrc.width
+            val sh = softwareSrc.height
+            val side = minOf(sw, sh).coerceAtLeast(1)
+            val sx = (sw - side) / 2
+            val sy = (sh - side) / 2
+            val out = Bitmap.createBitmap(MICRO_PX, MICRO_PX, Bitmap.Config.RGB_565)
+            val canvas = android.graphics.Canvas(out)
+            val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
+            canvas.drawBitmap(
+                softwareSrc,
+                android.graphics.Rect(sx, sy, sx + side, sy + side),
+                android.graphics.Rect(0, 0, MICRO_PX, MICRO_PX),
+                paint,
+            )
+            out
+        } finally {
+            if (softwareSrc !== src) softwareSrc.recycle()
+        }
     }
 
     suspend fun getOrLoad(context: Context, asset: PhotoAsset, lowPriority: Boolean = false): ImageBitmap? {

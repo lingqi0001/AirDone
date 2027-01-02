@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -39,6 +40,8 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.moss.photos.data.MicroThumbCache
 import com.moss.photos.data.PhotoAsset
+import com.moss.photos.data.PhotoImageLoader
+import com.moss.photos.data.buildAssetThumbRequest
 import com.moss.photos.data.getCachedGridImageBitmap
 import io.github.neoruaa.glasmio.core.LocalGlassColors
 import kotlinx.coroutines.CoroutineScope
@@ -82,6 +85,10 @@ class PhotoGridPinchMorphState {
 
     /** True while fingers are actively pinching (false during release settle spring). */
     var isPinching by mutableStateOf(false)
+        internal set
+
+    /** True during the final handoff frames so drawContent() renders underneath before overlay drops. */
+    var isSettlingHandoff by mutableStateOf(false)
         internal set
 
     /** Continuous zoom coordinate across PhotoGridZoomLevels [0f..4f] (with rubber-band outside bounds). */
@@ -213,6 +220,7 @@ fun Modifier.pinchGridMorphGesture(
     val latestColumns by rememberUpdatedState(currentColumns)
     val latestOnCommitColumns by rememberUpdatedState(onCommitColumns)
     val densityObj = LocalDensity.current
+    val context = LocalContext.current
     val density = densityObj.density
     val topPaddingPx = with(densityObj) { topPaddingDp.toPx() }
     val bottomPaddingPx = with(densityObj) { bottomPaddingDp.toPx() }
@@ -363,6 +371,7 @@ fun Modifier.pinchGridMorphGesture(
                     state.isPinching = false
                     launchSettleAndHandoff(
                         scope = scope,
+                        context = context,
                         state = state,
                         gridState = gridState,
                         assets = latestAssets,
@@ -384,6 +393,7 @@ fun Modifier.pinchGridMorphGesture(
                 state.isPinching = false
                 launchSettleAndHandoff(
                     scope = scope,
+                    context = context,
                     state = state,
                     gridState = gridState,
                     assets = latestAssets,
@@ -410,6 +420,7 @@ fun Modifier.pinchGridMorphGesture(
  */
 fun animateZoomGridToAsset(
     scope: CoroutineScope,
+    context: android.content.Context,
     state: PhotoGridPinchMorphState,
     gridState: LazyGridState,
     assets: List<PhotoAsset>,
@@ -443,10 +454,22 @@ fun animateZoomGridToAsset(
 
     state.settleJob?.cancel()
     state.isPinching = false
+    state.isSettlingHandoff = false
     state.focalAssetIndex = clampedFocal
     state.zoomPos = startStopIdx.toFloat()
     state.focalAnchorY = startAnchorY
     state.active = true
+
+    // Pre-enqueue Coil sharp thumbnails during the zoom spring so 5-col tiles are ready on landing.
+    if (targetColumns <= 5) {
+        val loader = PhotoImageLoader.get(context)
+        val thumbPx = if (targetColumns == 1) viewportW.toInt().coerceIn(720, 1080) else 256
+        val lo = (clampedFocal - 30).coerceAtLeast(0)
+        val hi = (clampedFocal + 30).coerceAtMost(assets.lastIndex)
+        for (i in lo..hi) {
+            loader.enqueue(buildAssetThumbRequest(context, assets[i], thumbPx))
+        }
+    }
 
     val targetCellW = stopCellWidthPx(viewportW, targetColumns, density)
     val targetSpacing = stopSpacingPx(targetColumns, density)
@@ -481,6 +504,7 @@ fun animateZoomGridToAsset(
         state.zoomPos = targetZ
         state.focalAnchorY = targetFocalY
 
+        state.isSettlingHandoff = true
         onCommitColumns(targetColumns)
         withFrameNanos { }
 
@@ -500,15 +524,17 @@ fun animateZoomGridToAsset(
             gridState.scrollToItem(targetItemIdx, offsetInRow)
         }
 
-        withFrameNanos { }
-        withFrameNanos { }
+        // Hold 3 frames while drawContent() underneath uploads & renders visible tiles -> zero flash/black!
+        repeat(3) { withFrameNanos { } }
         state.active = false
+        state.isSettlingHandoff = false
         state.localBitmapPool.clear()
     }
 }
 
 private fun launchSettleAndHandoff(
     scope: CoroutineScope,
+    context: android.content.Context,
     state: PhotoGridPinchMorphState,
     gridState: LazyGridState,
     assets: List<PhotoAsset>,
@@ -560,6 +586,16 @@ private fun launchSettleAndHandoff(
     val targetZ = targetStopIdx.toFloat()
 
     state.settleJob?.cancel()
+    state.isSettlingHandoff = false
+    if (targetCols <= 5 && assets.isNotEmpty()) {
+        val loader = PhotoImageLoader.get(context)
+        val thumbPx = if (targetCols == 1) viewportW.toInt().coerceIn(720, 1080) else 256
+        val lo = (focalIdx - 30).coerceAtLeast(0)
+        val hi = (focalIdx + 30).coerceAtMost(assets.lastIndex)
+        for (i in lo..hi) {
+            loader.enqueue(buildAssetThumbRequest(context, assets[i], thumbPx))
+        }
+    }
     state.settleJob = scope.launch {
         animate(
             initialValue = 0f,
@@ -572,7 +608,8 @@ private fun launchSettleAndHandoff(
         state.zoomPos = targetZ
         state.focalAnchorY = targetFocalY
 
-        // 1. Commit new column count FIRST and wait 1 frame so LazyVerticalGrid recomposes with new GridCells.Fixed
+        // 1. Commit new column count FIRST with drawContent() enabled underneath during handoff.
+        state.isSettlingHandoff = true
         if (targetCols != currentColumns) {
             onCommitColumns(targetCols)
             withFrameNanos { }
@@ -595,10 +632,10 @@ private fun launchSettleAndHandoff(
             gridState.scrollToItem(targetItemIdx, offsetInRow)
         }
 
-        // 3. Hold overlay for 2 frames while LazyVerticalGrid finishes measuring & painting -> ZERO blink/flash!
-        withFrameNanos { }
-        withFrameNanos { }
+        // 3. Hold overlay for 3 frames while LazyVerticalGrid finishes measuring, drawing & uploading -> ZERO blink/black!
+        repeat(3) { withFrameNanos { } }
         state.active = false
+        state.isSettlingHandoff = false
         state.localBitmapPool.clear()
     }
 }
@@ -671,6 +708,9 @@ fun Modifier.drawPinchGridMorphOverlay(
         if (!state.active || latestAssets.isEmpty()) {
             drawContent()
             return@drawWithContent
+        }
+        if (state.isSettlingHandoff) {
+            drawContent()
         }
 
         val list = latestAssets
@@ -756,6 +796,7 @@ fun Modifier.drawPinchGridMorphOverlay(
                     dstOffset = IntOffset(leftPx, topPx),
                     dstSize = IntSize(dstSizeInt, dstSizeInt),
                     alpha = alpha,
+                    filterQuality = FilterQuality.Low,
                 )
             } else {
                 drawRect(

@@ -863,33 +863,81 @@ class PhotosRepository(private val appContext: Context) {
     }
 
     suspend fun shareAssets(context: Context, assets: List<PhotoAsset>) {
+        if (assets.isEmpty()) {
+            showTransientNotice("请先选择要分享的照片", isError = true)
+            return
+        }
+        val needsCloudDownload = assets.any { asset ->
+            asset.source == PhotoSource.ICLOUD &&
+                !PhotoImageLoader.hasCachedFile(context, asset.rawId, if (asset.isVideo) PSize.VIDEO else PSize.MEDIUM) &&
+                !PhotoImageLoader.hasCachedFile(context, asset.rawId, PSize.FULL)
+        }
+        if (needsCloudDownload) {
+            showTransientNotice("正在准备分享…")
+        }
         val uris = withContext(Dispatchers.IO) {
             assets.mapNotNull { asset ->
-                if (asset.source == PhotoSource.LOCAL) {
-                    asset.localUri
-                } else {
-                    val size = if (asset.isVideo) PSize.VIDEO else PSize.MEDIUM
-                    val file = PhotoImageLoader.fetchCloudFile(context, asset.rawId, size, asset.isVideo)
-                        ?: return@mapNotNull null
-                    val ext = if (asset.isVideo) "mp4" else "jpg"
-                    val shareDir = File(context.cacheDir, "share").apply { mkdirs() }
-                    val copy = File(shareDir, "${asset.rawId.hashCode() and Int.MAX_VALUE}.$ext")
-                    file.copyTo(copy, overwrite = true)
-                    FileProvider.getUriForFile(context, "${context.packageName}.share", copy)
-                }
+                runCatching {
+                    if (asset.source == PhotoSource.LOCAL) {
+                        asset.localUri
+                    } else {
+                        val file = if (asset.isVideo) {
+                            PhotoImageLoader.fetchCloudFile(context, asset.rawId, PSize.VIDEO, isVideo = true)
+                        } else {
+                            PhotoImageLoader.fetchCloudFile(context, asset.rawId, PSize.MEDIUM, false)
+                                ?: PhotoImageLoader.fetchCloudFile(context, asset.rawId, PSize.FULL, false)
+                                ?: PhotoImageLoader.fetchCloudFile(context, asset.rawId, PSize.ORIGINAL, false)
+                                ?: PhotoImageLoader.fetchCloudFile(context, asset.rawId, PSize.THUMB, false)
+                        } ?: return@mapNotNull null
+                        val ext = if (asset.isVideo) "mp4" else "jpg"
+                        val shareDir = File(context.cacheDir, "share").apply { mkdirs() }
+                        val copy = File(shareDir, "${asset.rawId.hashCode() and Int.MAX_VALUE}.$ext")
+                        file.copyTo(copy, overwrite = true)
+                        FileProvider.getUriForFile(context, "${context.packageName}.share", copy)
+                    }
+                }.onFailure { err ->
+                    Log.w(SYNC_TAG, "shareAssets failed for ${asset.id}: ${err.message}")
+                }.getOrNull()
             }
         }
-        if (uris.isEmpty()) return
-        val intent = if (uris.size == 1) {
-            Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uris[0]).setType("*/*")
+        if (uris.isEmpty()) {
+            showTransientNotice("分享失败：无法获取照片文件，请检查网络", isError = true)
+            return
+        }
+        val allImages = assets.all { !it.isVideo }
+        val allVideos = assets.all { it.isVideo }
+        val mimeType = when {
+            allImages -> "image/*"
+            allVideos -> "video/*"
+            else -> "*/*"
+        }
+        val clip = android.content.ClipData.newUri(context.contentResolver, "Photos", uris[0]).apply {
+            for (i in 1 until uris.size) {
+                addItem(android.content.ClipData.Item(uris[i]))
+            }
+        }
+        val sendIntent = if (uris.size == 1) {
+            Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uris[0]).setType(mimeType)
         } else {
             Intent(Intent.ACTION_SEND_MULTIPLE)
                 .putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
-                .setType("*/*")
+                .setType(mimeType)
         }.apply {
+            clipData = clip
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(intent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        val chooser = Intent.createChooser(sendIntent, null).apply {
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            if (context !is android.app.Activity) {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        }
+        runCatching {
+            context.startActivity(chooser)
+        }.onFailure { err ->
+            Log.w(SYNC_TAG, "shareAssets chooser launch failed: ${err.message}")
+            showTransientNotice("无法打开系统分享面板", isError = true)
+        }
     }
 
     private fun loadCloudIndex(

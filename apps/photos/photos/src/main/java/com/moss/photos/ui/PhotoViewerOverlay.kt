@@ -27,7 +27,6 @@ import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
-import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,9 +48,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.ScrollState
@@ -63,6 +59,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -83,6 +80,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -119,7 +117,6 @@ import com.moss.photos.data.PhotoAsset
 import com.moss.photos.data.PhotoImageLoader
 import com.moss.photos.data.PhotoSource
 import com.moss.photos.data.rememberAssetFullRequest
-import com.moss.photos.data.rememberAssetThumbRequest
 import com.moss.photos.theme.PhotosPalette
 import com.moss.photos.theme.PhotosTheme
 import io.github.neoruaa.glasmio.core.GlasmioTheme
@@ -334,8 +331,8 @@ fun PhotoViewerOverlay(
     val liveModeByAssetId = remember { mutableStateMapOf<String, LivePhotoMode>() }
     var livePlaying by remember { mutableStateOf(false) }
     var liveLoading by remember { mutableStateOf(false) }
-    var fullResLoading by remember { mutableStateOf(false) }
-    var fullResError by remember { mutableStateOf(false) }
+    val fullResLoadingByAssetId = remember { mutableStateMapOf<String, Boolean>() }
+    val fullResErrorByAssetId = remember { mutableStateMapOf<String, Boolean>() }
     var fullResRetryToken by remember { mutableStateOf(0) }
 
     // Synchronous float progress for 120fps Info panel enter/exit (0f = fullscreen, 1f = Info view).
@@ -489,6 +486,9 @@ fun PhotoViewerOverlay(
         }
 
         val currentAsset = assets[pagerState.currentPage.coerceIn(0, assets.lastIndex)]
+        val fullResLoading = fullResLoadingByAssetId[currentAsset.id]
+            ?: (currentAsset.source == PhotoSource.ICLOUD && !currentAsset.isVideo)
+        val fullResError = fullResErrorByAssetId[currentAsset.id] ?: false
 
         // Reset live playback & zoom state when swiping to another page
         LaunchedEffect(currentAsset.id) {
@@ -496,8 +496,6 @@ fun PhotoViewerOverlay(
             liveLoading = false
             liveModeMenuOpen = false
             currentPageZoomed = false
-            fullResLoading = currentAsset.source == PhotoSource.ICLOUD && !currentAsset.isVideo
-            fullResError = false
         }
 
         // On-demand universal Android Motion Photo detection (Xiaomi/Redmi, Pixel, Samsung, OPPO, vivo, Huawei)
@@ -593,10 +591,16 @@ fun PhotoViewerOverlay(
             }
         }
 
-        // Safety net if a scroll gesture is cancelled without delivering onPreFling.
-        LaunchedEffect(infoScrollState.isScrollInProgress, infoOpen, infoDragging) {
-            if (!infoScrollState.isScrollInProgress && !infoDragging && infoOpen && infoProgressValue < 0.998f) {
-                val targetOpen = infoProgressValue >= 0.78f
+        // Safety net ONLY if a nested scroll-close gesture is cancelled without delivering onPreFling
+        // and no explicit spring animation (e.g. Info button tap or drag release) is currently running.
+        LaunchedEffect(infoScrollState.isScrollInProgress, infoDragging) {
+            if (!infoScrollState.isScrollInProgress &&
+                !infoDragging &&
+                infoAnimJob?.isActive != true &&
+                infoProgressValue > 0.002f &&
+                infoProgressValue < 0.998f
+            ) {
+                val targetOpen = if (infoOpen) infoProgressValue >= 0.78f else infoProgressValue >= 0.12f
                 setInfoOpen(targetOpen, 0f)
             }
         }
@@ -656,7 +660,7 @@ fun PhotoViewerOverlay(
                             var dragMode = VerticalDragMode.NONE
                             var totalDragY = 0f
                             val dismissThresholdPx = with(density) { 88.dp.toPx() }
-                            val flickVelocityPx = with(density) { 480.dp.toPx() }
+                            val flickVelocityPx = with(density) { 300.dp.toPx() }
                             detectVerticalDragGestures(
                                 onDragStart = {
                                     velocityTracker.resetTracking()
@@ -702,7 +706,7 @@ fun PhotoViewerOverlay(
                                             val shouldOpen = when {
                                                 velocityY < -flickVelocityPx -> true
                                                 velocityY > flickVelocityPx -> false
-                                                else -> infoProgressValue > 0.20f
+                                                else -> infoProgressValue > 0.12f
                                             }
                                             val releaseVel = -velocityY / infoTravelPx
                                             setInfoOpen(shouldOpen, releaseVel)
@@ -896,9 +900,14 @@ fun PhotoViewerOverlay(
                                     if (isCurrent) currentPageZoomed = zoomed
                                 },
                                 onFullResStateChanged = { loading, error ->
-                                    if (isCurrent) {
-                                        fullResLoading = loading
-                                        fullResError = error
+                                    if (error) {
+                                        fullResLoadingByAssetId[asset.id] = false
+                                        fullResErrorByAssetId[asset.id] = true
+                                    } else if (!loading) {
+                                        fullResLoadingByAssetId[asset.id] = false
+                                        fullResErrorByAssetId[asset.id] = false
+                                    } else if (fullResErrorByAssetId[asset.id] != true) {
+                                        fullResLoadingByAssetId[asset.id] = true
                                     }
                                 },
                                 onLivePlayingChanged = { playing ->
@@ -1222,15 +1231,16 @@ fun PhotoViewerOverlay(
 
                 // Subtle iOS Photos indicator whenever an iCloud photo is still displaying its thumbnail
                 // placeholder (original/HD not yet downloaded) or failed to fetch the full image.
+                // Errors stay visible regardless of chrome toggle so failures never silently vanish.
                 AnimatedVisibility(
                     visible = !currentAsset.isVideo && currentAsset.source == PhotoSource.ICLOUD &&
-                        (fullResLoading || fullResError) && !showInfoLayer && chromeAlpha > 0.02f,
+                        !showInfoLayer && (fullResError || (fullResLoading && chromeAlpha > 0.02f)),
                     enter = fadeIn(tween(180)),
                     exit = fadeOut(tween(180)),
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(
-                            bottom = if (showBottomChrome) navBarBottom + 122.dp else navBarBottom + 24.dp,
+                            bottom = if (showBottomChrome && chromeAlpha > 0.02f) navBarBottom + 122.dp else navBarBottom + 24.dp,
                             end = 16.dp,
                         ),
                 ) {
@@ -1238,25 +1248,43 @@ fun PhotoViewerOverlay(
                         shape = Capsule(),
                         style = GlassSurfaceStyle.Navigation,
                         sampleBackdrop = allowLiveGlassSampling,
-                        onClick = if (fullResError) ({ fullResRetryToken++ }) else null,
+                        onClick = if (fullResError) ({
+                            PhotoImageLoader.clearMissingKey(currentAsset.rawId, PSize.FULL)
+                            fullResErrorByAssetId[currentAsset.id] = false
+                            fullResLoadingByAssetId[currentAsset.id] = true
+                            fullResRetryToken++
+                        }) else null,
                         modifier = Modifier.height(30.dp),
                     ) {
+                        val pillTextStyle = LocalTextStyle.current.copy(
+                            fontSize = 11.5.sp,
+                            lineHeight = 13.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = colors.content,
+                            platformStyle = PlatformTextStyle(includeFontPadding = false),
+                            lineHeightStyle = LineHeightStyle(
+                                alignment = LineHeightStyle.Alignment.Center,
+                                trim = LineHeightStyle.Trim.Both,
+                            ),
+                        )
                         Row(
-                            modifier = Modifier.padding(horizontal = 11.dp),
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .padding(horizontal = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                         ) {
                             if (fullResLoading && !fullResError) {
                                 CircularProgressIndicator(
                                     color = colors.content,
                                     strokeWidth = 1.6.dp,
+                                    strokeCap = StrokeCap.Round,
                                     modifier = Modifier.size(12.dp),
                                 )
                                 Text(
                                     text = "高清图下载中",
-                                    color = colors.content,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Medium,
+                                    style = pillTextStyle,
+                                    maxLines = 1,
                                 )
                             } else {
                                 SfIcon(
@@ -1267,9 +1295,8 @@ fun PhotoViewerOverlay(
                                 )
                                 Text(
                                     text = "原图加载失败 · 重试",
-                                    color = colors.content,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Medium,
+                                    style = pillTextStyle,
+                                    maxLines = 1,
                                 )
                             }
                         }
@@ -1384,13 +1411,13 @@ fun PhotoViewerOverlay(
                     )
                 }
 
-                // Bottom Thumbnail Filmstrip Scrubber (official iOS Photos swipe-to-scrub strip)
+                // Bottom Thumbnail Filmstrip Scrubber (shared Apple Photos swipe-to-scrub strip)
                 if (showFilmstrip) {
-                    PhotoViewerFilmstripScrubber(
+                    PhotoFilmstripScrubber(
                         assets = assets,
                         currentPage = pagerState.currentPage,
                         onScrubToPage = { target ->
-                            val next = if (target != pagerState.currentPage) target else return@PhotoViewerFilmstripScrubber
+                            val next = if (target != pagerState.currentPage) target else return@PhotoFilmstripScrubber
                             scope.launch { pagerState.scrollToPage(next) }
                         },
                         modifier = Modifier
@@ -1540,7 +1567,9 @@ private fun PhotoInfoPanel(
     val navBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val cardBg = if (colors.isDark) Color(0xFF1C1C1E) else Color(0xFFF2F2F7)
     val badgeBg = if (colors.isDark) Color(0xFF2C2C2E) else Color(0xFFE5E5EA)
-    val cardShape = ContinuousRoundedRectangle(22.dp)
+    val cardShape = ContinuousRoundedRectangle(20.dp)
+    val sheetCornerShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
+    val grabberColor = if (colors.isDark) Color.White.copy(alpha = 0.28f) else Color.Black.copy(alpha = 0.16f)
     val tapInteraction = remember { MutableInteractionSource() }
 
     var caption by remember(asset.id, initialCaption) { mutableStateOf(initialCaption) }
@@ -1598,23 +1627,43 @@ private fun PhotoInfoPanel(
                 .fillMaxWidth()
                 .heightIn(min = minCardsHeight)
                 .graphicsLayer { translationY = cardsTranslationY() }
+                .clip(sheetCornerShape)
                 .background(cardsSurfaceColor)
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            // Subtle iOS sheet drag grabber indicator
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 2.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(width = 36.dp, height = 4.dp)
+                        .clip(Capsule())
+                        .background(grabberColor),
+                )
+            }
+
             // 2. 「添加说明」 Card
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(cardShape)
                     .background(cardBg)
-                    .padding(horizontal = 18.dp, vertical = 15.dp),
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
             ) {
                 if (caption.isEmpty()) {
                     Text(
                         text = "添加说明",
-                        fontSize = 16.sp,
-                        color = colors.secondaryContent,
+                        style = TextStyle(
+                            fontSize = 16.sp,
+                            lineHeight = 20.sp,
+                            color = colors.secondaryContent,
+                            platformStyle = PlatformTextStyle(includeFontPadding = false),
+                        ),
                     )
                 }
                 BasicTextField(
@@ -1623,7 +1672,12 @@ private fun PhotoInfoPanel(
                         caption = it
                         onCaptionChange(it)
                     },
-                    textStyle = TextStyle(fontSize = 16.sp, color = colors.content),
+                    textStyle = TextStyle(
+                        fontSize = 16.sp,
+                        lineHeight = 20.sp,
+                        color = colors.content,
+                        platformStyle = PlatformTextStyle(includeFontPadding = false),
+                    ),
                     cursorBrush = SolidColor(colors.accent),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -1677,7 +1731,11 @@ private fun PhotoInfoPanel(
                     )
                 }
 
-                HorizontalDivider(thickness = 0.5.dp, color = colors.separator)
+                HorizontalDivider(
+                    thickness = 0.5.dp,
+                    color = colors.separator,
+                    modifier = Modifier.padding(start = 16.dp),
+                )
 
                 // Row B: Camera / Device + Format Pill + Live Photo Badge
                 Row(
@@ -1732,7 +1790,11 @@ private fun PhotoInfoPanel(
                     }
                 }
 
-                HorizontalDivider(thickness = 0.5.dp, color = colors.separator)
+                HorizontalDivider(
+                    thickness = 0.5.dp,
+                    color = colors.separator,
+                    modifier = Modifier.padding(start = 16.dp),
+                )
 
                 // Row C: Lens + Megapixels • Resolution • File Size
                 Column(
@@ -1755,7 +1817,11 @@ private fun PhotoInfoPanel(
                     )
                 }
 
-                HorizontalDivider(thickness = 0.5.dp, color = colors.separator)
+                HorizontalDivider(
+                    thickness = 0.5.dp,
+                    color = colors.separator,
+                    modifier = Modifier.padding(start = 16.dp),
+                )
 
                 // Row D: 5-Column EXIF Strip (ISO | mm | ev | ƒ | shutter)
                 val exifColumns = listOf(
@@ -1784,9 +1850,13 @@ private fun PhotoInfoPanel(
                         }
                         Text(
                             text = value,
-                            fontSize = 13.sp,
-                            color = colors.secondaryContent,
-                            textAlign = TextAlign.Center,
+                            style = TextStyle(
+                                fontSize = 12.5.sp,
+                                color = colors.secondaryContent,
+                                textAlign = TextAlign.Center,
+                                fontFeatureSettings = "tnum",
+                                platformStyle = PlatformTextStyle(includeFontPadding = false),
+                            ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
@@ -1797,19 +1867,25 @@ private fun PhotoInfoPanel(
                 }
             }
 
-            // 4. 「添加位置…」 Card
+            // 4. 「添加位置…」 Card with iOS pin icon
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(cardShape)
                     .background(cardBg)
                     .clickable(onClick = onOpenAdjustLocation)
-                    .padding(horizontal = 18.dp, vertical = 15.dp),
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 val loc = asset.locationLabel
                 val hasLoc = !loc.isNullOrBlank()
+                SfIcon(
+                    systemName = "mappin.and.ellipse",
+                    contentDescription = null,
+                    size = 18.dp,
+                    tint = if (hasLoc) colors.content else colors.accent,
+                )
                 Text(
                     text = if (hasLoc) loc else "添加位置…",
                     fontSize = 16.sp,
@@ -2347,134 +2423,6 @@ private fun ZoomablePhotoPage(
 }
 
 /**
- * Official iOS Photos bottom horizontal thumbnail scrubber strip allowing smooth tap or
- * finger-scrubbing directly across the library without swiping full pages one by one.
+ * Official iOS Photos bottom horizontal thumbnail scrubber strip was consolidated into
+ * shared `PhotoFilmstripScrubber` in `PhotoComponents.kt`.
  */
-@Composable
-private fun PhotoViewerFilmstripScrubber(
-    assets: List<PhotoAsset>,
-    currentPage: Int,
-    onScrubToPage: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val context = LocalContext.current
-    val haptics = LocalHapticFeedback.current
-    val listState = rememberLazyListState()
-    var lastCenteredPage by remember { mutableStateOf(currentPage) }
-    var userScrubActive by remember { mutableStateOf(false) }
-    var programmaticScrollCount by remember { mutableStateOf(0) }
-
-    // Distinguish real finger drags/flings on the filmstrip from programmatic animateScrollToItem()
-    // calls triggered by swiping the main HorizontalPager — otherwise the strip's own settle
-    // animation emits the old centered index back to pagerState.scrollToPage() and snaps it back!
-    LaunchedEffect(listState) {
-        listState.interactionSource.interactions.collect { interaction ->
-            if (interaction is DragInteraction.Start) {
-                userScrubActive = true
-            }
-        }
-    }
-    LaunchedEffect(listState.isScrollInProgress) {
-        if (!listState.isScrollInProgress) {
-            userScrubActive = false
-        }
-    }
-
-    // Native smooth momentum scrubbing: ONLY reacts when the user actually dragged the filmstrip.
-    LaunchedEffect(listState, assets.size) {
-        androidx.compose.runtime.snapshotFlow {
-            if (!userScrubActive || programmaticScrollCount > 0 || !listState.isScrollInProgress) {
-                return@snapshotFlow null
-            }
-            val info = listState.layoutInfo
-            val center = (info.viewportStartOffset + info.viewportEndOffset) / 2
-            info.visibleItemsInfo.minByOrNull { item ->
-                abs((item.offset + item.size / 2) - center)
-            }?.index
-        }.collect { centeredIdx ->
-            if (centeredIdx != null && centeredIdx in assets.indices && centeredIdx != lastCenteredPage) {
-                lastCenteredPage = centeredIdx
-                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                onScrubToPage(centeredIdx)
-            }
-        }
-    }
-
-    BoxWithConstraints(modifier = modifier.fillMaxWidth().height(40.dp)) {
-        // Exact half viewport width minus half the active slot (40dp width + 5dp*2 horizontal padding = 50dp -> 25dp)
-        val sidePad = (maxWidth / 2 - 25.dp).coerceAtLeast(16.dp)
-
-        // When main pager switches pages (not from scrubbing the strip), keep strip dead-centered on active photo
-        LaunchedEffect(currentPage, sidePad) {
-            if (!userScrubActive && currentPage != lastCenteredPage) {
-                val target = currentPage.coerceIn(0, (assets.size - 1).coerceAtLeast(0))
-                lastCenteredPage = target
-                programmaticScrollCount++
-                try {
-                    runCatching { listState.animateScrollToItem(target, scrollOffset = 0) }
-                } finally {
-                    programmaticScrollCount = (programmaticScrollCount - 1).coerceAtLeast(0)
-                }
-            }
-        }
-        // Initial placement dead center on frame 0
-        LaunchedEffect(Unit) {
-            val target = currentPage.coerceIn(0, (assets.size - 1).coerceAtLeast(0))
-            lastCenteredPage = target
-            programmaticScrollCount++
-            try {
-                runCatching { listState.scrollToItem(target, scrollOffset = 0) }
-            } finally {
-                programmaticScrollCount = (programmaticScrollCount - 1).coerceAtLeast(0)
-            }
-        }
-
-        val scopeStrip = rememberCoroutineScope()
-        LazyRow(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = sidePad),
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            itemsIndexed(
-                items = assets,
-                key = { _, item -> "strip:${item.id}" },
-            ) { index, asset ->
-                val selected = index == currentPage
-                val widthDp = if (selected) 40.dp else 22.dp
-                val heightDp = if (selected) 36.dp else 30.dp
-                Box(
-                    modifier = Modifier
-                        .padding(horizontal = if (selected) 5.dp else 0.dp)
-                        .width(widthDp)
-                        .height(heightDp)
-                        .clip(RoundedCornerShape(if (selected) 5.dp else 2.dp))
-                        .background(Color.Black.copy(alpha = 0.16f))
-                        .clickable {
-                            userScrubActive = false
-                            lastCenteredPage = index
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onScrubToPage(index)
-                            scopeStrip.launch {
-                                programmaticScrollCount++
-                                try {
-                                    runCatching { listState.animateScrollToItem(index, scrollOffset = 0) }
-                                } finally {
-                                    programmaticScrollCount = (programmaticScrollCount - 1).coerceAtLeast(0)
-                                }
-                            }
-                        },
-                ) {
-                    AsyncImage(
-                        model = rememberAssetThumbRequest(asset, 96),
-                        imageLoader = PhotoImageLoader.get(context),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
-            }
-        }
-    }
-}

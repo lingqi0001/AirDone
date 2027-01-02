@@ -426,6 +426,7 @@ fun AlbumDetailScreen(
                                     val densityVal = context.resources.displayMetrics.density
                                     animateZoomGridToAsset(
                                         scope = scope,
+                                        context = context,
                                         state = morphState,
                                         gridState = gridState,
                                         assets = snapshotAssets,

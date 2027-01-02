@@ -2,22 +2,30 @@ package com.moss.photos.ui
 
 import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateCentroid
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.LazyGridItemInfo
+import androidx.compose.foundation.lazy.itemsIndexed as lazyRowItemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,6 +33,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -33,7 +42,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -47,6 +58,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
@@ -72,6 +84,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.kyant.capsule.ContinuousRoundedRectangle
+import com.moss.photos.data.GridThumbPool
 import com.moss.photos.data.LibraryFilter
 import com.moss.photos.data.MicroThumbCache
 import com.moss.photos.data.PhotoAsset
@@ -105,6 +118,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -552,6 +566,7 @@ fun DensePhotoRow(
     onTapAsset: (index: Int, asset: PhotoAsset, bounds: Rect?) -> Unit,
     onLongPressAsset: (asset: PhotoAsset) -> Unit,
     modifier: Modifier = Modifier,
+    trackBounds: Boolean = false,
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
@@ -564,6 +579,10 @@ fun DensePhotoRow(
     val rowKey = remember(rowAssets) {
         if (rowAssets.isEmpty()) "" else "${rowAssets.first().id}_${rowAssets.size}_$columns"
     }
+    val useRowStrip = columns >= 30 && spacingPx <= 0.5f
+    var rowStrip by remember(rowKey) {
+        mutableStateOf(if (useRowStrip) MicroThumbCache.getCachedRowStrip(rowKey) else null)
+    }
     val bitmaps = remember(rowKey) {
         Array<ImageBitmap?>(rowAssets.size) { idx ->
             MicroThumbCache.getCached(rowAssets[idx].id)
@@ -573,12 +592,22 @@ fun DensePhotoRow(
     val originRef = remember { RowRootOriginRef() }
 
     LaunchedEffect(rowKey) {
+        if (rowStrip != null) return@LaunchedEffect
         MicroThumbCache.loadRowBatch(
             context = context,
             rowAssets = rowAssets,
             target = bitmaps,
             onBatchReady = { drawVersion++ },
         )
+        if (useRowStrip && rowStrip == null) {
+            val baked = withContext(Dispatchers.Default) {
+                MicroThumbCache.buildAndCacheRowStrip(rowKey, columns, bitmaps)
+            }
+            if (baked != null) {
+                rowStrip = baked
+                drawVersion++
+            }
+        }
     }
 
     val latestRowAssets by rememberUpdatedState(rowAssets)
@@ -589,7 +618,11 @@ fun DensePhotoRow(
         modifier = modifier
             .fillMaxWidth()
             .height(rowHeightDp)
-            .onGloballyPositioned { coords -> originRef.origin = coords.positionInRoot() }
+            .then(
+                if (trackBounds) {
+                    Modifier.onGloballyPositioned { coords -> originRef.origin = coords.positionInRoot() }
+                } else Modifier,
+            )
             .pointerInput(rowKey) {
                 detectTapGestures(
                     onTap = { offset ->
@@ -597,9 +630,11 @@ fun DensePhotoRow(
                         val col = (offset.x / step).toInt()
                         val list = latestRowAssets
                         if (col in list.indices) {
-                            val left = originRef.origin.x + col * step
-                            val top = originRef.origin.y
-                            val rect = Rect(left, top, left + cellSizePx, top + cellSizePx)
+                            val rect = if (trackBounds) {
+                                val left = originRef.origin.x + col * step
+                                val top = originRef.origin.y
+                                Rect(left, top, left + cellSizePx, top + cellSizePx)
+                            } else null
                             latestOnTap(rowStartIndex + col, list[col], rect)
                         }
                     },
@@ -622,47 +657,68 @@ fun DensePhotoRow(
         val step = actualCell + spacingPx
         val dstInt = actualCell.roundToInt().coerceAtLeast(1)
 
-        for (i in rowAssets.indices) {
-            val left = i * step
-            val leftInt = left.roundToInt()
-            val bmp = bitmaps[i]
-            if (bmp != null) {
-                val bw = bmp.width
-                val bh = bmp.height
-                val side = min(bw, bh)
-                val sx = (bw - side) / 2
-                val sy = (bh - side) / 2
-                drawImage(
-                    image = bmp,
-                    srcOffset = IntOffset(sx, sy),
-                    srcSize = IntSize(side, side),
-                    dstOffset = IntOffset(leftInt, 0),
-                    dstSize = IntSize(dstInt, dstInt),
-                )
-            } else {
-                drawRect(
-                    color = placeholderColor,
-                    topLeft = Offset(left, 0f),
-                    size = Size(actualCell, actualCell),
-                )
+        val strip = rowStrip
+        if (strip != null && useRowStrip) {
+            val usedFractionW = (rowAssets.size.toFloat() / columns.toFloat()).coerceIn(0f, 1f)
+            val srcW = (strip.width * usedFractionW).roundToInt().coerceAtLeast(1)
+            val dstW = (size.width * usedFractionW).roundToInt().coerceAtLeast(1)
+            drawImage(
+                image = strip,
+                srcOffset = IntOffset.Zero,
+                srcSize = IntSize(srcW, strip.height),
+                dstOffset = IntOffset.Zero,
+                dstSize = IntSize(dstW, size.height.roundToInt().coerceAtLeast(1)),
+                filterQuality = FilterQuality.Low,
+            )
+        } else {
+            for (i in rowAssets.indices) {
+                val left = i * step
+                val leftInt = left.roundToInt()
+                val bmp = bitmaps[i]
+                if (bmp != null) {
+                    val bw = bmp.width
+                    val bh = bmp.height
+                    val side = min(bw, bh)
+                    val sx = (bw - side) / 2
+                    val sy = (bh - side) / 2
+                    drawImage(
+                        image = bmp,
+                        srcOffset = IntOffset(sx, sy),
+                        srcSize = IntSize(side, side),
+                        dstOffset = IntOffset(leftInt, 0),
+                        dstSize = IntSize(dstInt, dstInt),
+                        filterQuality = FilterQuality.Low,
+                    )
+                } else {
+                    drawRect(
+                        color = placeholderColor,
+                        topLeft = Offset(left, 0f),
+                        size = Size(actualCell, actualCell),
+                    )
+                }
             }
+        }
 
-            if (selectionMode && rowAssets[i].id in selectedIds) {
-                drawRect(
-                    color = Color.White.copy(alpha = 0.25f),
-                    topLeft = Offset(left, 0f),
-                    size = Size(actualCell, actualCell),
-                )
-                val r = (actualCell * 0.24f).coerceIn(3f, 8f)
-                val cx = left + actualCell - r - 2f
-                val cy = actualCell - r - 2f
-                drawCircle(color = PhotosPalette.AccentBlue, radius = r, center = Offset(cx, cy))
-                drawCircle(
-                    color = Color.White,
-                    radius = r,
-                    center = Offset(cx, cy),
-                    style = Stroke(width = 1.5f),
-                )
+        if (selectionMode) {
+            for (i in rowAssets.indices) {
+                if (rowAssets[i].id in selectedIds) {
+                    val left = i * step
+                    drawRect(
+                        color = Color.White.copy(alpha = 0.25f),
+                        topLeft = Offset(left, 0f),
+                        size = Size(actualCell, actualCell),
+                    )
+                    val r = (actualCell * 0.24f).coerceIn(3f, 8f)
+                    val cx = left + actualCell - r - 2f
+                    val cy = actualCell - r - 2f
+                    drawCircle(color = PhotosPalette.AccentBlue, radius = r, center = Offset(cx, cy))
+                    drawCircle(
+                        color = Color.White,
+                        radius = r,
+                        center = Offset(cx, cy),
+                        style = Stroke(width = 1.5f),
+                    )
+                }
             }
         }
     }
@@ -767,11 +823,27 @@ fun PhotoThumbnailCell(
                 onLongClick = onLongClick,
             ),
     ) {
+        val fallbackBitmap = remember(asset.id) {
+            GridThumbPool.get(asset.id) ?: MicroThumbCache.getCached(asset.id)
+        }
+        var asyncLoaded by remember(asset.id, thumbPx) { mutableStateOf(false) }
+
+        if (fallbackBitmap != null && !asyncLoaded) {
+            Image(
+                bitmap = fallbackBitmap,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                filterQuality = FilterQuality.Low,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+
         AsyncImage(
             model = request,
             imageLoader = PhotoImageLoader.get(context),
             contentDescription = asset.filename,
             contentScale = ContentScale.Crop,
+            onSuccess = { asyncLoaded = true },
             modifier = Modifier.fillMaxSize(),
         )
 
@@ -928,6 +1000,180 @@ fun AppleICloudIcon(
                     end = Offset(px(60f), py(52f)),
                 ),
             )
+        }
+    }
+}
+
+/**
+ * Shared Apple Photos horizontal thumbnail filmstrip scrubber used in both
+ * `PhotoViewerOverlay` and `SelectedReviewSheet` single-photo preview.
+ *
+ * Matches official iOS Photos physics:
+ * - While scrolling/dragging: EVERY thumbnail stays the same uniform narrow width (20dp x 32dp).
+ * - Once scrolling stops and fingers lift: neighbors smoothly part left/right while the centered
+ *   active photo expands into a true 1:1 square (36dp x 36dp) with crisp symmetrical spacing.
+ */
+@Composable
+fun PhotoFilmstripScrubber(
+    assets: List<PhotoAsset>,
+    currentPage: Int,
+    onScrubToPage: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
+    val listState = rememberLazyListState()
+    val scopeStrip = rememberCoroutineScope()
+    var lastCenteredPage by remember { mutableIntStateOf(currentPage) }
+    var userScrubActive by remember { mutableStateOf(false) }
+    var programmaticScrollCount by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(listState) {
+        listState.interactionSource.interactions.collect { interaction ->
+            if (interaction is DragInteraction.Start) {
+                userScrubActive = true
+            }
+        }
+    }
+
+    // Track finger drags / momentum scrolling -> emit centered photo index live without snapping back.
+    LaunchedEffect(listState, assets.size) {
+        snapshotFlow {
+            if (!userScrubActive || programmaticScrollCount > 0 || !listState.isScrollInProgress) {
+                return@snapshotFlow null
+            }
+            val info = listState.layoutInfo
+            val center = (info.viewportStartOffset + info.viewportEndOffset) / 2
+            info.visibleItemsInfo.minByOrNull { item ->
+                abs((item.offset + item.size / 2) - center)
+            }?.index
+        }.collect { centeredIdx ->
+            if (centeredIdx != null && centeredIdx in assets.indices && centeredIdx != lastCenteredPage) {
+                lastCenteredPage = centeredIdx
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onScrubToPage(centeredIdx)
+            }
+        }
+    }
+
+    // When user finishes scrolling/flinging, settle dead-center on the active photo and clear scrub mode
+    // so neighboring thumbnails smoothly part outward as the centered photo blooms into a square.
+    LaunchedEffect(listState.isScrollInProgress, assets.size) {
+        if (!listState.isScrollInProgress && userScrubActive) {
+            val info = listState.layoutInfo
+            val center = (info.viewportStartOffset + info.viewportEndOffset) / 2
+            val target = info.visibleItemsInfo.minByOrNull { item ->
+                abs((item.offset + item.size / 2) - center)
+            }?.index ?: lastCenteredPage
+            userScrubActive = false
+            val clamped = target.coerceIn(0, (assets.size - 1).coerceAtLeast(0))
+            if (clamped != lastCenteredPage) {
+                lastCenteredPage = clamped
+                onScrubToPage(clamped)
+            }
+            programmaticScrollCount++
+            try {
+                runCatching { listState.animateScrollToItem(clamped, scrollOffset = 0) }
+            } finally {
+                programmaticScrollCount = (programmaticScrollCount - 1).coerceAtLeast(0)
+            }
+        }
+    }
+
+    val isActivelyScrolling = userScrubActive || (listState.isScrollInProgress && programmaticScrollCount == 0)
+
+    BoxWithConstraints(modifier = modifier.fillMaxWidth().height(40.dp)) {
+        // Active slot width when settled = 36dp square + 6dp*2 side margins = 48dp -> half = 24dp.
+        val sidePad = (maxWidth / 2 - 24.dp).coerceAtLeast(16.dp)
+
+        // When main pager switches pages (not from scrubbing the strip), keep strip centered on active photo.
+        LaunchedEffect(currentPage, sidePad) {
+            if (!userScrubActive && currentPage != lastCenteredPage) {
+                val target = currentPage.coerceIn(0, (assets.size - 1).coerceAtLeast(0))
+                lastCenteredPage = target
+                programmaticScrollCount++
+                try {
+                    runCatching { listState.animateScrollToItem(target, scrollOffset = 0) }
+                } finally {
+                    programmaticScrollCount = (programmaticScrollCount - 1).coerceAtLeast(0)
+                }
+            }
+        }
+        LaunchedEffect(Unit) {
+            val target = currentPage.coerceIn(0, (assets.size - 1).coerceAtLeast(0))
+            lastCenteredPage = target
+            programmaticScrollCount++
+            try {
+                runCatching { listState.scrollToItem(target, scrollOffset = 0) }
+            } finally {
+                programmaticScrollCount = (programmaticScrollCount - 1).coerceAtLeast(0)
+            }
+        }
+
+        LazyRow(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = sidePad),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            lazyRowItemsIndexed(
+                items = assets,
+                key = { _, item -> "strip:${item.id}" },
+            ) { index, asset ->
+                val expanded = index == currentPage && !isActivelyScrolling
+                val settleSpring = spring<Dp>(dampingRatio = 0.80f, stiffness = 400f)
+                val widthDp by animateDpAsState(
+                    targetValue = if (expanded) 36.dp else 20.dp,
+                    animationSpec = settleSpring,
+                    label = "stripItemWidth",
+                )
+                val heightDp by animateDpAsState(
+                    targetValue = if (expanded) 36.dp else 32.dp,
+                    animationSpec = settleSpring,
+                    label = "stripItemHeight",
+                )
+                val sideMarginDp by animateDpAsState(
+                    targetValue = if (expanded) 6.dp else 0.dp,
+                    animationSpec = settleSpring,
+                    label = "stripItemMargin",
+                )
+                val cornerDp by animateDpAsState(
+                    targetValue = if (expanded) 5.dp else 2.dp,
+                    animationSpec = settleSpring,
+                    label = "stripItemCorner",
+                )
+                Box(
+                    modifier = Modifier
+                        .padding(horizontal = sideMarginDp)
+                        .width(widthDp)
+                        .height(heightDp)
+                        .clip(RoundedCornerShape(cornerDp))
+                        .background(Color.Black.copy(alpha = 0.16f))
+                        .clickable {
+                            userScrubActive = false
+                            lastCenteredPage = index
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onScrubToPage(index)
+                            scopeStrip.launch {
+                                programmaticScrollCount++
+                                try {
+                                    runCatching { listState.animateScrollToItem(index, scrollOffset = 0) }
+                                } finally {
+                                    programmaticScrollCount = (programmaticScrollCount - 1).coerceAtLeast(0)
+                                }
+                            }
+                        },
+                ) {
+                    AsyncImage(
+                        model = rememberAssetThumbRequest(asset, 96),
+                        imageLoader = PhotoImageLoader.get(context),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+            }
         }
     }
 }
