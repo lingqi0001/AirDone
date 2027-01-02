@@ -1,5 +1,6 @@
 <p align="center">
   <img src="../images/chrono/reminders.png" width="128" height="128" alt="">
+  <img src="../images/chrono/notes.png" width="128" height="128" alt="">
 </p>
 
 <h1 align="center">AirDone</h1>
