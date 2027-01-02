@@ -1,6 +1,8 @@
 package com.todo.app
 
 import android.content.Context
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import uniffi.quince_mobile.Account
 import uniffi.quince_mobile.REdit
 import java.io.File
@@ -20,6 +22,47 @@ internal data class UploadStep(
     val value: String,
     val apply: () -> Unit,
 )
+
+// A journal batch can outlive several user edits. Compare with the last acknowledged
+// values, including when the user changed a field back to the original journal value.
+@Serializable
+internal data class CloudEditSnapshot(
+    val title: String,
+    val notes: String,
+    val flagged: Boolean,
+    val priority: Int,
+    val dueAt: Long?,
+    val dateEnabled: Boolean,
+    val timeEnabled: Boolean,
+    val timeZoneId: String?,
+    val parent: String?,
+    val listId: String,
+) {
+    fun encode(): String = Json.encodeToString(serializer(), this)
+
+    companion object {
+        fun of(entry: ICloudRemindersController.FlatEntry): CloudEditSnapshot = with(entry.reminder) {
+            CloudEditSnapshot(title, notes, flagged, priority, dueAt, dateEnabled, timeEnabled, timeZoneId,
+                entry.parentLocalId ?: entry.parentGuid?.let { ICLOUD_ID_PREFIX + it }, entry.listId)
+        }
+
+        fun baseline(
+            old: ICloudRemindersController.FlatEntry?,
+            current: ICloudRemindersController.FlatEntry,
+            editReceipt: String?,
+            createdTitle: String?,
+        ): CloudEditSnapshot {
+            // Older app versions used a non-reversible list string for the Edit receipt.
+            if (editReceipt?.startsWith("{") == true) {
+                runCatching { Json.decodeFromString(serializer(), editReceipt) }.getOrNull()?.let { return it }
+            }
+            if (old != null) return of(old)
+            // Creation already sets the due date, but not rich fields or parent placement.
+            return of(current).copy(title = createdTitle ?: current.reminder.title,
+                notes = "", flagged = false, priority = 0, timeZoneId = null, parent = null)
+        }
+    }
+}
 
 internal fun openOrderIds(reminders: List<ListReminder>): List<String> = buildList {
     for (r in reminders) {
@@ -323,17 +366,18 @@ internal class ICloudUpload(
             val title = r.title
             if (old == null && id.startsWith(ICLOUD_ID_PREFIX)) continue // recovered by the separate trash journal
             if (e.listId.startsWith("${ICLOUD_ID_PREFIX}SmartList/")) continue
-            val prev = old?.reminder ?: ListReminder(id=id,title=title,createdAt=0)
-            val parent = e.parentLocalId ?: e.parentGuid?.let { ICLOUD_ID_PREFIX + it }
-            val dateChanged = old != null && (prev.dueAt != r.dueAt || prev.timeEnabled != r.timeEnabled || prev.dateEnabled != r.dateEnabled)
-            val tzChanged = r.dateEnabled && r.timeEnabled && prev.timeZoneId != r.timeZoneId &&
-                (old != null || !r.timeZoneId.isNullOrBlank())
+            val prev = CloudEditSnapshot.baseline(old, e, receipts.get("ok/$id/${CloudField.Edit}/"),
+                if (old == null) receipts.get("ok/$id/${CloudField.New}/") else null)
+            val next = CloudEditSnapshot.of(e)
+            val parent = next.parent
+            val dateChanged = prev.dueAt != r.dueAt || prev.timeEnabled != r.timeEnabled || prev.dateEnabled != r.dateEnabled
+            val tzChanged = r.dateEnabled && r.timeEnabled && prev.timeZoneId != r.timeZoneId
             val sendDue = (dateChanged || tzChanged) && r.dateEnabled && r.dueAt != null
-            val moved = old != null && old.listId != e.listId
-            val parentChanged = old?.parentGuid != e.parentGuid || old?.parentLocalId != e.parentLocalId
+            val moved = prev.listId != e.listId
+            val parentChanged = prev.parent != parent
             val changed = moved || parentChanged || dateChanged || tzChanged || prev.title != title || prev.notes != r.notes ||
                 prev.flagged != r.flagged || prev.priority != r.priority
-            if (changed) add(1,title,id,CloudField.Edit,listOf(title,r.notes,r.flagged,r.priority,r.dueAt,r.dateEnabled,r.timeEnabled,r.timeZoneId,parent,e.listId)) {
+            if (changed) add(1,title,id,CloudField.Edit,next.encode()) {
                 acc.reminderEdit(guid(id),REdit(
                     title = title.takeIf { prev.title != title },
                     notes = r.notes.takeIf { prev.notes != r.notes && it.isNotEmpty() },
@@ -342,7 +386,7 @@ internal class ICloudUpload(
                     allDay = (!r.timeEnabled).takeIf { sendDue },
                     clearDue = dateChanged && (!r.dateEnabled || r.dueAt == null),
                     timeZone = r.timeZoneId?.takeIf { tzChanged && it.isNotBlank() },
-                    clearTimeZone = tzChanged && old != null && r.timeZoneId.isNullOrBlank(),
+                    clearTimeZone = tzChanged && r.timeZoneId.isNullOrBlank(),
                     flagged = r.flagged.takeIf { it != prev.flagged },
                     priority = ICloudPriorityMapper.chronoToApple(r.priority).toLong().takeIf { prev.priority != r.priority },
                     listGuid = if (moved) guid(e.listId) else null,
@@ -350,11 +394,13 @@ internal class ICloudUpload(
                     clearParent = parentChanged && parent == null,
                 ))
             }
-            if (prev.completed != r.completed) add(1,title,id,CloudField.Done,r.completed) { acc.reminderTick(guid(id),r.completed) }
-            if (parent == null && prev.sectionId != r.sectionId) add(2,title,id,CloudField.Section,r.sectionId) {
+            val original = old?.reminder ?: ListReminder(id=id,title=title,createdAt=0)
+            val wasDone = receipts.get("ok/$id/${CloudField.Done}/")?.toBooleanStrictOrNull() ?: original.completed
+            if (wasDone != r.completed) add(1,title,id,CloudField.Done,r.completed) { acc.reminderTick(guid(id),r.completed) }
+            if (parent == null && original.sectionId != r.sectionId) add(2,title,id,CloudField.Section,r.sectionId) {
                 acc.reminderSectionMove(guid(e.listId),guid(id),r.sectionId?.let(::guid))
             }
-            details(prev,r)
+            details(original,r)
         }
         for ((id,l) in previous) if (id !in now) {
             add(if (l.isGroup) 2 else 1,l.name,id,CloudField.Delete,true) {

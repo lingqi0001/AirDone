@@ -1074,6 +1074,8 @@ internal fun NewReminderSheet(
             stringResource(R.string.alarm_permission_dialog_message_both)
         !urgentStatus.notificationsGranted ->
             stringResource(R.string.alarm_permission_dialog_message_notifications)
+        !urgentStatus.exactAlarmGranted ->
+            stringResource(R.string.alarm_permission_dialog_message_exact_alarm)
         !urgentStatus.fullScreenIntentGranted ->
             stringResource(R.string.alarm_permission_dialog_message_full_screen)
         !urgentStatus.overlayGranted ->
@@ -2126,6 +2128,9 @@ internal fun DateAndTimeSectionCard(
         }
     }
 
+    if (!draft.urgent && draft.dateEnabled && draft.timeEnabled) {
+        StandardReminderHint(urgentStatus)
+    }
     if (showUrgent) UrgentFooterText(
         urgentEnabled = draft.urgent,
         status = urgentStatus,

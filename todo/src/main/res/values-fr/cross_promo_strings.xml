@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="promo_download_notes_title">Télécharger Notes sur Android</string>
+    <string name="promo_download_notes_subtitle">Application Android native synchronisée avec Notes iCloud</string>
+</resources>

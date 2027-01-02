@@ -94,17 +94,13 @@ internal fun SelectionToolbarOverlay(
     val hasSelection = selection.selected.isNotEmpty()
     val isTemplateMode = activeListOverride != null
 
-    val activeUserList = activeListOverride ?: remember(currentRoute, userLists) {
-        if (currentRoute != null && currentRoute.startsWith("user-list:")) {
-            userLists.firstOrNull { it.id == currentRoute.removePrefix("user-list:") }
-        } else null
-    }
+    val activeUserList = activeListOverride ?: selectionSourceList(currentRoute, userLists)
 
     fun isSelected(listId: String, reminderId: String): Boolean =
         reminderId in selection.selected || "$listId:$reminderId" in selection.selected
 
     fun updateSelectedReminders(transform: (ListReminder) -> ListReminder?) {
-        val targetLists = if (activeUserList != null) listOf(activeUserList) else userLists.filter { !it.isGroup }
+        val targetLists = if (activeUserList != null) listOf(activeUserList) else userLists.filter { it.acceptsReminders }
         targetLists.forEach { list ->
             var changed = false
             val next = list.reminders.mapNotNull { rem ->
@@ -128,8 +124,8 @@ internal fun SelectionToolbarOverlay(
         }
     }
 
-    val selectedReminders = remember(selection.selected, userLists, activeUserList) {
-        val targetLists = if (activeUserList != null) listOf(activeUserList) else userLists.filter { !it.isGroup }
+    val selectedReminders = remember(selection.selected, userLists.toList(), activeUserList) {
+        val targetLists = if (activeUserList != null) listOf(activeUserList) else userLists.filter { it.acceptsReminders }
         targetLists.flatMap { list ->
             list.reminders.filter { isSelected(list.id, it.id) }
         }
@@ -664,7 +660,7 @@ internal fun SelectionToolbarOverlay(
         val sheetState = rememberGlasmioSheetState(skipPartiallyExpanded = true)
         val sheetTitle = stringResource(R.string.copy_selection_toolbar_overlay_move_to_list)
         var targetListId by remember {
-            mutableStateOf(activeUserList?.id ?: userLists.firstOrNull { !it.isGroup }?.id.orEmpty())
+            mutableStateOf(activeUserList?.id ?: userLists.firstOrNull { it.acceptsReminders }?.id.orEmpty())
         }
         GlasmioBottomSheet(
             visible = true,
@@ -684,34 +680,16 @@ internal fun SelectionToolbarOverlay(
                     actions = {
                         ConfirmationIconButton(
                             onClick = {
-                                if (targetListId.isNotBlank()) {
-                                    val rawIds = userLists.filter { !it.isGroup }.flatMap { l ->
+                                if (userLists.any { it.id == targetListId && it.acceptsReminders }) {
+                                    val rawIds = userLists.filter { it.acceptsReminders }.flatMap { l ->
                                         l.reminders.filter { isSelected(l.id, it.id) }.map { it.id }
                                     }.toSet()
-                                    if (activeUserList != null) {
-                                        onMoveToList(rawIds, targetListId)
-                                    } else {
-                                        val moved = mutableListOf<ListReminder>()
-                                        userLists.filter { !it.isGroup && it.id != targetListId }.forEach { l ->
-                                            val keep = l.reminders.filterNot { isSelected(l.id, it.id) }
-                                            val take = l.reminders.filter { isSelected(l.id, it.id) }
-                                            if (take.isNotEmpty()) {
-                                                moved += take.map { it.copy(sectionId = null) }
-                                                onChangeList(l.copy(reminders = keep, count = keep.count { !it.completed }))
-                                            }
-                                        }
-                                        val target = userLists.firstOrNull { it.id == targetListId }
-                                        if (target != null && moved.isNotEmpty()) {
-                                            val existingIds = target.reminders.map { it.id }.toHashSet()
-                                            val combined = target.reminders + moved.distinctBy { it.id }.filter { it.id !in existingIds }
-                                            onChangeList(target.copy(reminders = combined, count = combined.count { !it.completed }))
-                                        }
-                                    }
+                                    onMoveToList(rawIds, targetListId)
                                     showMoveListSheet = false
                                     selection.finish()
                                 }
                             },
-                            enabled = targetListId.isNotBlank()) {
+                            enabled = userLists.any { it.id == targetListId && it.acceptsReminders }) {
                             SfIcon("checkmark", stringResource(R.string.action_done), tint = Color.White)
                         }
                     },
@@ -719,7 +697,7 @@ internal fun SelectionToolbarOverlay(
             },
         ) {
             ListSelectionPage(
-                userLists = userLists,
+                userLists = userLists.filter { it.isGroup || it.acceptsReminders },
                 selectedListId = targetListId,
                 listState = listState,
                 onSelectList = { id -> targetListId = id },
@@ -848,7 +826,7 @@ internal fun SelectionToolbarOverlay(
                 .clickable {
                     close()
                     if (!isTemplateMode) {
-                        val targetLists = if (activeUserList != null) listOf(activeUserList) else userLists.filter { !it.isGroup }
+                        val targetLists = if (activeUserList != null) listOf(activeUserList) else userLists.filter { it.acceptsReminders }
                         val deletedPairs = targetLists.flatMap { list ->
                             list.reminders.filter { isSelected(list.id, it.id) }.map { list.id to it }
                         }

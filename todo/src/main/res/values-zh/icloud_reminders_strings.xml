@@ -36,7 +36,8 @@
     <string name="icloud_dedup_partial">已确认清理 %1$d / %2$d 个清单。%3$s</string>
     <string name="icloud_dedup_action">清理重复列表</string>
     <string name="icloud_dedup_title">清理重复列表？</string>
-    <string name="icloud_dedup_message">共检测到 %1$d 个重复列表（约 %2$d 条提醒）。每个同名组都会保留信息最完整/最原始的那 1 份，其余副本将软删至苹果「最近删除」（可恢复）。</string>
+    <string name="icloud_dedup_message">检测到 %1$d 份内容相同的清单副本，共 %2$d 条提醒。确认后将把以下副本移到苹果「最近删除」，每组保留一份。</string>
+    <string name="recovery_no_destination">没有可用的目标清单。恢复 iCloud 提醒需要可用的 iCloud 清单。</string>
     <string name="icloud_dedup_none_title">未发现重复列表</string>
     <string name="icloud_dedup_none_message">当前同步的 iCloud 列表没有重复副本。</string>
     <string name="icloud_dedup_confirm">移至「最近删除」</string>

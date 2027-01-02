@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="promo_download_notes_title">Download Notes on Android</string>
+    <string name="promo_download_notes_subtitle">Native Android companion syncing with Apple iCloud Notes</string>
+</resources>

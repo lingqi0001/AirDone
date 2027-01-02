@@ -50,8 +50,10 @@ internal val ListReminder.ringsAsAlarm: Boolean
     get() = urgent && dateEnabled && timeEnabled && dueAt != null
 
 internal object ReminderAlarmScheduler {
-    private const val CHANNEL_STANDARD = "todo_reminders_standard"
-    private const val CHANNEL_URGENT = "todo_reminders_urgent_alarm"
+    internal const val CHANNEL_STANDARD = "todo_reminders_standard"
+    internal const val CHANNEL_URGENT = "todo_reminders_urgent_alarm"
+    const val EXTRA_TRIGGER_AT = "scheduled_trigger_at"
+    const val ACTION_TEST = "com.todo.app.action.TEST_STANDARD"
 
     const val ACTION_FIRE_REMINDER = "com.todo.app.action.FIRE_REMINDER"
     const val ACTION_DISMISS_ALARM = "com.todo.app.action.DISMISS_ALARM"
@@ -102,7 +104,7 @@ internal object ReminderAlarmScheduler {
         } else {
             true
         }
-        val dndAccess = nm?.isNotificationPolicyAccessGranted == true
+        val dndAccess = nm?.getNotificationChannel(CHANNEL_URGENT)?.canBypassDnd() == true
         return UrgentCapabilityStatus(
             deviceName = resolveDeviceName(context),
             notificationsGranted = notificationsGranted,
@@ -207,7 +209,7 @@ internal object ReminderAlarmScheduler {
                 ).apply {
                     description = context.getString(R.string.notification_channel_urgent_desc)
                     enableVibration(true)
-                    setBypassDnd(true)
+                    if (nm.isNotificationPolicyAccessGranted) setBypassDnd(true)
                     lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
                     setSound(
                         alarmSound,
@@ -227,8 +229,9 @@ internal object ReminderAlarmScheduler {
         listId: String,
         dismissNotification: Boolean = true,
     ): Boolean {
-        cancelReminder(context, reminder.id, dismissNotification)
+        cancelReminder(context, reminder.id, dismissNotification, keepPending = true)
         if (reminder.completed || !reminder.dateEnabled) {
+            ReminderDelivery.forget(context, reminder.id)
             if (reminder.completed) {
                 reminder.subtasks.forEach { child -> cancelReminder(context, child.id, dismissNotification) }
             }
@@ -247,11 +250,15 @@ internal object ReminderAlarmScheduler {
             title = reminder.title,
             notes = reminder.notes,
             urgent = reminder.ringsAsAlarm,
+            triggerAt = triggerAt,
         )
+        val alarmClock = useAlarmClock(reminder, ReminderDelivery.enhanced(context))
         val dueScheduled = scheduleExactOrFallback(
             context, alarmManager, triggerAt, pendingIntent,
-            alarmDetails = if (reminder.ringsAsAlarm) reminderNotificationIntent(context, reminder.id, listId, reminder.id) else null,
+            alarmDetails = if (alarmClock) reminderNotificationIntent(context, reminder.id, listId, reminder.id) else null,
         )
+        if (reminder.ringsAsAlarm) ReminderDelivery.forget(context, reminder.id)
+        else ReminderDelivery.armed(context, reminder.id, triggerAt, dueScheduled)
         val earlyMinutes = reminder.earlyReminderMinutes
         if (earlyMinutes != null && earlyMinutes > 0) {
             val earlyTriggerAt = triggerAt - earlyMinutes * 60_000L
@@ -311,7 +318,8 @@ internal object ReminderAlarmScheduler {
      * re-arming a repeating alarm from inside its own firing so the notification that was just
      * delivered is not withdrawn again.
      */
-    fun cancelReminder(context: Context, reminderId: String, dismissNotification: Boolean = true) {
+    fun cancelReminder(context: Context, reminderId: String, dismissNotification: Boolean = true, keepPending: Boolean = false) {
+        if (!keepPending) ReminderDelivery.forget(context, reminderId)
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
         listOf(reminderId.hashCode(), reminderId.hashCode() xor 0x5A02E, reminderId.hashCode() xor 0xEA12).forEach { code ->
             val intent = Intent(context, ReminderAlarmReceiver::class.java).apply {
@@ -328,7 +336,10 @@ internal object ReminderAlarmScheduler {
                 pending.cancel()
             }
         }
-        if (dismissNotification) dismissAlarmNotification(context, reminderId)
+        if (dismissNotification) {
+            dismissAlarmNotification(context, reminderId)
+            dismissAlarmNotification(context, "${reminderId}_early")
+        }
     }
 
     fun dismissAlarmNotification(context: Context, reminderId: String) {
@@ -387,17 +398,26 @@ internal object ReminderAlarmScheduler {
         scheduleAll(context, UserListStore.load(context))
     }
 
+    fun reconcile(context: Context, before: List<UserList>, after: List<UserList>) {
+        staleAlarmIds(before, after).forEach { cancelReminder(context, it) }
+        // Unrelated sync edits must not withdraw posted notifications, snoozes or delayed alarms.
+        val previous = alarmEntries(before)
+        for ((id, entry) in alarmEntries(after)) {
+            if (entry != previous[id]) scheduleReminder(context, entry.second, entry.first, dismissNotification = false)
+        }
+    }
+
     /** Schedules every dated reminder (and nested subtask detail) from an in-memory snapshot. */
     fun scheduleAll(context: Context, lists: List<UserList>) {
         lists.forEach { list ->
             list.reminders.forEach { reminder ->
                 if (!reminder.completed && reminder.dateEnabled && reminder.dueAt != null) {
-                    scheduleReminder(context, reminder, list.id)
+                    scheduleReminder(context, reminder, list.id, dismissNotification = false)
                 }
                 reminder.subtasks.forEach { child ->
                     val detail = child.details
                     if (detail != null && !reminder.completed && !child.completed && detail.dateEnabled && detail.dueAt != null) {
-                        scheduleReminder(context, detail.copy(id = child.id, title = child.title, completed = false), list.id)
+                        scheduleReminder(context, detail.copy(id = child.id, title = child.title, completed = false), list.id, dismissNotification = false)
                     }
                 }
             }
@@ -526,7 +546,7 @@ internal object ReminderAlarmScheduler {
             if (alarmDetails != null && canExact) {
                 val showIntent = PendingIntent.getActivity(
                     context,
-                    0,
+                    pendingIntent.hashCode(),
                     alarmDetails,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                 )
@@ -540,6 +560,12 @@ internal object ReminderAlarmScheduler {
                 alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
             }
             true
+        } catch (error: SecurityException) {
+            // Exact access may be revoked after canScheduleExactAlarms() returns.
+            android.util.Log.w("ReminderAlarmScheduler", "Exact scheduling unavailable, trying inexact", error)
+            runCatching {
+                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
+            }.isSuccess
         } catch (error: IllegalStateException) {
             android.util.Log.w("ReminderAlarmScheduler", "Alarm not set (per-app alarm limit?)", error)
             false
@@ -556,6 +582,7 @@ internal object ReminderAlarmScheduler {
         notes: String,
         urgent: Boolean,
         targetId: String? = null,
+        triggerAt: Long = 0L,
     ): PendingIntent {
         val intent = Intent(context, ReminderAlarmReceiver::class.java).apply {
             this.action = action
@@ -565,6 +592,7 @@ internal object ReminderAlarmScheduler {
             putExtra(EXTRA_TITLE, title)
             putExtra(EXTRA_NOTES, notes)
             putExtra(EXTRA_URGENT, urgent)
+            putExtra(EXTRA_TRIGGER_AT, triggerAt)
         }
         return PendingIntent.getBroadcast(
             context,
@@ -583,14 +611,16 @@ internal object ReminderAlarmScheduler {
         notes: String,
         urgent: Boolean,
         targetId: String?,
-    ) {
+    ): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
-            return
+            return false
         }
         ensureNotificationChannels(context)
-        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false
+        if (!urgent && (!nm.areNotificationsEnabled() ||
+                nm.getNotificationChannel(CHANNEL_STANDARD)?.importance == NotificationManager.IMPORTANCE_NONE)) return false
         val contentIntent = PendingIntent.getActivity(
             context,
             reminderId.hashCode(),
@@ -672,7 +702,12 @@ internal object ReminderAlarmScheduler {
             )
             builder.addAction(0, context.getString(R.string.urgent_alarm_snooze), snooze)
         }
-        nm.notify(reminderId.hashCode(), builder.build())
+        try {
+            nm.notify(reminderId.hashCode(), builder.build())
+        } catch (error: SecurityException) {
+            android.util.Log.w("ReminderAlarmScheduler", "Notification permission changed", error)
+            return false
+        }
         if (urgent) {
             // A full-screen-intent notification only opens the alarm screen while the device is
             // locked or the screen is off; while the phone is in use it degrades to a heads-up
@@ -687,12 +722,17 @@ internal object ReminderAlarmScheduler {
             }
             runCatching { context.startActivity(directIntent) }
         }
+        return true
     }
 }
 
 internal class ReminderAlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == ReminderAlarmScheduler.ACTION_TEST) {
+            ReminderDelivery.receiveTest(context, intent.getLongExtra(ReminderAlarmScheduler.EXTRA_TRIGGER_AT, 0L))
+            return
+        }
         val reminderId = intent.getStringExtra(ReminderAlarmScheduler.EXTRA_REMINDER_ID) ?: return
         val listId = intent.getStringExtra(ReminderAlarmScheduler.EXTRA_LIST_ID)
         val title = intent.getStringExtra(ReminderAlarmScheduler.EXTRA_TITLE).orEmpty()
@@ -719,20 +759,24 @@ internal class ReminderAlarmReceiver : BroadcastReceiver() {
 
         val urgent = intent.getBooleanExtra(ReminderAlarmScheduler.EXTRA_URGENT, false)
         val targetId = intent.getStringExtra(ReminderAlarmScheduler.EXTRA_TARGET_ID)
-        ReminderAlarmScheduler.deliverNotification(context, reminderId, listId, title, notes, urgent, targetId)
+        // An alarm already dispatched by Android may race with a sync cancellation.
+        val reminder = if (listId != null) {
+            activeAlarmReminder(UserListStore.load(context), listId, targetId ?: reminderId) ?: return
+        } else null
+        if (targetId != null && reminder?.earlyReminderMinutes == null) return
+        val planned = intent.getLongExtra(ReminderAlarmScheduler.EXTRA_TRIGGER_AT, 0L)
+        if (!urgent && planned > 0 && listId != null && reminder != null) {
+            ReminderDelivery.post(context, listId, reminder, planned, recovered = false)
+        } else {
+            ReminderAlarmScheduler.deliverNotification(context, reminderId, listId, title, notes, urgent, targetId)
+        }
 
-        if (listId != null) {
-            val lists = UserListStore.load(context)
-            val reminders = lists.firstOrNull { it.id == listId }?.reminders.orEmpty()
-            val reminder = reminders.firstOrNull { it.id == reminderId } ?: reminders.asSequence()
-                .flatMap { it.subtasks.asSequence() }.firstOrNull { it.id == reminderId }
-                ?.let { child -> child.details?.copy(id = child.id, title = child.title, completed = child.completed) }
-            if (reminder != null && reminder.repeatRule?.isActive == true && !reminder.completed) {
-                val base = reminder.dueAt ?: System.currentTimeMillis()
-                val next = computeNextOccurrenceMillis(reminder, base, System.currentTimeMillis() + 1_000L)
-                if (next != null) {
-                    ReminderAlarmScheduler.scheduleReminder(context, reminder.copy(dueAt = next), listId, dismissNotification = false)
-                }
+        // An early alert must not replace the main alarm.
+        if (listId != null && targetId == null && reminder?.repeatRule?.isActive == true) {
+            val base = reminder.dueAt ?: return
+            val next = computeNextOccurrenceMillis(reminder, base, System.currentTimeMillis() + 1_000L)
+            if (next != null) {
+                ReminderAlarmScheduler.scheduleReminder(context, reminder.copy(dueAt = next), listId, dismissNotification = false)
             }
         }
     }
@@ -742,6 +786,8 @@ internal class ReminderBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
             AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED -> {
                 // A crash during import may leave a half-written payload on disk. Restore it

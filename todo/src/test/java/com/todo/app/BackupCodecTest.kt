@@ -130,7 +130,7 @@ class BackupCodecTest {
                 createdAt = 1_700_000_000_000L,
                 subtasks = listOf(ReminderSubtask(id = "deleted-subtask-1", title = "Old child")),
             ),
-            deletedAt = 1_796_000_000_000L,
+            deletedAt = System.currentTimeMillis() - 60_000L,
             originalListId = defaultList.id,
         )
         val smartPrefs = UserListStore.defaultSmartListPreferences() +
@@ -155,6 +155,22 @@ class BackupCodecTest {
         data = snapshot,
         includeMedia = media,
     )
+
+    @Test
+    fun monthEndAnchorSurvivesBackup() {
+        val source = sampleSnapshot()
+        val list = source.lists.first()
+        val r = list.reminders.single().copy(
+            repeatRule = ReminderRepeatRule(preset = RepeatPreset.Monthly),
+            dueAt = Instant.parse("2030-02-28T11:30:00Z").toEpochMilli(),
+            repeatAnchorDay = 31,
+            timeZoneId = "UTC",
+        )
+        val updated = source.copy(lists = listOf(list.copy(reminders = listOf(r))) + source.lists.drop(1))
+        val restored = BackupCodec.decode(encode(updated, media = false)).data.lists.first().reminders.single()
+        assertEquals(31, restored.repeatAnchorDay)
+        assertEquals(Instant.parse("2030-03-31T11:30:00Z").toEpochMilli(), completeReminder(restored, restored.dueAt!!).dueAt)
+    }
 
     @Test
     fun exportRoundTripPreservesEveryFieldAndStripsMedia() {
@@ -390,15 +406,16 @@ class BackupCodecTest {
         reminder.put("createdAt", 1_700_000_000_123.6)
         reminder.put("dueAt", 1_800_000_000_456.4)
         reminder.put("completedAt", 1_750_000_000_789.5)
+        val deletedAt = System.currentTimeMillis() - 60_000L
         data.getJSONArray("recentlyDeleted").getJSONObject(0)
-            .put("deletedAt", 1_796_000_000_001.49)
+            .put("deletedAt", deletedAt + 0.49)
 
         val decoded = BackupCodec.decode(json.toString(), expectMediaIncluded = false).data
         val decodedReminder = decoded.lists[0].reminders.single()
         assertEquals(1_700_000_000_124L, decodedReminder.createdAt)
         assertEquals(1_800_000_000_456L, decodedReminder.dueAt)
         assertEquals(1_750_000_000_790L, decodedReminder.completedAt)
-        assertEquals(1_796_000_000_001L, decoded.recentlyDeleted.single().deletedAt)
+        assertEquals(deletedAt, decoded.recentlyDeleted.single().deletedAt)
     }
 
     @Test

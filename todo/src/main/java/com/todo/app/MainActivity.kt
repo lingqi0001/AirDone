@@ -713,6 +713,7 @@ fun TodoApp() {
             val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
                 if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
                     AppUpdateController.resumeInstallIfPermitted(context)
+                    ReminderDelivery.onResume(context.applicationContext)
                     if (ICloudRemindersController.account != null && ICloudRemindersController.enabled) {
                         ICloudRemindersController.syncNow(context, silent = true)
                     }
@@ -886,8 +887,23 @@ fun TodoApp() {
                 android.widget.Toast.makeText(context, R.string.icloud_purge_busy, android.widget.Toast.LENGTH_SHORT).show()
                 return
             }
-            val resolvedTargetId = targetListId ?: RecentlyDeletedStore.defaultRecoveryListId(userLists) ?: return
-            val targetIdx = userLists.indexOfFirst { it.id == resolvedTargetId && !it.isGroup }
+            if (targetListId == null) {
+                // "Recover All" must not send local items to iCloud just because the
+                // trash also contains cloud records. Only an explicit move may do that.
+                val (cloud, local) = ids.partition { it.startsWith(ICLOUD_ID_PREFIX) }
+                if (cloud.isNotEmpty() && local.isNotEmpty()) {
+                    recoverDeletedRemindersToList(local.toSet(), null)
+                    recoverDeletedRemindersToList(cloud.toSet(), null)
+                    return
+                }
+            }
+            val targets = RecentlyDeletedStore.recoveryTargets(userLists, ids)
+            val resolvedTargetId = targetListId ?: RecentlyDeletedStore.defaultRecoveryListId(targets)
+            if (targets.none { it.id == resolvedTargetId }) {
+                android.widget.Toast.makeText(context, R.string.recovery_no_destination, android.widget.Toast.LENGTH_SHORT).show()
+                return
+            }
+            val targetIdx = userLists.indexOfFirst { it.id == resolvedTargetId }
             if (targetIdx < 0) return
             val target = userLists[targetIdx]
             val toRecover = recentlyDeleted.filter { it.reminder.id in ids }.map { it.reminder.copy(sectionId = null) }
@@ -1593,7 +1609,16 @@ fun TodoApp() {
                 )
             } ?: glassColors
         }
+        var pendingGuideUrgent by rememberSaveable { mutableStateOf<Boolean?>(null) }
+        val onReminderScheduled = remember(context) {
+            { reminder: ListReminder, previous: ListReminder? ->
+                if (needsBackgroundGuide(reminder, previous, context.backgroundGuideShown())) {
+                    pendingGuideUrgent = reminder.ringsAsAlarm
+                }
+            }
+        }
         CompositionLocalProvider(
+            LocalReminderScheduled provides onReminderScheduled,
             io.github.neoruaa.glasmio.ui.LocalGlasmioPixelMenu provides pixelMenuStyle,
             io.github.neoruaa.glasmio.ui.LocalGlasmioPixelControls provides pixelMenuStyle,
             io.github.neoruaa.glasmio.core.LocalGlassColors provides appColors,
@@ -2103,6 +2128,7 @@ fun TodoApp() {
                         }
                         route == "recently-deleted" -> stringResource(R.string.copy_main_activity_recently_deleted)
                         route == "settings/account" -> stringResource(R.string.account_title)
+                        route == "settings/reminders" -> stringResource(R.string.reminder_alarm_permissions)
                         route == "about" -> stringResource(R.string.settings_title)
                         route == "downloads" -> stringResource(R.string.dp_download_other_versions)
                         route == "sync" || route.startsWith("sync/") -> stringResource(syncPageTitle(route))
@@ -2468,6 +2494,8 @@ fun TodoApp() {
                                         }
                                     } else if (route == "widgets") {
                                         DesktopWidgetsScreen(pageBackgroundColor = tabPageBackground)
+                                    } else if (route == "settings/reminders") {
+                                        ReminderSettingsPage(tabPageBackground)
                                     } else if (route == "settings/account") {
                                         AccountSheet(
                                             visible = true,
@@ -2486,6 +2514,7 @@ fun TodoApp() {
                                             onOpenICloudReminders = { openRoute("icloud-reminders") },
                                             onOpenSupportMatrix = { openRoute("support-matrix") },
                                             onOpenAccount = { openRoute("settings/account") },
+                                            onOpenReminderSettings = { openRoute("settings/reminders") },
                                             sidebarHomeActive = isSidebarHomeActive,
                                             sidebarHomeModeEnabled = sidebarHomeModeEnabled,
                                             onSidebarHomeModeEnabledChange = { enabled ->
@@ -3021,15 +3050,14 @@ fun TodoApp() {
                             onMoveToRecentlyDeleted = ::moveRemindersToRecentlyDeleted,
                             onMoveToList = { ids, targetId ->
                                 val sourceRoute = backStack.lastOrNull()
+                                val source = selectionSourceList(sourceRoute, userLists)
                                 val sourceLists = when {
-                                    sourceRoute != null && sourceRoute.startsWith("user-list:") -> {
-                                        listOfNotNull(userLists.firstOrNull { it.id == sourceRoute.removePrefix("user-list:") })
-                                    }
+                                    source != null -> listOf(source)
                                     sourceRoute != null && sourceRoute.startsWith("group:") -> {
                                         val groupId = sourceRoute.removePrefix("group:")
                                         userLists.filter { !it.isGroup && it.parentGroupId == groupId }
                                     }
-                                    else -> emptyList()
+                                    else -> userLists.filter { it.acceptsReminders }
                                 }
                                 moveToList(sourceLists.mapTo(mutableSetOf()) { it.id }, ids, targetId)
                             },
@@ -3370,13 +3398,17 @@ fun TodoApp() {
                             PocketBaseShareApi.pushListUpdateAsync(context, userLists[oldIdx])
                         }
                         val finalReminder = updatedList.reminders.firstOrNull { it.id == reminder.id } ?: reminder
-                        ReminderAlarmScheduler.scheduleReminder(context, finalReminder, resolvedListId)
+                        val scheduled = ReminderAlarmScheduler.scheduleReminder(context, finalReminder, resolvedListId)
+                        if (scheduled) onReminderScheduled(finalReminder, editingReminderPair?.second.takeIf { oldIdx >= 0 })
                     }
                     editingReminderPair = null
                     reminderOpenedFromNotification = false
                 },
             )
 
+            BackgroundGuideDialog(pendingGuideUrgent, showNewReminderSheet || notificationSubtask != null) {
+                pendingGuideUrgent = null
+            }
             LanSyncConfirmDialog()
 
             val shareListTarget = shareListId?.let { id -> userLists.firstOrNull { it.id == id } }

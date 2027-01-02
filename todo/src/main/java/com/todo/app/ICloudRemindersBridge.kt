@@ -982,6 +982,9 @@ internal fun RItem.toLocalReminder(
         tags = detail?.tags.orEmpty(),
         imageUris = imagePaths,
         repeatRule = resolvedRepeat,
+        repeatAnchorDay = existingLocal?.repeatAnchorDay?.takeIf {
+            existingLocal.dueAt?.div(1000L) == dueMs?.div(1000L) && localRepeat?.preset == resolvedRepeat?.preset
+        },
         earlyReminderMinutes = detail?.earlyAlertMinutes?.toInt(),
         locationEnabled = hasLoc,
         locationPreset = resolvedLocPreset,
@@ -2335,7 +2338,7 @@ internal object ICloudRemindersController {
                         val currentLists = currentListsProvider?.invoke()
                         if (currentLists == null || finalLists != currentLists) {
                             runWithoutSyncTrigger { onListsUpdated?.invoke(finalLists) }
-                            runCatching { ReminderAlarmScheduler.scheduleAll(app, finalLists) }
+                            runCatching { ReminderAlarmScheduler.reconcile(app, pass.change.after, finalLists) }
                         }
                         val currentPins = currentPinsProvider?.invoke()
                         if (currentPins == null || finalPins != currentPins) {
@@ -2388,7 +2391,7 @@ internal object ICloudRemindersController {
                         val currentLists = currentListsProvider?.invoke()
                         if (currentLists == null || partial.newAfter != currentLists) {
                             runWithoutSyncTrigger { onListsUpdated?.invoke(partial.newAfter) }
-                            runCatching { ReminderAlarmScheduler.scheduleAll(app, partial.newAfter) }
+                            runCatching { ReminderAlarmScheduler.reconcile(app, pass.change.after, partial.newAfter) }
                         }
                         val currentPins = currentPinsProvider?.invoke()
                         if (currentPins == null || partial.newPins != currentPins) {
@@ -2427,7 +2430,7 @@ internal object ICloudRemindersController {
                                 UserListStore.save(app, merged)
                                 onListsUpdated?.invoke(merged)
                             }
-                            runCatching { ReminderAlarmScheduler.scheduleAll(app, merged) }
+                            runCatching { ReminderAlarmScheduler.reconcile(app, current, merged) }
                         }
                         val validIds = merged.filterNot { it.isGroup }.mapTo(mutableSetOf()) { it.id }
                         val currentPins = currentPinsProvider?.invoke() ?: UserListStore.loadPinnedListIds(app)
@@ -2707,7 +2710,7 @@ internal object ICloudRemindersController {
                     }
                 }
                 if (!committed) return@withContext
-                runCatching { ReminderAlarmScheduler.scheduleAll(app, finalLists) }
+                runCatching { ReminderAlarmScheduler.reconcile(app, pass.change.after, finalLists) }
             } else if (syncMode != ICloudSyncMode.UploadOnly) {
                 val partial = mergeRemoteWhileUploadPending(
                     change = pass.change,
@@ -2742,7 +2745,7 @@ internal object ICloudRemindersController {
                 }
                 if (!committed) return@withContext
                 pruneConvergedReceipts(pass.receipts, partial)
-                runCatching { ReminderAlarmScheduler.scheduleAll(app, partial.newAfter) }
+                runCatching { ReminderAlarmScheduler.reconcile(app, pass.change.after, partial.newAfter) }
             }
         } else if (syncMode != ICloudSyncMode.UploadOnly && !ICloudJournal.has(app, owner)) {
             val current = UserListStore.load(app)
@@ -2778,7 +2781,7 @@ internal object ICloudRemindersController {
                     }
                 }
                 if (!applied) return@withContext
-                if (merged != current) runCatching { ReminderAlarmScheduler.scheduleAll(app, merged) }
+                if (merged != current) runCatching { ReminderAlarmScheduler.reconcile(app, current, merged) }
             }
         }
 
@@ -2812,6 +2815,8 @@ internal object ICloudRemindersController {
     data class DuplicateReport(
         val listGuids: List<String>,
         val reminderCount: Int,
+        // Recheck the actual candidates on confirmation, even if the count stayed the same.
+        val candidates: List<UserList>,
     )
 
     private fun pruneConvergedReceipts(receipts: ICloudReceipts, partial: PartialRemoteMerge) {
@@ -2849,31 +2854,6 @@ internal object ICloudRemindersController {
                 else -> false
             }
         }
-    }
-
-    private fun richDetailScore(list: UserList): Int {
-        var score = list.sections.size * 10
-        for (r in list.reminders) {
-            if (r.tags.isNotEmpty()) score += 5
-            if (r.url.isNotBlank()) score += 5
-            if (r.imageUris.isNotEmpty()) score += 10
-            if (r.locationEnabled) score += 8
-            if (r.whenMessagingEnabled) score += 8
-            if (r.repeatRule?.isActive == true) score += 4
-            if (r.earlyReminderMinutes != null) score += 4
-            if (r.sectionId != null) score += 2
-        }
-        return score
-    }
-
-    private fun titleSetOverlap(a: UserList, b: UserList): Double {
-        val sa = a.reminders.map { it.title.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
-        val sb = b.reminders.map { it.title.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
-        if (sa.isEmpty() && sb.isEmpty()) return 1.0
-        if (sa.isEmpty() || sb.isEmpty()) return 0.0
-        val inter = sa.intersect(sb).size.toDouble()
-        val union = sa.union(sb).size.toDouble()
-        return if (union == 0.0) 1.0 else inter / union
     }
 
     data class LocalMigrationReport(
@@ -2922,29 +2902,12 @@ internal object ICloudRemindersController {
     }
 
     fun scanDuplicateLists(): DuplicateReport {
-        val lists = currentListsProvider?.invoke().orEmpty()
-        val icloudLists = lists.filter { it.id.startsWith(ICLOUD_ID_PREFIX) && !it.isGroup && it.listType != UserListType.SmartList }
-        val dupGuids = mutableListOf<String>()
-        var dupRems = 0
-        for ((_, group) in icloudLists.groupBy { it.name.trim() }) {
-            if (group.size <= 1) continue
-            val ranked = group.sortedWith(
-                compareByDescending<UserList> { richDetailScore(it) }
-                    .thenByDescending { it.reminders.size }
-                    .thenBy { it.id },
-            )
-            val kept = mutableListOf<UserList>()
-            for (candidate in ranked) {
-                val matchesKept = kept.any { k -> titleSetOverlap(k, candidate) >= 0.7 }
-                if (matchesKept) {
-                    dupGuids.add(candidate.id.removePrefix(ICLOUD_ID_PREFIX))
-                    dupRems += candidate.reminders.size
-                } else {
-                    kept.add(candidate)
-                }
-            }
-        }
-        return DuplicateReport(dupGuids, dupRems)
+        val duplicates = duplicateCloudLists(currentListsProvider?.invoke().orEmpty())
+        return DuplicateReport(
+            duplicates.map { it.id.removePrefix(ICLOUD_ID_PREFIX) },
+            duplicates.sumOf { it.reminders.size },
+            duplicates,
+        )
     }
 
     fun cleanDuplicateLists(

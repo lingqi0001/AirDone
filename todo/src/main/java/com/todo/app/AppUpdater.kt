@@ -171,6 +171,10 @@ internal object AppUpdater {
         return host in ALLOWED_UPDATE_HOSTS
     }
 
+    // The releases API serves metadata only. Never use it as an APK source.
+    internal fun isAllowedMetadataUrl(raw: String): Boolean =
+        isAllowedUpdateUrl(raw) || raw == latestReleaseApiUrl(BuildConfig.UPDATE_REPO)
+
     fun isNewerUpdate(
         info: AppUpdateInfo,
         currentVersionCode: Int,
@@ -249,11 +253,24 @@ internal object AppUpdater {
             val a = assets.optJSONObject(i) ?: continue
             val name = a.optString("name").trim()
             if (!name.endsWith(".apk", ignoreCase = true)) continue
-            apkName = name
-            apkUrl = a.optString("browser_download_url").trim()
-            sizeBytes = a.optLong("size", 0L).coerceAtLeast(0L)
-            sha256 = a.optString("digest").trim().removePrefix("sha256:").lowercase(Locale.ROOT)
-            break
+            val lower = name.lowercase(Locale.ROOT)
+            if (lower.startsWith("notes-") || lower.contains("wear")) continue
+            val candidateUrl = a.optString("browser_download_url").trim()
+            val candidateSize = a.optLong("size", 0L).coerceAtLeast(0L)
+            val candidateSha = a.optString("digest").trim().removePrefix("sha256:").lowercase(Locale.ROOT)
+            if (lower.startsWith("chrono-reminders-")) {
+                apkName = name
+                apkUrl = candidateUrl
+                sizeBytes = candidateSize
+                sha256 = candidateSha
+                break
+            }
+            if (apkName.isEmpty()) {
+                apkName = name
+                apkUrl = candidateUrl
+                sizeBytes = candidateSize
+                sha256 = candidateSha
+            }
         }
         val versionCode = APK_VERSION_CODE_REGEX.find(apkName)?.groupValues?.get(1)?.toIntOrNull()
             ?: BODY_VERSION_CODE_REGEX.find(body)?.groupValues?.get(1)?.toIntOrNull()
@@ -284,10 +301,11 @@ internal object AppUpdater {
         else String.format(Locale.US, "%.0f KB", (bytes.toDouble() / 1024.0).coerceAtLeast(1.0))
     }
 
-    private fun openSafeConnection(startUrl: String, accept: String? = null): HttpURLConnection {
+    private fun openSafeConnection(startUrl: String, accept: String? = null, metadata: Boolean = false): HttpURLConnection {
         var current = startUrl
         repeat(MAX_REDIRECTS + 1) {
-            if (!isAllowedUpdateUrl(current)) {
+            val allowed = if (metadata) isAllowedMetadataUrl(current) else isAllowedUpdateUrl(current)
+            if (!allowed) {
                 throw SecurityException("untrusted_url")
             }
             val conn = (URL(current).openConnection() as HttpURLConnection).apply {
@@ -313,7 +331,7 @@ internal object AppUpdater {
     }
 
     fun fetchText(url: String, accept: String? = null): String {
-        val conn = openSafeConnection(url, accept)
+        val conn = openSafeConnection(url, accept, metadata = true)
         try {
             if (conn.responseCode !in 200..299) {
                 throw IllegalStateException("http_${conn.responseCode}")

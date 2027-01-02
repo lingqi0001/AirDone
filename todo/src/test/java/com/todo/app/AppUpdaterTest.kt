@@ -13,6 +13,15 @@ class AppUpdaterTest {
     private val validSha = "a".repeat(64)
 
     @Test
+    fun releasesEndpointIsAllowedForMetadataOnly() {
+        val endpoint = AppUpdater.latestReleaseApiUrl(BuildConfig.UPDATE_REPO)
+        assertTrue(AppUpdater.isAllowedMetadataUrl(endpoint))
+        assertFalse(AppUpdater.isAllowedUpdateUrl(endpoint))
+        assertFalse(AppUpdater.isAllowedMetadataUrl(AppUpdater.latestReleaseApiUrl("someone/other")))
+        assertFalse(AppUpdater.isAllowedMetadataUrl(endpoint.replace("https:", "http:")))
+    }
+
+    @Test
     fun allowedUpdateUrlsRequireHttpsAndTrustedGitHubHosts() {
         assertTrue(AppUpdater.isAllowedUpdateUrl("https://github.com/lingqi0001/AirDone/releases/download/v1.0.6/app.apk"))
         assertTrue(AppUpdater.isAllowedUpdateUrl("https://release-assets.githubusercontent.com/github-production-release-asset/123/456"))
@@ -63,6 +72,18 @@ class AppUpdaterTest {
                   "name": "README.txt",
                   "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/v1.0.8/README.txt",
                   "size": 100
+                },
+                {
+                  "name": "notes-0.1.0-1.apk",
+                  "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/notes-v0.1.0/notes-0.1.0-1.apk",
+                  "size": 11111111,
+                  "digest": "sha256:${"b".repeat(64)}"
+                },
+                {
+                  "name": "reminders-wear-20001.apk",
+                  "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/v1.0.8/reminders-wear-20001.apk",
+                  "size": 22222222,
+                  "digest": "sha256:${"c".repeat(64)}"
                 },
                 {
                   "name": "chrono-reminders-1.0.8-10006.apk",

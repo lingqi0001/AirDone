@@ -50,6 +50,19 @@ class SyncAndRepeatFixesTest {
     }
 
     @Test
+    fun shortMonthDoesNotResetAnchorAcrossCompletionAndReload() {
+        fun at(date: String) = LocalDate.parse(date).atTime(11, 30).atZone(ZoneId.of("UTC")).toInstant().toEpochMilli()
+        for (day in 28..31) {
+            val item = ListReminder(title = "rent", dueAt = at("2030-01-$day"), timeZoneId = "UTC",
+                repeatRule = ReminderRepeatRule(preset = RepeatPreset.Monthly))
+            val february = completeReminder(item, item.dueAt!!)
+            assertEquals(at("2030-02-28"), february.dueAt)
+            val saved = readReminders(writeReminders(listOf(february))).single()
+            assertEquals(at("2030-03-$day"), completeReminder(saved, saved.dueAt!!).dueAt)
+        }
+    }
+
+    @Test
     fun monthEndRepeatDoesNotDriftAndOldHourlyRulesStillResolve() {
         val zone = ZoneId.systemDefault()
         fun millis(d: LocalDate) = ZonedDateTime.of(d, LocalTime.NOON, zone).toInstant().toEpochMilli()

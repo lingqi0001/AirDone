@@ -191,6 +191,7 @@ internal fun SmartListDetailContent(
     val colors = LocalGlassColors.current
         val pageBackgroundColor = if (colors.isDark) Color.Black else Color(0xFFF2F1F6)
     val context = LocalContext.current
+    val onReminderScheduled = LocalReminderScheduled.current
     val density = LocalDensity.current
     val focusManager = LocalFocusManager.current
     val imeInsets = WindowInsets.ime
@@ -607,7 +608,9 @@ internal fun SmartListDetailContent(
         val targetList = latestUserLists.firstOrNull { it.id == listId } ?: return
         val nextReminders = targetList.reminders + reminder
         latestOnChange(targetList.copy(reminders = nextReminders, count = nextReminders.count { !it.completed }))
-        ReminderAlarmScheduler.scheduleReminder(context, reminder, targetList.id)
+        if (ReminderAlarmScheduler.scheduleReminder(context, reminder, targetList.id)) {
+            onReminderScheduled(reminder, null)
+        }
     }
 
     if (false) {
@@ -3141,7 +3144,7 @@ private fun Modifier.smartSectionFooterShift(sectionKey: String?): Modifier {
     return this.graphicsLayer { translationY = shift }
 }
 
-private fun commitSmartListAggregateDrop(
+internal fun commitSmartListAggregateDrop(
     smartListId: String,
     groupByTime: Boolean,
     drop: AggregateDragDrop,
@@ -3181,7 +3184,9 @@ private fun commitSmartListAggregateDrop(
     val targetList = userLists.firstOrNull { !it.isGroup && it.id == targetListId } ?: return
 
     var updatedReminder = when (smartListId) {
-        "today" -> if (groupByTime) {
+        "today" -> if (groupByTime && drop.isSameView && drop.targetSectionId == drop.moving.sectionId) {
+            baseReminder
+        } else if (groupByTime) {
             val bucketName = drop.targetSectionId?.removePrefix("today:")
             val bucket = runCatching { TodayTimeBucket.valueOf(bucketName ?: "") }.getOrNull()
             val targetTime = when (bucket) {

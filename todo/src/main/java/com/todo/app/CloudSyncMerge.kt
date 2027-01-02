@@ -347,6 +347,7 @@ internal object CloudSyncMerge {
             sectionId = pickFieldB(b != null, b?.sectionId, local.sectionId, remote.sectionId, preferRemote),
             createdAt = minOf(local.createdAt, remote.createdAt),
             dueAt = pickFieldB(b != null, b?.dueAt, local.dueAt, remote.dueAt, preferRemote),
+            repeatAnchorDay = pickFieldB(b != null, b?.repeatAnchorDay, local.repeatAnchorDay, remote.repeatAnchorDay, preferRemote),
             priority = pickFieldB(b != null, b?.priority, local.priority, remote.priority, preferRemote),
             url = pickFieldB(b != null, b?.url, local.url, remote.url, preferRemote),
             webLinks = run {

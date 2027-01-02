@@ -3,6 +3,13 @@ package com.todo.app
 internal val UserList.acceptsReminders: Boolean
     get() = !isGroup && listType != UserListType.SmartList
 
+/** Built-in and custom smart lists both select reminders in their backing lists. */
+internal fun selectionSourceList(route: String?, lists: List<UserList>): UserList? {
+    if (route == null || !route.startsWith("user-list:")) return null
+    val id = route.removePrefix("user-list:")
+    return lists.firstOrNull { it.id == id && it.acceptsReminders }
+}
+
 /** Prepare one snapshot. A missing target or an ID collision never removes the source. */
 internal fun moveReminders(
     lists: List<UserList>,

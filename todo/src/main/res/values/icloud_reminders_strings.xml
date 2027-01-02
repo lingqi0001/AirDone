@@ -36,7 +36,8 @@
     <string name="icloud_dedup_partial">Confirmed %1$d of %2$d lists. %3$s</string>
     <string name="icloud_dedup_action">Clean Duplicate Lists</string>
     <string name="icloud_dedup_title">Clean Duplicate Lists?</string>
-    <string name="icloud_dedup_message">Found %1$d duplicate list(s) (%2$d reminder(s)). For each group, the richest/original copy will be kept and duplicates will be moved to Apple\'s Recently Deleted (recoverable).</string>
+    <string name="icloud_dedup_message">Found %1$d duplicate lists containing %2$d reminders. Move the copies below to Recently Deleted in Apple Reminders and keep one of each?</string>
+    <string name="recovery_no_destination">No available destination. To restore iCloud reminders, choose an iCloud list.</string>
     <string name="icloud_dedup_none_title">No Duplicates Found</string>
     <string name="icloud_dedup_none_message">All synced iCloud lists look unique.</string>
     <string name="icloud_dedup_confirm">Move Duplicates to Recently Deleted</string>

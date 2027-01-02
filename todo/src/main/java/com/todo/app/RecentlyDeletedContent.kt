@@ -552,13 +552,9 @@ internal fun RecentlyDeletedSelectionBar(
     val moveListState = rememberLazyListState()
     val moveSheetState = rememberGlasmioSheetState(skipPartiallyExpanded = true)
     val moveSheetTitle = stringResource(R.string.copy_recently_deleted_content_move_to_list)
-    var targetListId by remember {
-        mutableStateOf(RecentlyDeletedStore.defaultRecoveryListId(userLists).orEmpty())
-    }
-    LaunchedEffect(showMoveSheet) {
-        if (showMoveSheet) {
-            targetListId = RecentlyDeletedStore.defaultRecoveryListId(userLists).orEmpty()
-        }
+    val targets = RecentlyDeletedStore.recoveryTargets(userLists, moveTargetIds.orEmpty())
+    var targetListId by remember(moveTargetIds, targets.map { it.id }) {
+        mutableStateOf(RecentlyDeletedStore.defaultRecoveryListId(targets).orEmpty())
     }
     GlasmioBottomSheet(
         visible = showMoveSheet,
@@ -592,8 +588,10 @@ internal fun RecentlyDeletedSelectionBar(
             )
         },
     ) {
-        ListSelectionPage(
-            userLists = userLists,
+        if (targets.isEmpty()) {
+            Text(stringResource(R.string.recovery_no_destination), modifier = Modifier.padding(20.dp))
+        } else ListSelectionPage(
+            userLists = targets,
             selectedListId = targetListId,
             listState = moveListState,
             onSelectList = { targetListId = it },
