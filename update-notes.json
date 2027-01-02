@@ -1,0 +1,23 @@
+{
+  "versionCode": 1,
+  "versionName": "0.1.0",
+  "tag": "notes-v0.1.0",
+  "apkUrl": "https://github.com/lingqi0001/AirDone/releases/download/notes-v0.1.0/notes-0.1.0-1.apk",
+  "sha256": "7a2ee6f92782c9417fceec15c9aa10fe9a110524679dba8982f102682498ef50",
+  "sizeBytes": 84803217,
+  "notes": "• First public Android preview of Notes with direct iCloud Notes sync.\n• Supports rich text formatting, folders, inline tables (drag to reorder rows/columns, cell formatting, undo/redo) and attachments.\n• Independent in-app updater via update-notes.json (does not affect Reminders updates).",
+  "publishedAt": "2027-01-02T03:57:29Z",
+  "notesByLocale": {
+    "en": "• First public Android preview of Notes with direct iCloud Notes sync.\n• Supports rich text formatting, folders, inline tables (drag to reorder rows/columns, cell formatting, undo/redo) and attachments.\n• Independent in-app updater via update-notes.json (does not affect Reminders updates).",
+    "zh-Hans": "• Notes 安卓版首个公开预览版本，直连苹果 iCloud 备忘录同步。\n• 支持富文本格式、文件夹、表格（拖动交换行列、单元格格式、撤销/重做）与附件。\n• 内置独立应用更新器（仅读取 update-notes.json，不影响提醒事项更新）。",
+    "zh-Hant": "• Notes Android 版首個公開預覽版本，直連 Apple iCloud 備忘錄同步。\n• 支援富文本格式、資料夾、表格（拖曳交換列/欄、儲存格格式、復原/重做）與附件。\n• 內建獨立更新器（僅讀取 update-notes.json，不影響提醒事項更新）。",
+    "ja": "• iCloud メモに直接同期する Notes Android 版の初回公開プレビューです。\n• リッチテキスト、フォルダ、インライン表（ドラッグで並べ替え・書式設定・元に戻す/やり直す）、添付ファイルに対応。\n• 独立した更新機構（update-notes.json を参照し、Reminders の更新には影響しません）。",
+    "es": "• Primera vista previa pública de Notes para Android con sincronización directa con iCloud Notes.\n• Incluye texto enriquecido, carpetas, tablas integradas (arrastrar para reordenar, formato de celdas, deshacer/rehacer) y adjuntos.\n• Actualizador independiente mediante update-notes.json (no afecta a Reminders).",
+    "ko": "• Apple iCloud 메모와 직접 동기화되는 Notes Android 첫 공개 프리뷰입니다.\n• 서식 있는 텍스트, 폴더, 인라인 표(드래그로 행/열 이동, 셀 서식, 실행 취소/다시 실행) 및 첨부 파일을 지원합니다.\n• 독립 인앱 업데이터(update-notes.json 사용, Reminders 업데이트에 영향 없음).",
+    "it": "• Prima anteprima pubblica di Notes per Android con sincronizzazione diretta con Note di iCloud.\n• Supporta testo formattato, cartelle, tabelle integrate (trascinamento righe/colonne, formattazione celle, annulla/ripeti) e allegati.\n• Updater indipendente tramite update-notes.json (non influisce su Reminders).",
+    "fr": "• Première version preview publique de Notes pour Android avec synchronisation directe iCloud Notes.\n• Prend en charge le texte enrichi, les dossiers, les tableaux intégrés (glisser pour réorganiser, mise en forme, annuler/rétablir) et les pièces jointes.\n• Mise à jour indépendante via update-notes.json (n’affecte pas Reminders).",
+    "ar": "• أول إصدار معاينة عام لتطبيق Notes على Android مع مزامنة مباشرة لملاحظات iCloud.\n• يدعم النص المنسق والمجلدات والجداول المضمنة (السحب لإعادة الترتيب، تنسيق الخلايا، التراجع/الإعادة) والمرفقات.\n• محدّث مستقل عبر update-notes.json (لا يؤثر على تحديثات Reminders).",
+    "nl": "• Eerste openbare Android-preview van Notes met directe iCloud-notities-synchronisatie.\n• Ondersteunt opgemaakte tekst, mappen, tabellen (slepen om te herordenen, celopmaak, ongedaan maken/opnieuw) en bijlagen.\n• Onafhankelijke updater via update-notes.json (heeft geen invloed op Reminders-updates).",
+    "de": "• Erste öffentliche Android-Vorschau von Notes mit direkter iCloud-Notizen-Synchronisierung.\n• Unterstützt formatierten Text, Ordner, Tabellen (Ziehen zum Neuordnen, Zellenformatierung, Rückgängig/Wiederholen) und Anhänge.\n• Unabhängiger Updater über update-notes.json (beeinflusst Reminders-Updates nicht)."
+  }
+}
