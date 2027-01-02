@@ -1,6 +1,8 @@
 <p align="center">
   <img src="docs/images/chrono/reminders.png" width="128" height="128" alt="">
   <img src="docs/images/chrono/notes.png" width="128" height="128" alt="">
+  <img src="docs/images/chrono/calendar.png" width="128" height="128" alt="">
+  <img src="docs/images/chrono/photos.png" width="128" height="128" alt="">
 </p>
 
 <h1 align="center">AirDone</h1>
@@ -35,6 +37,16 @@
       <td align="center" valign="top">
         <a href="https://github.com/lingqi0001/AirDone/releases/download/notes-v0.1.1/notes-0.1.1-2.apk"><img src="docs/images/chrono/download-android.svg" width="220" alt="Download Notes for Android (APK)"></a><br>
         <sub>APK · Android 10+</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" valign="middle">
+        <img src="docs/images/chrono/calendar.png" width="20" height="20" alt="">&nbsp;<strong>Calendar</strong><br>
+        <sub>Coming Soon · Android 10+</sub>
+      </td>
+      <td align="center" valign="middle">
+        <img src="docs/images/chrono/photos.png" width="20" height="20" alt="">&nbsp;<strong>Photos</strong><br>
+        <sub>Coming Soon · Android 10+</sub>
       </td>
     </tr>
   </tbody>
