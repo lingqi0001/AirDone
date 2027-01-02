@@ -6,7 +6,7 @@
 <h1 align="center">AirDone</h1>
 
 <p align="center">
-  <strong>Edit on Android with the same UI as Apple Reminders, and view everything instantly on your Apple device.</strong>
+  <strong>Your Apple Reminders and Notes, native on Android and always in sync with iCloud.</strong>
 </p>
 
 <p align="center"><strong>English</strong> · <a href="docs/i18n/README.zh-CN.md">简体中文</a> · <a href="docs/i18n/README.zh-TW.md">繁體中文</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.it.md">Italiano</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.ar.md">العربية</a> · <a href="docs/i18n/README.nl.md">Nederlands</a> · <a href="docs/i18n/README.de.md">Deutsch</a></p>
@@ -18,12 +18,21 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-2e9ef7?style=flat-square&labelColor=1d1f21" alt="license GPL-3.0"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/lingqi0001/AirDone/releases/download/v0.1.1/chrono-reminders-0.1.1-10010.apk"><img src="docs/images/chrono/download-android.svg" width="40%" alt="Download for Android (APK)"></a>
-  <a href="https://github.com/lingqi0001/AirDone/releases/latest/download/Reminders-Wear-OS.apk"><img src="docs/images/chrono/download-wear-os.svg" width="40%" alt="Download for Wear OS (APK)"></a>
-  <br>
-  <sub>APK · Android 10+ &nbsp; · &nbsp; Wear OS 3+</sub>
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <strong>Reminders</strong> <sub>v0.1.3</sub><br>
+      <a href="https://github.com/lingqi0001/AirDone/releases/download/v0.1.3/chrono-reminders-0.1.3-10012.apk"><img src="docs/images/chrono/download-android.svg" width="220" alt="Download Reminders for Android (APK)"></a><br>
+      <a href="https://github.com/lingqi0001/AirDone/releases/latest/download/Reminders-Wear-OS.apk"><img src="docs/images/chrono/download-wear-os.svg" width="220" alt="Download Reminders for Wear OS (APK)"></a><br>
+      <sub>APK · Android 10+ · Wear OS 3+</sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <strong>Notes</strong> <sub>v0.1.1</sub><br>
+      <a href="https://github.com/lingqi0001/AirDone/releases/download/notes-v0.1.1/notes-0.1.1-2.apk"><img src="docs/images/chrono/download-android.svg" width="220" alt="Download Notes for Android (APK)"></a><br>
+      <sub>APK · Android 10+</sub>
+    </td>
+  </tr>
+</table>
 
 <table align="center">
   <tr>
