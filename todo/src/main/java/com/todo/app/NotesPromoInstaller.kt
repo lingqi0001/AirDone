@@ -80,9 +80,48 @@ internal sealed class NotesPromoUiState {
     data class Failed(val message: String, val info: AppUpdateInfo? = null) : NotesPromoUiState()
 }
 
+internal enum class SuiteCompanionApp(
+    val packageName: String,
+    val titleRes: Int,
+    val manifestPath: String,
+    val tagPrefix: String,
+    val apkPrefix: String,
+    val accentColor: Color,
+    val accentInk: Color,
+) {
+    NOTES(
+        packageName = "com.moss.notes",
+        titleRes = R.string.promo_download_notes_title,
+        manifestPath = "update-notes.json",
+        tagPrefix = "notes-v",
+        apkPrefix = "notes-",
+        accentColor = Color(0xFFD69F00),
+        accentInk = Color(0xFF1F1A00),
+    ),
+    CALENDAR(
+        packageName = "com.moss.calendar",
+        titleRes = R.string.promo_download_calendar_title,
+        manifestPath = "update-calendar.json",
+        tagPrefix = "calendar-v",
+        apkPrefix = "calendar-",
+        accentColor = Color(0xFFD07252),
+        accentInk = Color.White,
+    ),
+    PHOTOS(
+        packageName = "com.moss.photos",
+        titleRes = R.string.promo_download_photos_title,
+        manifestPath = "update-photos.json",
+        tagPrefix = "photos-v",
+        apkPrefix = "photos-",
+        accentColor = Color(0xFFD07252),
+        accentInk = Color.White,
+    ),
+}
+
 /**
- * Direct in-app downloader & installer for the companion Notes Android app.
- * Reads `update-notes.json` (fallback: `notes-v*` releases API) and installs without leaving the app.
+ * Direct in-app downloader & installer for companion Android apps (Notes, Calendar, Photos).
+ * Strictly reads each app's dedicated manifest (`update-notes.json`, `update-calendar.json`,
+ * `update-photos.json`) and tag prefix without falling back to another app's APK.
  */
 internal object NotesPromoInstaller {
     private const val NOTES_PACKAGE = "com.moss.notes"
@@ -95,12 +134,18 @@ internal object NotesPromoInstaller {
     private val mainScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var job: Job? = null
 
+    var currentApp by mutableStateOf(SuiteCompanionApp.NOTES)
+        private set
     var state by mutableStateOf<NotesPromoUiState>(NotesPromoUiState.Idle)
         private set
     var dialogVisible by mutableStateOf(false)
         private set
 
-    internal fun parseNotesManifest(raw: String): AppUpdateInfo? = runCatching {
+    internal fun parseNotesManifest(raw: String): AppUpdateInfo? = parseCompanionManifest(raw, SuiteCompanionApp.NOTES)
+
+    internal fun parseNotesReleasesFallback(raw: String): AppUpdateInfo? = parseCompanionReleasesFallback(raw, SuiteCompanionApp.NOTES)
+
+    internal fun parseCompanionManifest(raw: String, app: SuiteCompanionApp): AppUpdateInfo? = runCatching {
         val obj = JSONObject(raw)
         val versionCode = obj.optInt("versionCode", 0)
         val versionName = obj.optString("versionName").trim()
@@ -110,24 +155,25 @@ internal object NotesPromoInstaller {
         val sizeBytes = obj.optLong("sizeBytes", 0L).coerceAtLeast(0L)
         val notes = obj.optString("notes").trim()
         if (versionCode <= 0 || versionName.isEmpty()) return null
-        if (!tag.startsWith(NOTES_TAG_PREFIX)) return null
+        if (!tag.startsWith(app.tagPrefix)) return null
         if (!AppUpdater.isAllowedUpdateUrl(apkUrl)) return null
         val fileName = apkUrl.substringAfterLast('/')
-        if (!fileName.startsWith("notes-", ignoreCase = true) || !fileName.endsWith(".apk", ignoreCase = true)) return null
+        if (!fileName.startsWith(app.apkPrefix, ignoreCase = true) || !fileName.endsWith(".apk", ignoreCase = true)) return null
         if (!AppUpdater.HEX_SHA256.matches(sha256)) return null
         if (sizeBytes > AppUpdater.MAX_APK_BYTES) return null
         AppUpdateInfo(versionCode, versionName, tag, apkUrl, sha256, sizeBytes, notes)
     }.getOrNull()
 
-    internal fun parseNotesReleasesFallback(raw: String): AppUpdateInfo? = runCatching {
+    internal fun parseCompanionReleasesFallback(raw: String, app: SuiteCompanionApp): AppUpdateInfo? = runCatching {
+        val apkCodeRegex = Regex("""^${Regex.escape(app.apkPrefix)}.+-(\d+)\.apk$""", RegexOption.IGNORE_CASE)
         val arr = JSONArray(raw)
         var best: AppUpdateInfo? = null
         for (idx in 0 until arr.length()) {
             val obj = arr.optJSONObject(idx) ?: continue
             if (obj.optBoolean("draft", false) || obj.optBoolean("prerelease", false)) continue
             val tag = obj.optString("tag_name").trim()
-            if (!tag.startsWith(NOTES_TAG_PREFIX)) continue
-            val versionName = tag.removePrefix(NOTES_TAG_PREFIX).trim()
+            if (!tag.startsWith(app.tagPrefix)) continue
+            val versionName = tag.removePrefix(app.tagPrefix).trim()
             val body = obj.optString("body").replace(FOOTER_LINE_REGEX, "").trim()
             val assets = obj.optJSONArray("assets") ?: continue
             var apkUrl = ""
@@ -137,14 +183,14 @@ internal object NotesPromoInstaller {
             for (i in 0 until assets.length()) {
                 val a = assets.optJSONObject(i) ?: continue
                 val name = a.optString("name").trim()
-                if (!name.startsWith("notes-", ignoreCase = true) || !name.endsWith(".apk", ignoreCase = true)) continue
+                if (!name.startsWith(app.apkPrefix, ignoreCase = true) || !name.endsWith(".apk", ignoreCase = true)) continue
                 apkName = name
                 apkUrl = a.optString("browser_download_url").trim()
                 sizeBytes = a.optLong("size", 0L).coerceAtLeast(0L)
                 sha256 = a.optString("digest").trim().removePrefix("sha256:").lowercase(Locale.ROOT)
                 break
             }
-            val code = NOTES_APK_CODE_REGEX.find(apkName)?.groupValues?.get(1)?.toIntOrNull()
+            val code = apkCodeRegex.find(apkName)?.groupValues?.get(1)?.toIntOrNull()
                 ?: BODY_CODE_REGEX.find(obj.optString("body"))?.groupValues?.get(1)?.toIntOrNull()
                 ?: continue
             if (versionName.isEmpty() || !AppUpdater.isAllowedUpdateUrl(apkUrl) || !AppUpdater.HEX_SHA256.matches(sha256)) continue
@@ -155,25 +201,29 @@ internal object NotesPromoInstaller {
         best
     }.getOrNull()
 
-    private suspend fun fetchLatestNotes(): AppUpdateInfo? = withContext(Dispatchers.IO) {
-        val manifestRaw = runCatching { AppUpdater.fetchText("$NOTES_MANIFEST_URL?ts=${System.currentTimeMillis()}") }.getOrNull()
-        val fromManifest = manifestRaw?.let(::parseNotesManifest)
+    private suspend fun fetchLatestCompanion(app: SuiteCompanionApp): AppUpdateInfo? = withContext(Dispatchers.IO) {
+        val manifestUrl = "https://raw.githubusercontent.com/${BuildConfig.UPDATE_REPO}/main/${app.manifestPath}"
+        val manifestRaw = runCatching { AppUpdater.fetchText("$manifestUrl?ts=${System.currentTimeMillis()}") }.getOrNull()
+        val fromManifest = manifestRaw?.let { parseCompanionManifest(it, app) }
         if (fromManifest != null) return@withContext fromManifest
-        val apiRaw = AppUpdater.fetchText(
-            AppUpdater.notesReleasesApiUrl(BuildConfig.UPDATE_REPO),
-            accept = "application/vnd.github+json",
-        )
-        parseNotesReleasesFallback(apiRaw)
+        val apiRaw = runCatching {
+            AppUpdater.fetchText(
+                AppUpdater.notesReleasesApiUrl(BuildConfig.UPDATE_REPO),
+                accept = "application/vnd.github+json",
+            )
+        }.getOrNull() ?: return@withContext null
+        parseCompanionReleasesFallback(apiRaw, app)
     }
 
-    private suspend fun downloadNotesApk(
+    private suspend fun downloadCompanionApk(
         context: Context,
+        targetApp: SuiteCompanionApp,
         info: AppUpdateInfo,
         onProgress: (Long, Long) -> Unit,
     ): File = withContext(Dispatchers.IO) {
         if (!AppUpdater.isAllowedUpdateUrl(info.apkUrl)) throw SecurityException("untrusted_url")
         val dir = File(context.cacheDir, "updates").apply { mkdirs() }
-        val finalFile = File(dir, "notes-promo-${info.versionCode}-${info.sha256.take(12)}.apk")
+        val finalFile = File(dir, "${targetApp.apkPrefix}promo-${info.versionCode}-${info.sha256.take(12)}.apk")
         if (finalFile.isFile && finalFile.length() > 0L) {
             if (AppUpdater.sha256Hex(finalFile) == info.sha256) return@withContext finalFile
             finalFile.delete()
@@ -227,14 +277,14 @@ internal object NotesPromoInstaller {
         }
     }
 
-    private fun verifyNotesApk(context: Context, apkFile: File, expectedVersionCode: Int): AppUpdater.VerifyResult {
+    private fun verifyCompanionApk(context: Context, targetApp: SuiteCompanionApp, apkFile: File, expectedVersionCode: Int): AppUpdater.VerifyResult {
         val pm = context.packageManager
         val flags = PackageManager.GET_SIGNING_CERTIFICATES
         val archive = pm.getPackageArchiveInfo(apkFile.absolutePath, flags) ?: return AppUpdater.VerifyResult.PackageMismatch
-        if (archive.packageName != NOTES_PACKAGE || archive.longVersionCode != expectedVersionCode.toLong()) {
+        if (archive.packageName != targetApp.packageName || archive.longVersionCode != expectedVersionCode.toLong()) {
             return AppUpdater.VerifyResult.PackageMismatch
         }
-        val installed = runCatching { pm.getPackageInfo(NOTES_PACKAGE, flags) }.getOrNull()
+        val installed = runCatching { pm.getPackageInfo(targetApp.packageName, flags) }.getOrNull()
         if (installed != null) {
             val installedDigests = AppUpdater.signerDigests(installed)
             val archiveDigests = AppUpdater.signerDigests(archive)
@@ -245,26 +295,37 @@ internal object NotesPromoInstaller {
         return AppUpdater.VerifyResult.Ok
     }
 
-    fun startDownload(context: Context) {
+    fun isInstalled(context: Context, targetApp: SuiteCompanionApp): Boolean =
+        context.packageManager.getLaunchIntentForPackage(targetApp.packageName) != null
+
+    fun openInstalled(context: Context, targetApp: SuiteCompanionApp): Boolean {
+        val launch = context.packageManager.getLaunchIntentForPackage(targetApp.packageName) ?: return false
+        launch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        return runCatching { context.startActivity(launch); true }.getOrDefault(false)
+    }
+
+    fun startDownload(context: Context, targetApp: SuiteCompanionApp = SuiteCompanionApp.NOTES) {
         val app = context.applicationContext
-        if (state is NotesPromoUiState.Checking || state is NotesPromoUiState.Downloading) {
+        if (currentApp == targetApp && (state is NotesPromoUiState.Checking || state is NotesPromoUiState.Downloading)) {
             dialogVisible = true
             return
         }
         job?.cancel()
+        currentApp = targetApp
         dialogVisible = true
         state = NotesPromoUiState.Checking
         job = mainScope.launch {
             var resolvedInfo: AppUpdateInfo? = null
             try {
-                val info = fetchLatestNotes()
+                val info = fetchLatestCompanion(targetApp)
                 if (info == null) {
-                    state = NotesPromoUiState.Failed(app.getString(R.string.app_update_error_network))
+                    val label = app.getString(targetApp.titleRes)
+                    state = NotesPromoUiState.Failed("$label APK has not been published on GitHub Releases yet.")
                     return@launch
                 }
                 resolvedInfo = info
                 state = NotesPromoUiState.Downloading(info, 0L, info.sizeBytes)
-                val apkFile = downloadNotesApk(app, info) { done, total ->
+                val apkFile = downloadCompanionApk(app, targetApp, info) { done, total ->
                     mainScope.launch {
                         if (state is NotesPromoUiState.Downloading) {
                             state = NotesPromoUiState.Downloading(info, done, total)
@@ -273,7 +334,7 @@ internal object NotesPromoInstaller {
                 }
                 val totalSize = info.sizeBytes.coerceAtLeast(apkFile.length())
                 state = NotesPromoUiState.Downloading(info, totalSize, totalSize, verifying = true)
-                val verify = withContext(Dispatchers.IO) { verifyNotesApk(app, apkFile, info.versionCode) }
+                val verify = withContext(Dispatchers.IO) { verifyCompanionApk(app, targetApp, apkFile, info.versionCode) }
                 when (verify) {
                     AppUpdater.VerifyResult.Ok -> {
                         if (AppUpdater.canInstallPackages(app)) {
@@ -314,7 +375,7 @@ internal object NotesPromoInstaller {
     fun installNow(context: Context, info: AppUpdateInfo, apkFile: File) {
         val app = context.applicationContext
         if (!apkFile.isFile) {
-            startDownload(app)
+            startDownload(app, currentApp)
             return
         }
         if (AppUpdater.canInstallPackages(app)) {
@@ -335,7 +396,7 @@ internal object NotesPromoInstaller {
     }
 
     fun openReleasePage(context: Context, info: AppUpdateInfo? = null) {
-        val tag = info?.tag?.takeIf { it.startsWith(NOTES_TAG_PREFIX) } ?: "notes-v0.1.0"
+        val tag = info?.tag?.takeIf { it.startsWith(currentApp.tagPrefix) }
         openExternalUrl(context, AppUpdater.releasesPageUrl(BuildConfig.UPDATE_REPO, tag))
     }
 
@@ -352,17 +413,18 @@ private val NotesPromoInk = Color(0xFF1F1A00)
 @Composable
 private fun NotesPromoPrimaryButton(
     text: String,
+    app: SuiteCompanionApp = NotesPromoInstaller.currentApp,
     onClick: () -> Unit,
 ) {
     val base = LocalGlassColors.current
-    CompositionLocalProvider(LocalGlassColors provides base.copy(prominentContainer = NotesPromoAmber)) {
+    CompositionLocalProvider(LocalGlassColors provides base.copy(prominentContainer = app.accentColor)) {
         GlasmioButton(
             onClick = onClick,
             modifier = Modifier.fillMaxWidth(),
             size = GlasmioButtonSize.Large,
             emphasis = GlassEmphasis.Prominent,
         ) {
-            Text(text, color = NotesPromoInk, fontWeight = FontWeight.SemiBold)
+            Text(text, color = app.accentInk, fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -370,6 +432,8 @@ private fun NotesPromoPrimaryButton(
 @Composable
 internal fun NotesPromoDownloadDialog() {
     val context = LocalContext.current
+    val targetApp = NotesPromoInstaller.currentApp
+    val installed = NotesPromoInstaller.isInstalled(context, targetApp)
     val current = NotesPromoInstaller.state
     var retained by remember { mutableStateOf<NotesPromoUiState>(NotesPromoUiState.Idle) }
     if (current !is NotesPromoUiState.Idle) retained = current
@@ -379,7 +443,7 @@ internal fun NotesPromoDownloadDialog() {
     val sheetState = rememberGlasmioSheetState(skipPartiallyExpanded = true)
     val scroll = rememberScrollState()
     val isBusy = current is NotesPromoUiState.Checking || current is NotesPromoUiState.Downloading
-    val title = stringResource(R.string.promo_download_notes_title)
+    val title = stringResource(targetApp.titleRes)
     val dismiss = { NotesPromoInstaller.dismissDialog() }
 
     CompositionLocalProvider(
@@ -517,9 +581,20 @@ internal fun NotesPromoDownloadDialog() {
                     is NotesPromoUiState.Failed -> {
                         Text(text = shown.message, style = IosTypography.body, color = colors.content)
                         Spacer(Modifier.height(4.dp))
+                        if (installed) {
+                            NotesPromoPrimaryButton(
+                                text = "Open ${stringResource(targetApp.titleRes)}",
+                                app = targetApp,
+                                onClick = {
+                                    dismiss()
+                                    NotesPromoInstaller.openInstalled(context, targetApp)
+                                },
+                            )
+                        }
                         NotesPromoPrimaryButton(
                             text = stringResource(R.string.app_update_action_retry),
-                            onClick = { NotesPromoInstaller.startDownload(context) },
+                            app = targetApp,
+                            onClick = { NotesPromoInstaller.startDownload(context, targetApp) },
                         )
                         GlasmioAlertButton(
                             text = stringResource(R.string.app_update_action_browser),

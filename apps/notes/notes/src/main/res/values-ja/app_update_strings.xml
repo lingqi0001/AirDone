@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_status_checking">確認中…</string>
+    <string name="app_update_status_available">v%1$s が利用可能</string>
+    <string name="app_update_status_downloading">ダウンロード中 %1$d%%</string>
+    <string name="app_update_status_ready">インストール可能</string>
+    <string name="app_update_status_failed">確認に失敗</string>
+    <string name="app_update_dialog_title">アップデートがあります</string>
+    <string name="app_update_dialog_version">バージョン %1$s (%2$d) · %3$s</string>
+    <string name="app_update_dialog_default_notes">GitHub Releases で新しいプレビュー版が公開されています。</string>
+    <string name="app_update_notes_title">更新内容</string>
+    <string name="app_update_dialog_downloading">ダウンロード中… %1$s / %2$s (%3$d%%)</string>
+    <string name="app_update_dialog_verifying">パッケージを検証中…</string>
+    <string name="app_update_dialog_permission">不明なアプリのインストールを許可してから、アプリに戻ってインストールを続行してください。</string>
+    <string name="app_update_dialog_ready">検証が完了しました。「インストール」をタップするとデータを保持したまま更新されます。</string>
+    <string name="app_update_action_update">今すぐ更新</string>
+    <string name="app_update_action_install">インストール</string>
+    <string name="app_update_action_open_settings">設定を開く</string>
+    <string name="app_update_action_retry">再試行</string>
+    <string name="app_update_action_browser">ブラウザで開く</string>
+    <string name="app_update_action_skip">このバージョンをスキップ</string>
+    <string name="app_update_action_later">後で</string>
+    <string name="app_update_action_cancel">キャンセル</string>
+    <string name="app_update_error_network">GitHub Releases に接続できません。通信環境を確認して再試行してください。</string>
+    <string name="app_update_error_checksum">ダウンロードしたファイルの整合性検証に失敗しました。</string>
+    <string name="app_update_error_signature">ダウンロードした APK の署名が現在のアプリと一致しません。</string>
+    <string name="app_update_error_package">ダウンロードした APK がこのアプリまたはバージョンと一致しません。</string>
+    <string name="app_update_error_url">信頼できないダウンロード URL をブロックしました。</string>
+    <string name="app_update_error_size">ダウンロードした APK がサイズ上限を超えました。</string>
+    <string name="app_update_toast_up_to_date">すでに最新バージョン（%1$s）です。</string>
+</resources>

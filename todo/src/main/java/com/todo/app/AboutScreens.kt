@@ -379,7 +379,7 @@ internal fun AboutScreen(
                     separatorUnderLeading = true,
                     showTopSeparator = false,
                     showDisclosure = true,
-                    onClick = { NotesPromoInstaller.startDownload(context) },
+                    onClick = { NotesPromoInstaller.startDownload(context, SuiteCompanionApp.NOTES) },
                 )
                 GlasmioListRow(
                     title = stringResource(R.string.promo_download_calendar_title),
@@ -388,8 +388,8 @@ internal fun AboutScreen(
                     leadingSpacing = 14.dp,
                     separatorUnderLeading = true,
                     showTopSeparator = true,
-                    showDisclosure = false,
-                    onClick = null,
+                    showDisclosure = true,
+                    onClick = { NotesPromoInstaller.startDownload(context, SuiteCompanionApp.CALENDAR) },
                 )
                 GlasmioListRow(
                     title = stringResource(R.string.promo_download_photos_title),
@@ -398,8 +398,8 @@ internal fun AboutScreen(
                     leadingSpacing = 14.dp,
                     separatorUnderLeading = true,
                     showTopSeparator = true,
-                    showDisclosure = false,
-                    onClick = null,
+                    showDisclosure = true,
+                    onClick = { NotesPromoInstaller.startDownload(context, SuiteCompanionApp.PHOTOS) },
                 )
                 GlasmioListRow(
                     title = stringResource(R.string.support_matrix_title),

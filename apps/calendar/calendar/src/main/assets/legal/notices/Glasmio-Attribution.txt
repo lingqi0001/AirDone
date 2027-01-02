@@ -1,0 +1,13 @@
+Glasmio UI Framework
+Copyright 2026 NEORUAA
+Licensed under the Apache License, Version 2.0
+Repository: https://github.com/NEORUAA/Glasmio
+
+This application includes modifications to the original Glasmio source code
+(specifically in glasmio-glass, glasmio-icons, glasmio-scaffold, and glasmio-ui
+to adapt toolbar actions, icon fallbacks, navigation transitions, menus, sheets,
+and reorderable groups for this application).
+
+Notice: Third-party Apple design reference artwork, SF Symbols glyph bitmaps,
+and Tapback animations referenced in Glasmio's THIRD_PARTY_NOTICES.md remain
+subject to Apple Inc.'s terms and are not covered by the Apache-2.0 license.

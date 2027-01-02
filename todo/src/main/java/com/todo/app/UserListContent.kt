@@ -243,18 +243,27 @@ import sh.calvin.reorderable.ReorderableColumn
 
 @Composable internal fun ReminderCircle(checked: Boolean, accent: Color, secondary: Color,
     modifier: Modifier = Modifier, dotted: Boolean = false) {
-    val fill by animateFloatAsState(if (checked) 1f else 0f, label = "completion")
+    val fill by animateFloatAsState(
+        targetValue = if (checked) 1f else 0f,
+        animationSpec = spring(dampingRatio = 0.68f, stiffness = 460f),
+        label = "completion",
+    )
+    val ringColor by androidx.compose.animation.animateColorAsState(
+        targetValue = if (checked) accent else secondary.copy(alpha = 0.65f),
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = 440f),
+        label = "completionRing",
+    )
     val calPx = LocalReminderPixel.current
     val calU = cellPx(2.dp)
     Canvas(modifier.size(26.dp)) {
         if (calPx != null) {
-            drawPixelCheckBox(if (checked) accent else secondary.copy(alpha = 0.65f), accent, fill, calU, dotted)
+            drawPixelCheckBox(ringColor, accent, fill.coerceIn(0f, 1.3f), calU, dotted)
             return@Canvas
         }
         val radius = 9.dp.toPx()
-        drawCircle(if (checked) accent else secondary.copy(alpha = 0.65f), radius,
+        drawCircle(ringColor, radius,
             style = Stroke(1.5.dp.toPx(), pathEffect = if (dotted) PathEffect.dashPathEffect(floatArrayOf(1.5.dp.toPx(), 2.dp.toPx())) else null))
-        if (fill > 0f) drawCircle(accent, (radius - 3.dp.toPx()) * fill)
+        if (fill > 0.01f) drawCircle(accent, (radius - 3.dp.toPx()) * fill.coerceAtLeast(0f))
     }
 }
 
@@ -268,11 +277,12 @@ import sh.calvin.reorderable.ReorderableColumn
 ) {
     val selectProgress by animateFloatAsState(
         targetValue = if (selecting && selected) 1f else 0f,
-        animationSpec = spring(dampingRatio = 0.85f, stiffness = 420f),
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = 440f),
         label = "selectCircleMorph",
     )
     val completionFill by animateFloatAsState(
         targetValue = if (!selecting && checked) 1f else 0f,
+        animationSpec = spring(dampingRatio = 0.68f, stiffness = 460f),
         label = "completion",
     )
     val selectBlue = Color(0xFFD07252)

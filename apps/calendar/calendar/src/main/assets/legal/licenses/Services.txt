@@ -1,0 +1,11 @@
+Apple iCloud
+
+The app connects to iCloud Reminders using an unofficial client. Apple services are subject to Apple's terms.
+https://www.apple.com/legal/internet-services/icloud/
+
+Google Play services for Wear OS
+
+The Google Play services Wearable SDK provides communication between Android and Wear OS devices.
+https://developers.google.com/android/guides/terms
+
+These services and proprietary components are subject to their providers' terms. This notice does not grant an open-source license to them.

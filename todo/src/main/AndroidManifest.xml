@@ -21,6 +21,9 @@
 
     <queries>
         <package android:name="com.miui.securitycenter" />
+        <package android:name="com.moss.notes" />
+        <package android:name="com.moss.calendar" />
+        <package android:name="com.moss.photos" />
     </queries>
 
     <application
