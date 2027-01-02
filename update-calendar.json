@@ -1,0 +1,23 @@
+{
+  "versionCode": 1,
+  "versionName": "0.1.0",
+  "tag": "calendar-v0.1.0",
+  "apkUrl": "https://github.com/lingqi0001/AirDone/releases/download/calendar-v0.1.0/calendar-0.1.0-1.apk",
+  "sha256": "b684933f348a76f1f1efc7ded53df1e7dcefb46a57e8c89310a68dbb344fb9bd",
+  "sizeBytes": 98672134,
+  "notes": "• Initial Android release of Calendar with iCloud calendar & event sync.\n• Supports year, month, and day views, lunar calendar, invitations, and reminders integration.",
+  "publishedAt": "2027-01-02T17:40:44Z",
+  "notesByLocale": {
+    "en": "• Initial Android release of Calendar with iCloud calendar & event sync.\n• Supports year, month, and day views, lunar calendar, invitations, and reminders integration.",
+    "zh-Hans": "• 日历 Android 首个发布版本，直连 iCloud 日历与日程同步。\n• 支持年/月/日视图、农历与节假日、日程邀请回复以及内置提醒事项联动。",
+    "zh-Hant": "• 行事曆 Android 首個發布版本，直連 iCloud 行事曆與行程同步。\n• 支援年／月／日檢視、農曆與節假日、行程邀請回覆及內建提醒事項連動。",
+    "ja": "• iCloud カレンダーと同期する Android 版カレンダーの初回リリース。\n• 年・月・日ビュー、旧暦・祝日、招待への返信、リマインダー連携に対応。",
+    "es": "• Primera versión de Calendario para Android con sincronización de iCloud.\n• Incluye vistas de año, mes y día, calendario lunar, invitaciones y recordatorios.",
+    "ko": "• iCloud 캘린더와 동기화되는 Android용 캘린더 첫 출시 버전.\n• 연·월·일 보기, 음력 및 공휴일, 초대 응답, 미리 알림 연동을 지원합니다.",
+    "it": "• Prima versione di Calendario per Android con sincronizzazione iCloud.\n• Supporta viste anno, mese e giorno, calendario lunare, inviti e promemoria.",
+    "fr": "• Première version Android de Calendrier avec synchronisation iCloud.\n• Vues année, mois et jour, calendrier lunaire, invitations et rappels intégrés.",
+    "ar": "• الإصدار الأول من تطبيق التقويم لنظام Android مع مزامنة تقويم iCloud.\n• يدعم عروض السنة والشهر واليوم والتقويم القمري والدعوات والتذكيرات.",
+    "nl": "• Eerste Android-release van Agenda met iCloud-agendasynchronisatie.\n• Ondersteunt jaar-, maand- en dagweergave, maankalender, uitnodigingen en herinneringen.",
+    "de": "• Erste Android-Version von Kalender mit iCloud-Synchronisierung.\n• Unterstützt Jahres-, Monats- und Tagesansicht, Mondkalender, Einladungen und Erinnerungen."
+  }
+}

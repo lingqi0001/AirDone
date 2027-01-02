@@ -1,0 +1,23 @@
+{
+  "versionCode": 1,
+  "versionName": "0.1.0",
+  "tag": "photos-v0.1.0",
+  "apkUrl": "https://github.com/lingqi0001/AirDone/releases/download/photos-v0.1.0/photos-0.1.0-1.apk",
+  "sha256": "f67c3c174369863c0b2a57d7940b2ad62a5e3a619d07525648c24ac44ba50336",
+  "sizeBytes": 84243364,
+  "notes": "• Initial Android release of Photos with iCloud Photos sync and local gallery browsing.\n• Supports favorites, hidden/recently deleted, album management, metadata edits, and original downloads.",
+  "publishedAt": "2027-01-02T17:40:44Z",
+  "notesByLocale": {
+    "en": "• Initial Android release of Photos with iCloud Photos sync and local gallery browsing.\n• Supports favorites, hidden/recently deleted, album management, metadata edits, and original downloads.",
+    "zh-Hans": "• 照片 Android 首个发布版本，支持 iCloud 照片同步与本机相册浏览。\n• 支持收藏、隐藏/最近删除、相册与元数据编辑以及原图/原始视频下载。",
+    "zh-Hant": "• 照片 Android 首個發布版本，支援 iCloud 照片同步與本機相簿瀏覽。\n• 支援喜愛、隱藏／最近刪除、相簿與中繼資料編輯及原圖／原始影片下載。",
+    "ja": "• iCloud 写真同期とローカルアルバム閲覧に対応した Android 版写真の初回リリース。\n• お気に入り、非表示／最近削除、アルバム・メタデータ編集、オリジナル保存に対応。",
+    "es": "• Primera versión de Fotos para Android con sincronización de Fotos en iCloud y galería local.\n• Incluye favoritos, ocultos/eliminados, gestión de álbumes, metadatos y descarga de originales.",
+    "ko": "• iCloud 사진 동기화 및 로컬 갤러리를 지원하는 Android용 사진 첫 출시 버전.\n• 즐겨찾기, 가려짐/최근 삭제, 앨범·메타데이터 편집, 원본 다운로드를 지원합니다.",
+    "it": "• Prima versione di Foto per Android con sincronizzazione Foto di iCloud e galleria locale.\n• Supporta preferiti, nascosti/eliminati, album, modifica metadati e download degli originali.",
+    "fr": "• Première version Android de Photos avec synchronisation Photos iCloud et galerie locale.\n• Favoris, masqués/supprimés, gestion d’albums, métadonnées et téléchargement des originaux.",
+    "ar": "• الإصدار الأول من تطبيق الصور لنظام Android مع مزامنة صور iCloud والمعرض المحلي.\n• يدعم المفضلة والمخفية والمحذوفة مؤخرًا وإدارة الألبومات وتعديل البيانات وتنزيل الأصل.",
+    "nl": "• Eerste Android-release van Foto’s met iCloud-fotosynchronisatie en lokale galerij.\n• Ondersteunt favorieten, verborgen/verwijderd, albums, metagegevens en originele downloads.",
+    "de": "• Erste Android-Version von Fotos mit iCloud-Fotos-Sync und lokaler Galerie.\n• Unterstützt Favoriten, ausgeblendet/zuletzt gelöscht, Alben, Metadaten und Original-Downloads."
+  }
+}
