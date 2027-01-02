@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="promo_download_notes_title">تنزيل الملاحظات على Android</string>
-    <string name="promo_download_notes_subtitle">تطبيق Android أصلي يتزامن مع ملاحظات Apple iCloud</string>
+    <string name="promo_download_notes_title">الملاحظات</string>
+    <string name="promo_download_calendar_title">التقويم</string>
+    <string name="promo_download_photos_title">الصور</string>
+    <string name="promo_native_android_subtitle">تطبيق Android أصلي مع مزامنة iCloud</string>
 </resources>

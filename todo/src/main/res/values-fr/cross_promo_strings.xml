@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="promo_download_notes_title">Télécharger Notes sur Android</string>
-    <string name="promo_download_notes_subtitle">Application Android native synchronisée avec Notes iCloud</string>
+    <string name="promo_download_notes_title">Notes</string>
+    <string name="promo_download_calendar_title">Calendrier</string>
+    <string name="promo_download_photos_title">Photos</string>
+    <string name="promo_native_android_subtitle">App Android native avec synchronisation iCloud</string>
 </resources>

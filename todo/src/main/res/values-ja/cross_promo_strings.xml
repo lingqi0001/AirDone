@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="promo_download_notes_title">Android 版メモをダウンロード</string>
-    <string name="promo_download_notes_subtitle">Apple iCloud メモと同期する Android アプリ</string>
+    <string name="promo_download_notes_title">メモ</string>
+    <string name="promo_download_calendar_title">カレンダー</string>
+    <string name="promo_download_photos_title">写真</string>
+    <string name="promo_native_android_subtitle">ネイティブ Android アプリ · iCloud 同期対応</string>
 </resources>

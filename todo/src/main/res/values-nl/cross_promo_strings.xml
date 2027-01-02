@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="promo_download_notes_title">Download Notities op Android</string>
-    <string name="promo_download_notes_subtitle">Native Android-app met synchronisatie voor Apple iCloud-notities</string>
+    <string name="promo_download_notes_title">Notities</string>
+    <string name="promo_download_calendar_title">Agenda</string>
+    <string name="promo_download_photos_title">Foto’s</string>
+    <string name="promo_native_android_subtitle">Native Android-app met iCloud-synchronisatie</string>
 </resources>

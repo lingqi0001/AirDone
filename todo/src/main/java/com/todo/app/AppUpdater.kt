@@ -139,7 +139,7 @@ internal object AppUpdater {
 
     const val AUTO_CHECK_COOLDOWN_MS: Long = 12L * 60L * 60L * 1000L
     private const val MAX_REDIRECTS = 5
-    private const val MAX_APK_BYTES: Long = 250L * 1024L * 1024L
+    internal const val MAX_APK_BYTES: Long = 250L * 1024L * 1024L
     private const val CONNECT_TIMEOUT_MS = 12_000
     private const val READ_TIMEOUT_MS = 20_000
 
@@ -149,7 +149,7 @@ internal object AppUpdater {
         "objects.githubusercontent.com",
         "release-assets.githubusercontent.com",
     )
-    private val HEX_SHA256 = Regex("^[0-9a-f]{64}$")
+    internal val HEX_SHA256 = Regex("^[0-9a-f]{64}$")
     private val APK_VERSION_CODE_REGEX = Regex("""-(\d{5,})\.apk$""")
     private val BODY_VERSION_CODE_REGEX = Regex("""versionCode\s*[:=]\s*(\d{5,})""", RegexOption.IGNORE_CASE)
 
@@ -173,7 +173,12 @@ internal object AppUpdater {
 
     // The releases API serves metadata only. Never use it as an APK source.
     internal fun isAllowedMetadataUrl(raw: String): Boolean =
-        isAllowedUpdateUrl(raw) || raw == latestReleaseApiUrl(BuildConfig.UPDATE_REPO)
+        isAllowedUpdateUrl(raw) ||
+            raw == latestReleaseApiUrl(BuildConfig.UPDATE_REPO) ||
+            raw == notesReleasesApiUrl(BuildConfig.UPDATE_REPO)
+
+    internal fun notesReleasesApiUrl(repo: String): String =
+        "https://api.github.com/repos/$repo/releases?per_page=20"
 
     fun isNewerUpdate(
         info: AppUpdateInfo,
@@ -301,7 +306,7 @@ internal object AppUpdater {
         else String.format(Locale.US, "%.0f KB", (bytes.toDouble() / 1024.0).coerceAtLeast(1.0))
     }
 
-    private fun openSafeConnection(startUrl: String, accept: String? = null, metadata: Boolean = false): HttpURLConnection {
+    internal fun openSafeConnection(startUrl: String, accept: String? = null, metadata: Boolean = false): HttpURLConnection {
         var current = startUrl
         repeat(MAX_REDIRECTS + 1) {
             val allowed = if (metadata) isAllowedMetadataUrl(current) else isAllowedUpdateUrl(current)
@@ -435,7 +440,7 @@ internal object AppUpdater {
         data object SignatureMismatch : VerifyResult()
     }
 
-    private fun signerDigests(info: android.content.pm.PackageInfo?): Set<String> {
+    internal fun signerDigests(info: android.content.pm.PackageInfo?): Set<String> {
         val signers = info?.signingInfo?.apkContentsSigners ?: return emptySet()
         return signers.mapTo(mutableSetOf()) { sig ->
             MessageDigest.getInstance("SHA-256").digest(sig.toByteArray())
@@ -497,7 +502,7 @@ internal object AppUpdater {
                 dir.listFiles()?.forEach { file ->
                     when {
                         file.name.endsWith(".part") && now - file.lastModified() > 3600_000L -> file.delete()
-                        file.name.endsWith(".apk") -> {
+                        file.name.startsWith("chrono-reminders-") && file.name.endsWith(".apk") -> {
                             val code = Regex("""chrono-reminders-(\d+)-""").find(file.name)?.groupValues?.get(1)?.toIntOrNull()
                             if (code == null || code <= BuildConfig.VERSION_CODE) {
                                 file.delete()

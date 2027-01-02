@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="promo_download_notes_title">Notizen für Android laden</string>
-    <string name="promo_download_notes_subtitle">Native Android-App mit Apple iCloud-Notizen-Sync</string>
+    <string name="promo_download_notes_title">Notizen</string>
+    <string name="promo_download_calendar_title">Kalender</string>
+    <string name="promo_download_photos_title">Fotos</string>
+    <string name="promo_native_android_subtitle">Native Android-App mit iCloud-Sync</string>
 </resources>

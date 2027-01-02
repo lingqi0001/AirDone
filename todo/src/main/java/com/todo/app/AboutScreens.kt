@@ -13,9 +13,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,17 +47,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -76,10 +72,6 @@ import io.github.neoruaa.glasmio.ui.GlasmioListRow
 import io.github.neoruaa.glasmio.ui.GlasmioMenu
 import io.github.neoruaa.glasmio.ui.GlasmioMenuItem
 import io.github.neoruaa.glasmio.ui.GlasmioPopUpButton
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.json.JSONObject
 
 @Composable
 private fun AboutRowIcon(imageVector: ImageVector, tint: Color = GlasmioTheme.colors.content) {
@@ -112,75 +104,16 @@ private fun AboutRowIcon(imageVector: ImageVector, tint: Color = GlasmioTheme.co
     )
 }
 
-private const val NOTES_MANIFEST_URL = "https://raw.githubusercontent.com/lingqi0001/AirDone/main/update-notes.json"
-private const val NOTES_FALLBACK_RELEASE_URL = "https://github.com/lingqi0001/AirDone/releases/tag/notes-v0.1.0"
-
 @Composable
-private fun NotesAndroidPromoIcon() {
-    val shape = ContinuousRoundedRectangle(9.dp)
-    Box(
+private fun PromoAppIcon(@androidx.annotation.DrawableRes resId: Int) {
+    Image(
+        painter = painterResource(resId),
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
         modifier = Modifier
             .size(34.dp)
-            .clip(shape)
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(Color(0xFFFFFFFF), Color(0xFFF2F2F6)),
-                ),
-            )
-            .border(0.5.dp, Color.Black.copy(alpha = 0.10f), shape),
-    ) {
-        Canvas(modifier = Modifier.matchParentSize()) {
-            val w = size.width
-            val h = size.height
-            val headerH = h * 0.31f
-            drawRect(
-                brush = Brush.verticalGradient(
-                    colors = listOf(Color(0xFFFBD95B), Color(0xFFE7BA2E)),
-                    startY = 0f,
-                    endY = headerH,
-                ),
-                topLeft = Offset.Zero,
-                size = Size(w, headerH),
-            )
-            drawRect(
-                brush = Brush.verticalGradient(
-                    colors = listOf(Color.White.copy(alpha = 0.30f), Color.Transparent),
-                    startY = 0f,
-                    endY = headerH * 0.55f,
-                ),
-                topLeft = Offset.Zero,
-                size = Size(w, headerH * 0.55f),
-            )
-            drawLine(
-                color = Color(0xFFD5B035),
-                start = Offset(0f, headerH),
-                end = Offset(w, headerH),
-                strokeWidth = 1.dp.toPx(),
-            )
-            val lineColor = Color(0xFFD8D8DC)
-            val lineStroke = 0.85.dp.toPx()
-            val ys = floatArrayOf(h * 0.52f, h * 0.69f, h * 0.86f)
-            for (y in ys) {
-                drawLine(
-                    color = lineColor,
-                    start = Offset(w * 0.08f, y),
-                    end = Offset(w * 0.92f, y),
-                    strokeWidth = lineStroke,
-                )
-            }
-        }
-    }
-}
-
-private suspend fun resolveNotesReleasePageUrl(): String = withContext(Dispatchers.IO) {
-    val raw = runCatching { AppUpdater.fetchText("$NOTES_MANIFEST_URL?ts=${System.currentTimeMillis()}") }.getOrNull()
-        ?: return@withContext NOTES_FALLBACK_RELEASE_URL
-    val tag = runCatching { JSONObject(raw).optString("tag").trim() }.getOrNull().orEmpty()
-    if (tag.startsWith("notes-v")) {
-        "https://github.com/${BuildConfig.UPDATE_REPO}/releases/tag/$tag"
-    } else {
-        NOTES_FALLBACK_RELEASE_URL
-    }
+            .clip(ContinuousRoundedRectangle(9.dp)),
+    )
 }
 
 @Composable
@@ -436,22 +369,37 @@ internal fun AboutScreen(
         }
 
         item(key = "section-support") {
-            val promoScope = rememberCoroutineScope()
             SecondaryPageSectionTitle(stringResource(R.string.copy_about_screens_support))
             GlasmioGroupedList {
                 GlasmioListRow(
                     title = stringResource(R.string.promo_download_notes_title),
-                    subtitle = stringResource(R.string.promo_download_notes_subtitle),
-                    leading = { NotesAndroidPromoIcon() },
+                    subtitle = stringResource(R.string.promo_native_android_subtitle),
+                    leading = { PromoAppIcon(R.drawable.ic_promo_notes) },
                     leadingSpacing = 14.dp,
                     separatorUnderLeading = true,
                     showTopSeparator = false,
                     showDisclosure = true,
-                    onClick = {
-                        promoScope.launch {
-                            openExternalUrl(context, resolveNotesReleasePageUrl())
-                        }
-                    },
+                    onClick = { NotesPromoInstaller.startDownload(context) },
+                )
+                GlasmioListRow(
+                    title = stringResource(R.string.promo_download_calendar_title),
+                    subtitle = stringResource(R.string.promo_native_android_subtitle),
+                    leading = { PromoAppIcon(R.drawable.ic_promo_calendar) },
+                    leadingSpacing = 14.dp,
+                    separatorUnderLeading = true,
+                    showTopSeparator = true,
+                    showDisclosure = false,
+                    onClick = null,
+                )
+                GlasmioListRow(
+                    title = stringResource(R.string.promo_download_photos_title),
+                    subtitle = stringResource(R.string.promo_native_android_subtitle),
+                    leading = { PromoAppIcon(R.drawable.ic_promo_photos) },
+                    leadingSpacing = 14.dp,
+                    separatorUnderLeading = true,
+                    showTopSeparator = true,
+                    showDisclosure = false,
+                    onClick = null,
                 )
                 GlasmioListRow(
                     title = stringResource(R.string.support_matrix_title),

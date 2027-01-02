@@ -713,6 +713,7 @@ fun TodoApp() {
             val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
                 if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
                     AppUpdateController.resumeInstallIfPermitted(context)
+                    NotesPromoInstaller.resumeInstallIfPermitted(context)
                     ReminderDelivery.onResume(context.applicationContext)
                     if (ICloudRemindersController.account != null && ICloudRemindersController.enabled) {
                         ICloudRemindersController.syncNow(context, silent = true)
@@ -3476,6 +3477,7 @@ fun TodoApp() {
             var retainedTemplate by remember { mutableStateOf<ListTemplate?>(null) }
             pendingDeleteTemplate?.let { retainedTemplate = it }
             AppUpdateDialog()
+            NotesPromoDownloadDialog()
             GlasmioAlertDialog(
                 visible = pendingDeleteTemplate != null,
                 onDismissRequest = { pendingDeleteTemplate = null },

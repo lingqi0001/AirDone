@@ -168,4 +168,75 @@ class AppUpdaterTest {
         assertEquals("EN text", parsedBody["en"])
         assertEquals("ZH text", parsedBody["zh-Hans"])
     }
+
+    @Test
+    fun notesPromoInstallerParsesNotesOnlyAndSkipsRemindersOrPrereleases() {
+        val manifestRaw = """
+            {
+              "versionCode": 2,
+              "versionName": "0.1.1",
+              "tag": "notes-v0.1.1",
+              "apkUrl": "https://github.com/lingqi0001/AirDone/releases/download/notes-v0.1.1/notes-0.1.1-2.apk",
+              "sha256": "$validSha",
+              "sizeBytes": 84803217,
+              "notes": "Notes update"
+            }
+        """.trimIndent()
+        val parsed = NotesPromoInstaller.parseNotesManifest(manifestRaw)
+        assertNotNull(parsed)
+        assertEquals(2, parsed!!.versionCode)
+        assertEquals("notes-v0.1.1", parsed.tag)
+        assertNull(NotesPromoInstaller.parseNotesManifest(manifestRaw.replace("notes-v0.1.1", "v0.1.2")))
+        assertNull(NotesPromoInstaller.parseNotesManifest(manifestRaw.replace("notes-0.1.1-2.apk", "chrono-reminders-0.1.2-10011.apk")))
+
+        val apiRaw = """
+            [
+              {
+                "tag_name": "v0.1.2",
+                "draft": false,
+                "prerelease": false,
+                "assets": [
+                  {
+                    "name": "chrono-reminders-0.1.2-10011.apk",
+                    "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/v0.1.2/chrono-reminders-0.1.2-10011.apk",
+                    "size": 38636592,
+                    "digest": "sha256:${"b".repeat(64)}"
+                  }
+                ]
+              },
+              {
+                "tag_name": "notes-v0.1.0",
+                "draft": false,
+                "prerelease": false,
+                "assets": [
+                  {
+                    "name": "notes-0.1.0-1.apk",
+                    "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/notes-v0.1.0/notes-0.1.0-1.apk",
+                    "size": 84803217,
+                    "digest": "sha256:${"c".repeat(64)}"
+                  }
+                ]
+              },
+              {
+                "tag_name": "notes-v0.1.1",
+                "draft": false,
+                "prerelease": false,
+                "body": "Notes 0.1.1\nversionCode: 2\nSHA-256: `abc`",
+                "assets": [
+                  {
+                    "name": "notes-0.1.1-2.apk",
+                    "browser_download_url": "https://github.com/lingqi0001/AirDone/releases/download/notes-v0.1.1/notes-0.1.1-2.apk",
+                    "size": 84803217,
+                    "digest": "sha256:$validSha"
+                  }
+                ]
+              }
+            ]
+        """.trimIndent()
+        val fromApi = NotesPromoInstaller.parseNotesReleasesFallback(apiRaw)
+        assertNotNull(fromApi)
+        assertEquals(2, fromApi!!.versionCode)
+        assertEquals("notes-v0.1.1", fromApi.tag)
+        assertEquals("Notes 0.1.1", fromApi.notes)
+    }
 }

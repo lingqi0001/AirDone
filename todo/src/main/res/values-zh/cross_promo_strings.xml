@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="promo_download_notes_title">下载安卓版备忘录</string>
-    <string name="promo_download_notes_subtitle">同系列原生安卓应用，直连苹果 iCloud 备忘录同步</string>
+    <string name="promo_download_notes_title">备忘录</string>
+    <string name="promo_download_calendar_title">日历</string>
+    <string name="promo_download_photos_title">照片</string>
+    <string name="promo_native_android_subtitle">原生安卓应用 · 支持 iCloud 同步</string>
 </resources>
