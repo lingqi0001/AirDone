@@ -607,8 +607,10 @@ object MicroThumbCache {
     }
 
     // Batched contiguous RGB_565 row strips for 30-column Canvas drawing (1 GPU draw per row instead of 30).
-    // Each 30-col strip is 1440x48 RGB_565 = 135 KB; 64 strips ≈ 8.6 MB max.
-    private val rowStripCache = object : LruCache<String, ImageBitmap>(64) {}
+    // Xiaomi 15 shows ~67 rows per screen at 30 cols; 36px height (1080x36 RGB_565 ≈ 76 KB/row)
+    // lets 256 strips hold ~3.8 full screens in RAM (~19 MB) with zero LRU thrash!
+    private const val STRIP_TILE_PX = 36
+    private val rowStripCache = object : LruCache<String, ImageBitmap>(256) {}
 
     private val inFlight = ConcurrentHashMap<String, Deferred<ImageBitmap?>>()
     private val shardDirs = arrayOfNulls<File>(256)
@@ -648,12 +650,12 @@ object MicroThumbCache {
         // Only bake full-row strips once every tile in the row is available in RAM.
         if (tiles.any { it == null }) return null
         return runCatching {
-            val stripW = columns * MICRO_PX
-            val out = Bitmap.createBitmap(stripW, MICRO_PX, Bitmap.Config.RGB_565)
+            val stripW = columns * STRIP_TILE_PX
+            val out = Bitmap.createBitmap(stripW, STRIP_TILE_PX, Bitmap.Config.RGB_565)
             val canvas = android.graphics.Canvas(out)
             val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
             val srcRect = android.graphics.Rect()
-            val dstRect = android.graphics.Rect(0, 0, MICRO_PX, MICRO_PX)
+            val dstRect = android.graphics.Rect(0, 0, STRIP_TILE_PX, STRIP_TILE_PX)
             for (i in tiles.indices) {
                 val img = tiles[i] ?: continue
                 val bmp = img.asAndroidBitmap()
@@ -664,7 +666,7 @@ object MicroThumbCache {
                 val sx = (bw - side) / 2
                 val sy = (bh - side) / 2
                 srcRect.set(sx, sy, sx + side, sy + side)
-                dstRect.set(i * MICRO_PX, 0, (i + 1) * MICRO_PX, MICRO_PX)
+                dstRect.set(i * STRIP_TILE_PX, 0, (i + 1) * STRIP_TILE_PX, STRIP_TILE_PX)
                 canvas.drawBitmap(bmp, srcRect, dstRect, paint)
             }
             out.asImageBitmap().also { rowStripCache.put(rowKey, it) }
@@ -802,23 +804,78 @@ object MicroThumbCache {
     }
 
     /**
-     * Loads a batch of micro-thumbnails for a single dense row in parallel and invokes `onBatchReady`
-     * at most 2–3 times so the Canvas redraws smoothly without per-tile invalidation storms.
+     * Loads all micro-thumbnails for a dense row in minimal coroutines & invalidations:
+     * 1. Reads all already-cached raw RGB_565 disk hits sequentially in ONE IO block (zero fanout!).
+     * 2. If `rowKey != null` and the full row is ready, bakes the single GPU row strip on IO before notifying.
+     * 3. Only fans out concurrent `getOrLoad` for tiles genuinely missing from disk.
      */
     suspend fun loadRowBatch(
         context: Context,
         rowAssets: List<PhotoAsset>,
         target: Array<ImageBitmap?>,
+        rowKey: String? = null,
+        columns: Int = 0,
+        bakeStrip: Boolean = false,
+        onStripReady: ((ImageBitmap) -> Unit)? = null,
         onBatchReady: () -> Unit,
     ) {
-        val missing = rowAssets.indices.filter { target[it] == null }
-        if (missing.isEmpty()) return
+        if (rowAssets.isEmpty()) return
+        if (bakeStrip && rowKey != null) {
+            rowStripCache.get(rowKey)?.let {
+                onStripReady?.invoke(it)
+                return
+            }
+        }
+        val appCtx = context.applicationContext
+        val missingFromDisk = withContext(DISPATCHER) {
+            val stillMissing = ArrayList<Int>(rowAssets.size)
+            var loadedAny = false
+            for (i in rowAssets.indices) {
+                if (target[i] != null) continue
+                val asset = rowAssets[i]
+                val ram = cache.get(asset.id)
+                if (ram != null) {
+                    target[i] = ram
+                    loadedAny = true
+                    continue
+                }
+                val diskHit = readRawFromDisk(diskFileFor(appCtx, asset.id))
+                if (diskHit != null) {
+                    cache.put(asset.id, diskHit)
+                    target[i] = diskHit
+                    loadedAny = true
+                } else {
+                    stillMissing.add(i)
+                }
+            }
+            if (stillMissing.isEmpty() && bakeStrip && rowKey != null) {
+                buildAndCacheRowStrip(rowKey, columns, target)?.let { return@withContext emptyList<Int>() to it }
+            }
+            if (loadedAny && stillMissing.isNotEmpty()) {
+                // Return signal via negative sentinel isn't needed; notify once after disk pass below.
+            }
+            stillMissing to null
+        }
+        val (remaining, bakedFromDisk) = missingFromDisk
+        if (bakedFromDisk != null) {
+            onStripReady?.invoke(bakedFromDisk)
+            onBatchReady()
+            return
+        }
+        if (remaining.isEmpty()) {
+            onBatchReady()
+            return
+        }
+        // Paint any disk/RAM hits immediately if we still need network/MediaStore decodes for a few tiles.
+        if (remaining.size < rowAssets.size) {
+            onBatchReady()
+        }
         coroutineScope {
             var dirty = 0
-            val notifyThreshold = if (missing.size >= 15) 12 else 6
-            val jobs = missing.map { idx ->
+            val notifyThreshold = if (remaining.size >= 15) 16 else 8
+            val jobs = remaining.map { idx ->
                 launch(DISPATCHER) {
-                    val bmp = getOrLoad(context, rowAssets[idx], lowPriority = false)
+                    val bmp = getOrLoad(appCtx, rowAssets[idx], lowPriority = false)
                     if (bmp != null) {
                         target[idx] = bmp
                         val shouldNotify = synchronized(target) {
@@ -833,6 +890,16 @@ object MicroThumbCache {
                 }
             }
             jobs.forEach { it.join() }
+            if (bakeStrip && rowKey != null) {
+                val strip = withContext(DISPATCHER) {
+                    buildAndCacheRowStrip(rowKey, columns, target)
+                }
+                if (strip != null) {
+                    onStripReady?.invoke(strip)
+                    onBatchReady()
+                    return@coroutineScope
+                }
+            }
             if (dirty > 0) {
                 onBatchReady()
             }

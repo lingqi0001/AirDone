@@ -287,7 +287,7 @@ fun LibraryScreen(
                         )
                         .trackBackdropPosition(gridBlurBackdrop)
                         .scrollEdgeContentFade(
-                            progress = { topSoftEdgeProgress },
+                            progress = { if (morphState.active) 0f else topSoftEdgeProgress },
                             headerHeight = statusBarTop + 74.dp,
                             headerTop = statusBarTop,
                             solidBackgroundColor = canvasBg,
@@ -306,6 +306,10 @@ fun LibraryScreen(
                     val snapshotCols = columns
                     val snapshotDenseRowCount = denseRowCount
                     if (isDense) {
+                        val denseSpacingPx = with(densityObj) { spacing.toPx() }
+                        val denseCellSizePx = ((windowWidthPx - denseSpacingPx * (snapshotCols - 1)).coerceAtLeast(1f)) / snapshotCols
+                        val denseRowHeightDp = with(densityObj) { denseCellSizePx.toDp() }
+                        val densePlaceholderColor = if (colors.isDark) Color(0xFF1C1C1E) else Color(0xFFE5E5EA)
                         items(
                             count = snapshotDenseRowCount,
                             key = { rowIdx ->
@@ -328,7 +332,7 @@ fun LibraryScreen(
                                 spacing = spacing,
                                 selectionMode = selectionMode,
                                 selectedIds = selectedIds,
-                                onTapAsset = { idx, asset, rect ->
+                                onTapAsset = { idx, asset, _ ->
                                     if (selectionMode) {
                                         onToggleSelect(asset.id)
                                     } else {
@@ -342,6 +346,10 @@ fun LibraryScreen(
                                     if (!selectionMode) onToggleSelectionMode(true)
                                     onToggleSelect(asset.id)
                                 },
+                                precomputedCellSizePx = denseCellSizePx,
+                                precomputedSpacingPx = denseSpacingPx,
+                                precomputedRowHeightDp = denseRowHeightDp,
+                                precomputedPlaceholderColor = densePlaceholderColor,
                             )
                         }
                     } else {
@@ -381,19 +389,22 @@ fun LibraryScreen(
 
         }
 
-        // Authentic Glasmio top progressive soft-edge blur mask (软遮罩)
-        Box(
-            Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .height(statusBarTop + 74.dp + 32.dp)
-                .progressiveBlurBackdrop(
-                    backdrop = gridBlurBackdrop,
-                    active = showTopBlur,
-                    alpha = { topSoftEdgeProgress },
-                    maxRadius = 11.dp,
-                ),
-        )
+        // Authentic Glasmio top progressive soft-edge blur mask (软遮罩).
+        // Detach AND hide while pinch/zoom morph is active so no frozen old thumbnail strip lingers.
+        if (showTopBlur && !morphState.active) {
+            Box(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .height(statusBarTop + 74.dp + 32.dp)
+                    .progressiveBlurBackdrop(
+                        backdrop = gridBlurBackdrop,
+                        active = true,
+                        alpha = { topSoftEdgeProgress },
+                        maxRadius = 11.dp,
+                    ),
+            )
+        }
 
         // Empty state
         if (filteredAssets.isEmpty()) {

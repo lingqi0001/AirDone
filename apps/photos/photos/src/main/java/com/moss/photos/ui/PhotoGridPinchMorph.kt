@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.moss.photos.data.GridThumbPool
 import com.moss.photos.data.MicroThumbCache
 import com.moss.photos.data.PhotoAsset
 import com.moss.photos.data.PhotoImageLoader
@@ -45,6 +46,7 @@ import com.moss.photos.data.buildAssetThumbRequest
 import com.moss.photos.data.getCachedGridImageBitmap
 import io.github.neoruaa.glasmio.core.LocalGlassColors
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -110,7 +112,12 @@ class PhotoGridPinchMorphState {
     internal var settleJob: Job? = null
 
     /** Local per-gesture bitmap cache to avoid repeated MemoryCache lookups during 120fps draw. */
-    internal val localBitmapPool = HashMap<String, ImageBitmap>(256)
+    internal val localBitmapPool = HashMap<String, ImageBitmap>(512)
+
+    /** Negative-lookup set cleared on bitmapVersion updates so missing tiles never hash/alloc per frame. */
+    internal val missingBitmapIds = HashSet<String>(512)
+
+    internal var lastClearedMissingVersion: Int = -1
 }
 
 @Composable
@@ -460,14 +467,17 @@ fun animateZoomGridToAsset(
     state.focalAnchorY = startAnchorY
     state.active = true
 
-    // Pre-enqueue Coil sharp thumbnails during the zoom spring so 5-col tiles are ready on landing.
+    // Pre-enqueue Coil sharp thumbnails off the Main thread during the spring so Frame 0 stays 120fps.
     if (targetColumns <= 5) {
-        val loader = PhotoImageLoader.get(context)
+        val appCtx = context.applicationContext
         val thumbPx = if (targetColumns == 1) viewportW.toInt().coerceIn(720, 1080) else 256
         val lo = (clampedFocal - 30).coerceAtLeast(0)
         val hi = (clampedFocal + 30).coerceAtMost(assets.lastIndex)
-        for (i in lo..hi) {
-            loader.enqueue(buildAssetThumbRequest(context, assets[i], thumbPx))
+        scope.launch(Dispatchers.IO) {
+            val loader = PhotoImageLoader.get(appCtx)
+            for (i in lo..hi) {
+                loader.enqueue(buildAssetThumbRequest(appCtx, assets[i], thumbPx))
+            }
         }
     }
 
@@ -529,6 +539,7 @@ fun animateZoomGridToAsset(
         state.active = false
         state.isSettlingHandoff = false
         state.localBitmapPool.clear()
+        state.missingBitmapIds.clear()
     }
 }
 
@@ -588,12 +599,15 @@ private fun launchSettleAndHandoff(
     state.settleJob?.cancel()
     state.isSettlingHandoff = false
     if (targetCols <= 5 && assets.isNotEmpty()) {
-        val loader = PhotoImageLoader.get(context)
+        val appCtx = context.applicationContext
         val thumbPx = if (targetCols == 1) viewportW.toInt().coerceIn(720, 1080) else 256
         val lo = (focalIdx - 30).coerceAtLeast(0)
         val hi = (focalIdx + 30).coerceAtMost(assets.lastIndex)
-        for (i in lo..hi) {
-            loader.enqueue(buildAssetThumbRequest(context, assets[i], thumbPx))
+        scope.launch(Dispatchers.IO) {
+            val loader = PhotoImageLoader.get(appCtx)
+            for (i in lo..hi) {
+                loader.enqueue(buildAssetThumbRequest(appCtx, assets[i], thumbPx))
+            }
         }
     }
     state.settleJob = scope.launch {
@@ -637,6 +651,7 @@ private fun launchSettleAndHandoff(
         state.active = false
         state.isSettlingHandoff = false
         state.localBitmapPool.clear()
+        state.missingBitmapIds.clear()
     }
 }
 
@@ -673,7 +688,7 @@ fun PhotoGridPinchMorphWarmup(
                         if (bmp != null) {
                             state.localBitmapPool[asset.id] = bmp
                             batch++
-                            if (batch >= 8) {
+                            if (batch >= 32) {
                                 batch = 0
                                 state.bitmapVersion++
                             }
@@ -714,8 +729,11 @@ fun Modifier.drawPinchGridMorphOverlay(
         }
 
         val list = latestAssets
-        @Suppress("UNUSED_VARIABLE")
         val v = state.bitmapVersion
+        if (state.lastClearedMissingVersion != v) {
+            state.lastClearedMissingVersion = v
+            state.missingBitmapIds.clear()
+        }
 
         val viewportW = size.width
         val viewportH = size.height
@@ -781,8 +799,14 @@ fun Modifier.drawPinchGridMorphOverlay(
 
         fun drawTileBitmap(asset: PhotoAsset, leftPx: Int, topPx: Int, alpha: Float) {
             if (alpha <= 0.01f) return
-            val bmp = state.localBitmapPool[asset.id]
-                ?: getCachedGridImageBitmap(context, asset)?.also { state.localBitmapPool[asset.id] = it }
+            val id = asset.id
+            var bmp = state.localBitmapPool[id]
+            if (bmp == null && id !in state.missingBitmapIds) {
+                // Zero-allocation O(1) lookup (never build Coil MemoryCache string keys inside 120fps draw!).
+                bmp = GridThumbPool.get(id) ?: MicroThumbCache.getCached(id)
+                if (bmp != null) state.localBitmapPool[id] = bmp
+                else state.missingBitmapIds.add(id)
+            }
             if (bmp != null) {
                 val bw = bmp.width
                 val bh = bmp.height
@@ -807,40 +831,83 @@ fun Modifier.drawPinchGridMorphOverlay(
             }
         }
 
+        fun tryDrawDenseRowStrip(
+            row: Int,
+            cols: Int,
+            focalCol: Int,
+            topInt: Int,
+            alpha: Float,
+        ): Boolean {
+            if (cols < 30 || spacing > 0.5f || row < 0 || alpha <= 0.01f) return false
+            val start = row * cols
+            if (start >= list.size) return false
+            val count = min(cols, list.size - start)
+            val stripKey = "${list[start].id}_${count}_$cols"
+            val strip = MicroThumbCache.getCachedRowStrip(stripKey) ?: return false
+            val usedFractionW = count.toFloat() / cols.toFloat()
+            val srcW = (strip.width * usedFractionW).roundToInt().coerceAtLeast(1)
+            val rowLeft = focalX + (0 - focalCol) * stride
+            val rowWidth = (count * cellSize + (count - 1).coerceAtLeast(0) * spacing).roundToInt().coerceAtLeast(1)
+            drawImage(
+                image = strip,
+                srcOffset = IntOffset.Zero,
+                srcSize = IntSize(srcW, strip.height),
+                dstOffset = IntOffset(rowLeft.roundToInt(), topInt),
+                dstSize = IntSize(rowWidth, dstSizeInt),
+                alpha = alpha,
+                filterQuality = FilterQuality.Low,
+            )
+            return true
+        }
+
         clipRect(0f, 0f, viewportW, viewportH) {
             for (dRow in minDRow..maxDRow) {
                 val top = focalY + dRow * stride
                 if (top + cellSize < 0f || top > viewportH) continue
                 val topInt = top.roundToInt()
 
+                val drewStripA = crossfadeA > 0.01f &&
+                    tryDrawDenseRowStrip(focalRowA + dRow, colsA, focalColA, topInt, crossfadeA)
+                val drewStripB = colsB != colsA && crossfadeB > 0.01f &&
+                    tryDrawDenseRowStrip(focalRowB + dRow, colsB, focalColB, topInt, crossfadeB)
+                val needA = !drewStripA && crossfadeA > 0.01f
+                val needB = colsB != colsA && !drewStripB && crossfadeB > 0.01f
+                if (!needA && !needB && (drewStripA || drewStripB)) continue
+
                 for (dCol in minDCol..maxDCol) {
                     val left = focalX + dCol * stride
                     if (left + cellSize < 0f || left > viewportW) continue
                     val leftInt = left.roundToInt()
 
-                    val colA = focalColA + dCol
-                    val rowA = focalRowA + dRow
-                    val idxA = if (colA in 0 until colsA && rowA >= 0) {
-                        val i = rowA * colsA + colA
-                        if (i in list.indices) i else -1
+                    val idxA = if (needA || (colsA == colsB && !drewStripA)) {
+                        val colA = focalColA + dCol
+                        val rowA = focalRowA + dRow
+                        if (colA in 0 until colsA && rowA >= 0) {
+                            val i = rowA * colsA + colA
+                            if (i in list.indices) i else -1
+                        } else -1
                     } else -1
 
-                    val colB = focalColB + dCol
-                    val rowB = focalRowB + dRow
-                    val idxB = if (colB in 0 until colsB && rowB >= 0) {
-                        val i = rowB * colsB + colB
-                        if (i in list.indices) i else -1
+                    val idxB = if (needB) {
+                        val colB = focalColB + dCol
+                        val rowB = focalRowB + dRow
+                        if (colB in 0 until colsB && rowB >= 0) {
+                            val i = rowB * colsB + colB
+                            if (i in list.indices) i else -1
+                        } else -1
                     } else -1
 
                     if (idxA < 0 && idxB < 0) continue
 
-                    if (idxA == idxB) {
+                    if (colsA == colsB && idxA >= 0) {
+                        drawTileBitmap(list[idxA], leftInt, topInt, 1f)
+                    } else if (idxA == idxB) {
                         drawTileBitmap(list[idxA], leftInt, topInt, 1f)
                     } else {
-                        if (idxA >= 0 && crossfadeA > 0.01f) {
+                        if (idxA >= 0 && needA) {
                             drawTileBitmap(list[idxA], leftInt, topInt, crossfadeA)
                         }
-                        if (idxB >= 0 && crossfadeB > 0.01f) {
+                        if (idxB >= 0 && needB) {
                             drawTileBitmap(list[idxB], leftInt, topInt, crossfadeB)
                         }
                     }

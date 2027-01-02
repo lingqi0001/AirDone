@@ -233,8 +233,8 @@ fun GridViewportPrefetchEffect(
                         PhotoImageLoader.schedulePrefetchCloudLinks(context, cloudIds)
                     }
                 }
-                // Warm already-local/visible rows first, then bounded lookahead window.
-                MicroThumbCache.prefetchRange(context, assets, visibleStart, visibleEnd, lowPriority = false)
+                // Visible rows are already loaded by DensePhotoRow's batched IO strip loader;
+                // only prefetch lookahead rows gently here to avoid triple-submitting tiles.
                 MicroThumbCache.prefetchRange(context, assets, rangeStart, rangeEnd, lowPriority = true)
             } else {
                 val aheadCount = columns * 4
@@ -567,14 +567,29 @@ fun DensePhotoRow(
     onLongPressAsset: (asset: PhotoAsset) -> Unit,
     modifier: Modifier = Modifier,
     trackBounds: Boolean = false,
+    precomputedCellSizePx: Float = -1f,
+    precomputedSpacingPx: Float = -1f,
+    precomputedRowHeightDp: Dp = Dp.Unspecified,
+    precomputedPlaceholderColor: Color = Color.Unspecified,
 ) {
     val context = LocalContext.current
-    val density = LocalDensity.current
-    val windowWidthPx = LocalWindowInfo.current.containerSize.width.coerceAtLeast(720)
-    val spacingPx = with(density) { spacing.toPx() }
-    val cellSizePx = ((windowWidthPx - spacingPx * (columns - 1)).coerceAtLeast(1f)) / columns
-    val rowHeightDp = with(density) { cellSizePx.toDp() }
-    val placeholderColor = if (LocalGlassColors.current.isDark) Color(0xFF1C1C1E) else Color(0xFFE5E5EA)
+    val spacingPx: Float
+    val cellSizePx: Float
+    val rowHeightDp: Dp
+    if (precomputedCellSizePx > 0f && precomputedSpacingPx >= 0f && precomputedRowHeightDp != Dp.Unspecified) {
+        cellSizePx = precomputedCellSizePx
+        spacingPx = precomputedSpacingPx
+        rowHeightDp = precomputedRowHeightDp
+    } else {
+        val density = LocalDensity.current
+        val windowWidthPx = LocalWindowInfo.current.containerSize.width.coerceAtLeast(720)
+        spacingPx = with(density) { spacing.toPx() }
+        cellSizePx = ((windowWidthPx - spacingPx * (columns - 1)).coerceAtLeast(1f)) / columns
+        rowHeightDp = with(density) { cellSizePx.toDp() }
+    }
+    val placeholderColor = if (precomputedPlaceholderColor != Color.Unspecified) {
+        precomputedPlaceholderColor
+    } else if (LocalGlassColors.current.isDark) Color(0xFF1C1C1E) else Color(0xFFE5E5EA)
 
     val rowKey = remember(rowAssets) {
         if (rowAssets.isEmpty()) "" else "${rowAssets.first().id}_${rowAssets.size}_$columns"
@@ -584,7 +599,8 @@ fun DensePhotoRow(
         mutableStateOf(if (useRowStrip) MicroThumbCache.getCachedRowStrip(rowKey) else null)
     }
     val bitmaps = remember(rowKey) {
-        Array<ImageBitmap?>(rowAssets.size) { idx ->
+        if (rowStrip != null) arrayOfNulls(0)
+        else Array<ImageBitmap?>(rowAssets.size) { idx ->
             MicroThumbCache.getCached(rowAssets[idx].id)
         }
     }
@@ -597,17 +613,12 @@ fun DensePhotoRow(
             context = context,
             rowAssets = rowAssets,
             target = bitmaps,
+            rowKey = rowKey,
+            columns = columns,
+            bakeStrip = useRowStrip,
+            onStripReady = { strip -> rowStrip = strip },
             onBatchReady = { drawVersion++ },
         )
-        if (useRowStrip && rowStrip == null) {
-            val baked = withContext(Dispatchers.Default) {
-                MicroThumbCache.buildAndCacheRowStrip(rowKey, columns, bitmaps)
-            }
-            if (baked != null) {
-                rowStrip = baked
-                drawVersion++
-            }
-        }
     }
 
     val latestRowAssets by rememberUpdatedState(rowAssets)
